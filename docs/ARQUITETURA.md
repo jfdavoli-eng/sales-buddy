@@ -1,0 +1,107 @@
+# Mapa do sistema — Sales Buddy
+
+Retrato da versão 1.0 (23/09/2026). Atualize este arquivo sempre que uma tela, rota, tabela ou prompt for criado ou removido.
+
+## Visão geral
+
+```
+Navegador do vendedor
+   │  telas em Next.js (pasta app/)
+   ├──────────────► Supabase: login, banco de dados e arquivos
+   │                (cada consulta passa pelas regras de acesso, RLS)
+   └──► Rotas de IA no servidor (app/api/, rodando na Vercel)
+           │  usam o login do próprio vendedor, então o RLS continua valendo
+           ├──► Supabase: lê oportunidade, personas, eventos e documentos
+           └──► API da Anthropic (Claude): gera as análises
+```
+
+A chave da Anthropic existe só no servidor. O navegador nunca a vê.
+
+## Telas
+
+| Endereço | Arquivo | O que faz |
+| --- | --- | --- |
+| `/` | `app/page.tsx` | Leva ao dashboard (logado) ou ao login |
+| `/login`, `/signup` | `app/login/page.tsx`, `app/signup/page.tsx` | Acesso e cadastro |
+| `/dashboard` | `app/dashboard/page.tsx` | Atalhos para as oportunidades |
+| `/opportunities` | `app/opportunities/page.tsx` | Lista com filtros, indicadores e busca |
+| `/opportunities/new` | `app/opportunities/new/page.tsx` | Nova oportunidade |
+| `/opportunities/[id]` | `app/opportunities/[id]/page.tsx` | Detalhe com barra de estágios, WON/LOST e quatro abas |
+| `/configuracoes` | `app/configuracoes/page.tsx` | Contexto global do que a empresa vende |
+
+### Abas do detalhe da oportunidade
+
+| Aba | Componentes |
+| --- | --- |
+| Contexto | `ContextoTab.tsx` — campos do deal, financeiros, experiência pessoal, estratégia por indústria |
+| Cadastros | `CadastrosTab.tsx`, que reúne `PersonasTab.tsx` e `DocumentosTab.tsx` |
+| Eventos | `EventosTab.tsx` — linha do tempo do deal |
+| Inteligência | `InteligenciaHub.tsx`, com `AbordagemPanel.tsx`, `DryRunPanel.tsx`, `MockingMeetingPanel.tsx` e o histórico `AiHistory.tsx` |
+
+Componente compartilhado: `NovaPersonaRapida.tsx`, o cadastro rápido de persona usado em Eventos, Mocking e Dry Run (D8).
+
+## Rotas de IA
+
+Todas em `app/api/`, com limite de 60 segundos por chamada (meta de resposta: 45 s).
+
+| Rota | Gera | Tipo gravado em `ai_outputs` | Limite de resposta |
+| --- | --- | --- | --- |
+| `/api/abordagem` | Abordagem e Próximos Passos (D3) | `abordagem` | padrão de 4.000 tokens |
+| `/api/dry-run` | Dry Run de um material em PDF | `dryrun` | 8.000 tokens |
+| `/api/mocking-meeting` | Mocking Meeting | `mocking` | 8.000 tokens |
+
+O texto de cada prompt fica no próprio arquivo da rota, na constante `SYSTEM`.
+
+## Núcleo da IA — `lib/ai/server.ts`
+
+| Peça | Função |
+| --- | --- |
+| `MODEL` | Modelo usado por todas as rotas. Na V1.0: `claude-sonnet-4-6` |
+| `supabaseFromRequest` | Cria o acesso ao banco com o login do vendedor, para o RLS valer |
+| `carregarContexto` | Monta o texto enviado à IA: oportunidade, personas, os 15 eventos mais recentes (D10) e o contexto global de produto |
+| `carregarPdf` | Baixa o PDF do armazenamento (limite de 10 MB) |
+| `gerarJson` | Chama a Anthropic e devolve a resposta em JSON |
+| `salvarOutput` | Grava o resultado em `ai_outputs`, ligado ou não a um evento |
+
+Atenção: `carregarContexto` lê todas as colunas de oportunidades e personas (`select('*')`). Uma coluna nova passa a ir para a IA automaticamente. Isso inclui hoje nome, e-mail e LinkedIn das personas, e muda na semana 2 da V2 (LGPD).
+
+## Banco de dados (Supabase)
+
+| Tabela | Guarda |
+| --- | --- |
+| `organizations` | A empresa do usuário e o contexto global de produto (`product_context`) |
+| `profiles` | O usuário, sua organização e papel (vendedor ou gestor) |
+| `opportunities` | Os deals |
+| `personas` | As pessoas de cada deal |
+| `documents` | Os arquivos enviados (o arquivo em si fica no armazenamento `documents`) |
+| `events` | A linha do tempo de cada deal |
+| `event_personas` | Quem participou de cada evento |
+| `ai_outputs` | Cada análise gerada pela IA, com histórico de versões |
+
+A estrutura completa, com colunas, regras e gatilhos, está em `supabase/schema_v1.sql`, exportada em 25/11/2026 com `sh supabase/exportar_schema.sh`.
+
+### Como o acesso funciona
+
+- **Cadastro:** o gatilho `on_auth_user_created` chama a função `handle_new_user`, que cria uma organização nova e o perfil do usuário como `gestor` dessa organização.
+- **De quem é cada dado:** as funções `auth_org_id()` e `user_org_id()` (as duas fazem a mesma coisa) leem a organização no perfil do usuário logado. `auth_is_gestor()` diz se ele é gestor.
+- **Oportunidades:** o vendedor vê as que criou; o gestor vê todas da organização. Só o dono edita ou apaga.
+- **Personas, documentos, eventos, participantes e análises:** o acesso segue o da oportunidade a que pertencem.
+- **Arquivos:** ficam no armazenamento `documents`, numa pasta com o código da organização. As regras só liberam a pasta da própria organização.
+- **Apagar uma oportunidade** apaga em cascata personas, documentos, eventos e análises no banco. Os arquivos no armazenamento não são apagados por essa cascata.
+
+### Pontos de atenção encontrados na exportação
+
+| Ponto | Risco | Quando tratar |
+| --- | --- | --- |
+| A regra "editar próprio perfil" permite ao usuário mudar a própria organização e o próprio papel | Quem souber o código de outra organização poderia se mover para ela e ver os dados; qualquer vendedor poderia se promover a gestor | Semana 1 da V2, junto com o MFA |
+| As regras "criar organização no cadastro" e "criar próprio perfil" não são usadas pelo app (o gatilho já faz isso) | Permitem criar organizações soltas | Mesma correção |
+| Arquivos ficam no armazenamento depois que a oportunidade é apagada | Dados sobram após a exclusão (LGPD) | Item de retenção, semana 3 |
+| O gestor vê todas as oportunidades da organização | Precisa ser compatível com a decisão de que cada vendedor vê só as suas | Ao desenhar o compartilhamento, semana 4 |
+
+## Variáveis de ambiente
+
+| Nome | Onde fica |
+| --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | `.env.local` (fora do Git) e painel da Vercel |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | `.env.local` e painel da Vercel |
+| `ANTHROPIC_API_KEY` | `.env.local` e painel da Vercel. Nunca no navegador |

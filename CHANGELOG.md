@@ -1,0 +1,54 @@
+# Changelog — Sales Buddy
+
+Registro do que cada versão entregou, em linguagem de negócio. A entrada mais recente fica no topo.
+Cada entrega da V2 acrescenta uma linha em "Em desenvolvimento" no mesmo commit em que é feita.
+
+## [Em desenvolvimento] — V2 (fechamento previsto em 29/01/2027)
+
+### Registro e governança
+- Registro da V1: este CHANGELOG, mapa do sistema (`docs/ARQUITETURA.md`), registro de decisões (`docs/DECISOES.md`), instruções para o Claude (`CLAUDE.md`) e cópia da estrutura do banco (`supabase/schema_v1.sql`).
+
+## [1.0] — 23/09/2026
+
+Primeira versão em produção (MVP). Código marcado como `v1.0` no Git.
+
+### Acesso e conta
+- Login e cadastro. O cadastro cria automaticamente a organização e o perfil do usuário (11/08).
+- A página inicial leva ao dashboard ou ao login, em vez da tela de exemplo do Next.js (22/09).
+
+### Oportunidades
+- Lista com filtros por estágio, indicadores, busca e valores em reais; formulário de criação; detalhe com barra de estágios (11/08).
+- Marcação da oportunidade como ganha (WON) ou perdida (LOST).
+- Campos do deal editáveis na aba Contexto, incluindo contexto financeiro e estratégia por indústria (26/08).
+
+### Pessoas e documentos
+- Personas: cadastro, painel lateral, perfil de influência (promotor, neutro, detrator) e experiência pessoal do vendedor (14/08).
+- Documentos: envio de PDF, DOCX e PPTX, associação a persona, download e exclusão (14/08).
+- Cadastro rápido de persona sem sair da tela, em Eventos, Mocking e Dry Run — decisão D8 (15/09).
+- Correção do carregamento infinito na aba Documentos e da lista de personas no seletor (23/09).
+
+### Linha do tempo do deal
+- Eventos (reuniões, ligações, e-mails, almoços, notícias e outros) com participantes e feedback do vendedor (31/08).
+- Os 15 eventos mais recentes passam a alimentar todas as análises da IA — decisão D10 (31/08).
+
+### Inteligência (IA)
+- Primeira versão: Análise Qualitativa e Roteiro de Abordagem (14/08).
+- Dry Run: a IA lê um material em PDF pelos olhos do cliente e antecipa questionamentos (25/08).
+- Contexto global do que a empresa vende, usado por todas as análises — decisão D5 (25/08).
+- Dry Run vinculado a uma reunião, com histórico de versões por evento (02/09).
+- Mocking Meeting: simulação das personas e da dinâmica da reunião (02/09).
+- Abordagem e Próximos Passos substitui a Análise Qualitativa e o Roteiro — decisão D3 (15/09).
+- Regras nos prompts contra afirmações fora do contexto e compromissos comerciais não registrados; data de hoje e eventos agendados no contexto (15/09).
+
+### Painel
+- Dashboard com atalhos para as oportunidades (22/09).
+
+### Técnico
+- Base do projeto: Next.js, Tailwind, Supabase e API da Anthropic; banco com regras de acesso (RLS) em todas as tabelas (04/08).
+- Correção do build de produção na Vercel (22/09).
+
+### Limitações conhecidas da V1
+- A IA lê apenas PDF; DOCX e PPTX são aceitos no envio, mas recusados nas análises.
+- Sem MFA, sem log de auditoria e sem monitoramento de erros.
+- Dados de contato das personas (nome, e-mail, LinkedIn) são enviados à IA. Correção prevista na semana 2 da V2 (adequação à LGPD).
+- Interface apenas em português.

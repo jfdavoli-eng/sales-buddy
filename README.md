@@ -1,36 +1,23 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sales Buddy
 
-## Getting Started
+O segundo cérebro do vendedor B2B. Next.js, Supabase e API da Anthropic, publicado na Vercel.
 
-First, run the development server:
+## Onde está cada coisa
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+| Documento | Para quê |
+| --- | --- |
+| `CHANGELOG.md` | O que cada versão entregou |
+| `docs/ARQUITETURA.md` | Telas, rotas, tabelas e como a IA é chamada |
+| `docs/DECISOES.md` | Por que cada caminho foi escolhido |
+| `CLAUDE.md` | Instruções que o Claude lê antes de mexer no código |
+| `supabase/schema_v1.sql` | Estrutura do banco na versão 1.0 |
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Rodar no seu computador
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Crie o arquivo `.env.local` na raiz com `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` e `ANTHROPIC_API_KEY`. Ele nunca vai para o Git.
+2. `npm install`
+3. `npm run dev` e abra http://localhost:3000
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Versões
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Cada versão fechada é marcada no Git (`v1.0`, `v2.0`). Para ver como o código estava numa versão: `git checkout v1.0`. Para voltar ao trabalho atual: `git checkout main`.
