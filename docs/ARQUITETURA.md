@@ -23,11 +23,12 @@ A chave da Anthropic existe só no servidor. O navegador nunca a vê.
 | --- | --- | --- |
 | `/` | `app/page.tsx` | Leva ao dashboard (logado) ou ao login |
 | `/login`, `/signup` | `app/login/page.tsx`, `app/signup/page.tsx` | Acesso e cadastro |
+| `/login/verificacao` | `app/login/verificacao/page.tsx` | Segunda etapa do login, para quem ativou o MFA |
 | `/dashboard` | `app/dashboard/page.tsx` | Atalhos para as oportunidades |
 | `/opportunities` | `app/opportunities/page.tsx` | Lista com filtros, indicadores e busca |
 | `/opportunities/new` | `app/opportunities/new/page.tsx` | Nova oportunidade |
 | `/opportunities/[id]` | `app/opportunities/[id]/page.tsx` | Detalhe com barra de estágios, WON/LOST e quatro abas |
-| `/configuracoes` | `app/configuracoes/page.tsx` | Contexto global do que a empresa vende |
+| `/configuracoes` | `app/configuracoes/page.tsx` e `VerificacaoDuasEtapas.tsx` | Contexto global do que a empresa vende; ativar ou desativar o MFA |
 
 ### Abas do detalhe da oportunidade
 
@@ -88,6 +89,7 @@ A estrutura completa, com colunas, regras e gatilhos, está em `supabase/schema_
 - **De quem é cada dado:** as funções `auth_org_id()` e `user_org_id()` (as duas fazem a mesma coisa) leem a organização no perfil do usuário logado. `auth_is_gestor()` diz se ele é gestor.
 - **Oportunidades:** o vendedor vê as que criou; o gestor vê todas da organização. Só o dono edita ou apaga.
 - **Personas, documentos, eventos, participantes e análises:** o acesso segue o da oportunidade a que pertencem.
+- **Verificação em duas etapas (MFA):** opcional. Para quem ativou, a função `mfa_ok()` e uma regra restritiva em cada tabela e nos arquivos exigem o código do aplicativo (nível `aal2`) antes de entregar qualquer dado (migração 002). Na tela, `lib/mfa.ts` manda para `/login/verificacao` quem ainda não digitou o código. Celular perdido: o administrador apaga o fator em Authentication > Users, no painel do Supabase.
 - **Arquivos:** ficam no armazenamento `documents`, numa pasta com o código da organização. As regras só liberam a pasta da própria organização.
 - **Apagar uma oportunidade** apaga em cascata personas, documentos, eventos e análises no banco. Os arquivos no armazenamento não são apagados por essa cascata.
 

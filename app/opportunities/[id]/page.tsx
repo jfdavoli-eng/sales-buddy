@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { useRouter, useParams } from 'next/navigation'
 import { createClient } from '@/lib/supabase-client'
+import { precisaVerificacao } from '@/lib/mfa'
 import CadastrosTab from './CadastrosTab'
 import EventosTab from './EventosTab'
 import InteligenciaHub from './InteligenciaHub'
@@ -74,6 +75,7 @@ export default function OpportunityDetailPage() {
     async function load() {
       const { data: { user } } = await supabase.auth.getUser()
       if (!user) { router.push('/login'); return }
+      if (await precisaVerificacao(supabase)) { router.push('/login/verificacao'); return }
 
       const { data } = await supabase
         .from('opportunities')

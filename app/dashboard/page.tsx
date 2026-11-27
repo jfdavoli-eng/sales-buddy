@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase-client'
+import { precisaVerificacao } from '@/lib/mfa'
 import Link from 'next/link'
 
 export default function DashboardPage() {
@@ -19,6 +20,10 @@ export default function DashboardPage() {
 
       if (!user) {
         router.push('/login')
+        return
+      }
+      if (await precisaVerificacao(supabase)) {
+        router.push('/login/verificacao')
         return
       }
 

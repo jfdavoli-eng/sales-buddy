@@ -12,6 +12,7 @@ Cada entrega da V2 acrescenta uma linha em "Em desenvolvimento" no mesmo commit 
 - Escolha do modelo de IA: mantido o Sonnet 4.6, depois da comparação com Sonnet 5.5, Opus 5.5 e Haiku 5.5 (relatório em `testes/prompts/resultados/2026-11-26_16h33/`).
 
 ### Segurança
+- Verificação em duas etapas (MFA) opcional, com aplicativo autenticador: o vendedor ativa em Configurações e passa a digitar um código de 6 números no login. Para quem ativou, o banco só entrega dados depois do código (migração 002, 27/11).
 - O usuário só pode editar o nome e o idioma do próprio perfil; organização e papel ficaram travados. Saíram duas regras de cadastro que o app não usava (migração 001, 27/11).
 - As rotas de IA passaram a ter até 300 segundos para responder (eram 60). No teste de 26/11 o Mocking chegou a 91 segundos (27/11).
 

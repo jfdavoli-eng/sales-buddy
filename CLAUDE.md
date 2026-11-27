@@ -25,7 +25,8 @@ Sales Buddy é o "segundo cérebro do vendedor B2B": o vendedor registra oportun
 
 - Toda rota de IA usa `supabaseFromRequest` (em `lib/ai/server.ts`) para o RLS continuar valendo. Nunca usar chave de serviço.
 - Depois de um `update` no Supabase, encadear `.select()` para detectar quando o RLS bloqueou e nada foi gravado.
-- Tabela nova: criar as regras de RLS na mesma migração, com SELECT, INSERT, UPDATE e DELETE. O armazenamento de arquivos também é isolado por organização.
+- Tabela nova: criar as regras de RLS na mesma migração, com SELECT, INSERT, UPDATE e DELETE, e também a regra restritiva "exige verificação em duas etapas" (ver migração 002). O armazenamento de arquivos também é isolado por organização.
+- Tela nova que exige login: depois de conferir o usuário, chamar `precisaVerificacao` (`lib/mfa.ts`) e mandar para `/login/verificacao` quando for o caso.
 - Os valores de `output_type` precisam bater com a restrição do banco.
 - Não declarar componente React dentro de outro componente.
 - Conferir com `wc -l` que todo arquivo salvo não ficou vazio. Nomes de arquivo diferenciam maiúsculas.

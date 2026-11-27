@@ -15,10 +15,14 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase-client'
+import { precisaVerificacao } from '@/lib/mfa'
+import VerificacaoDuasEtapas from './VerificacaoDuasEtapas'
 
 export default function ConfiguracoesPage() {
   const supabase = useMemo(() => createClient(), [])
+  const router = useRouter()
 
   const [orgId, setOrgId] = useState<string | null>(null)
   const [orgNome, setOrgNome] = useState('')
@@ -36,6 +40,16 @@ export default function ConfiguracoesPage() {
   const carregar = useCallback(async () => {
     setCarregando(true)
     setErro('')
+
+    const { data: { user } } = await supabase.auth.getUser()
+    if (!user) {
+      router.push('/login')
+      return
+    }
+    if (await precisaVerificacao(supabase)) {
+      router.push('/login/verificacao')
+      return
+    }
 
     // A política de SELECT em organizations é `id = auth_org_id()`, então esta
     // consulta já devolve apenas a organização do usuário logado. Não é preciso
@@ -58,7 +72,7 @@ export default function ConfiguracoesPage() {
     setContexto(data.product_context ?? '')
     setContextoSalvo(data.product_context ?? '')
     setCarregando(false)
-  }, [supabase])
+  }, [supabase, router])
 
   useEffect(() => {
     carregar()
@@ -185,6 +199,8 @@ export default function ConfiguracoesPage() {
           </div>
         )}
       </section>
+
+      <VerificacaoDuasEtapas supabase={supabase} />
     </div>
   )
 }

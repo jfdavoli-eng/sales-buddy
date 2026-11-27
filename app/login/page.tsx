@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase-client'
+import { precisaVerificacao } from '@/lib/mfa'
 
 export default function LoginPage() {
   const router = useRouter()
@@ -35,6 +36,12 @@ export default function LoginPage() {
           : 'E-mail ou senha incorretos.'
       )
       setLoading(false)
+      return
+    }
+
+    // Quem ativou a verificação em duas etapas ainda precisa digitar o código.
+    if (await precisaVerificacao(supabase)) {
+      router.push('/login/verificacao')
       return
     }
 

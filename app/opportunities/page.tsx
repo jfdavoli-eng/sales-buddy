@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase-client'
+import { precisaVerificacao } from '@/lib/mfa'
 
 type Opportunity = {
   id: string
@@ -63,6 +64,10 @@ export default function OpportunitiesPage() {
       const { data: { user } } = await supabase.auth.getUser()
       if (!user) {
         router.push('/login')
+        return
+      }
+      if (await precisaVerificacao(supabase)) {
+        router.push('/login/verificacao')
         return
       }
 
