@@ -1,0 +1,121 @@
+{
+  "modelo": "claude-opus-5-5",
+  "status": "ok",
+  "ms": 64335,
+  "tokens_entrada": 4741,
+  "tokens_saida": 6679,
+  "custo_usd": 0.152544,
+  "resposta": {
+    "leitura_do_deal": "O estágio diz negociação, mas o deal está travado na aprovação da Helena, não no preço da Simone. Ricardo quer o projeto. Paulo apoia, mas não estará na sala. Helena tem dois argumentos sem resposta: risco de implantação e premissa de estoque. Mesmo com 12% de desconto (R$ 1,584 mi), o valor passa de R$ 1,5 mi e vai ao conselho. O resultado depende de neutralizar Helena antes de 03/12.",
+    "temperatura": "morna",
+    "riscos": [
+      {
+        "titulo": "Preço não cabe no orçamento nem com desconto máximo",
+        "detalhe": "R$ 1,8 mi menos 12% dá R$ 1,584 mi, acima dos R$ 1,5 mi aprovados. Isso leva ao conselho, terreno onde Helena já barrou o BI por estouro de orçamento.",
+        "severidade": "alto"
+      },
+      {
+        "titulo": "Business case contestado pela Helena segue sem revisão",
+        "detalhe": "Em 15/10 ela chamou de otimista a redução de 8% no estoque e não houve resposta. Sem payback que ela aceite, ela vota contra no conselho.",
+        "severidade": "alto"
+      },
+      {
+        "titulo": "Piloto grátis da Sigma enquanto Paulo fica fora",
+        "detalhe": "A prova de migração que Paulo pediu em setembro não aparece entregue. O piloto de 60 dias da Sigma oferece justamente isso, e o promotor técnico não estará na reunião.",
+        "severidade": "medio"
+      }
+    ],
+    "abertura": "Ricardo, Helena, Simone, obrigado. Antes do preço, quero fechar o que ficou aberto da última vez. Helena, refizemos o business case com uma premissa de estoque mais conservadora, e também quero tratar o risco de implantação. Resolvido isso, a negociação fica mais simples.",
+    "abordagem_por_persona": [
+      {
+        "persona": "Ricardo Andrade",
+        "papel": "Patrocinador e sócio; o único que leva o projeto ao conselho.",
+        "angulo": "A empresa organizada para uma venda em 3 anos: rastreabilidade de lote, auditoria de qualidade e indicadores confiáveis valorizam o ativo diante de um comprador.",
+        "evitar": "Pedir que ele passe por cima da Helena na frente dela."
+      },
+      {
+        "persona": "Helena Martins",
+        "papel": "Detratora com poder de veto financeiro, dentro e fora do conselho.",
+        "angulo": "Premissas conservadoras e cenários de payback que ela possa defender. Reconheça Sorocaba sem rodeios e mostre que a implantação é paga por marco entregue.",
+        "evitar": "Defender os 8% de estoque ou justificar o atraso de 2023."
+      },
+      {
+        "persona": "Simone Rocha",
+        "papel": "Conduz a negociação formal; neutra, costuma pedir três rodadas.",
+        "angulo": "Toda concessão vem com contrapartida: cronograma fechado, data de assinatura, parcelamento por marcos. Distribua a margem pelas três rodadas.",
+        "evitar": "Entregar 12% logo na primeira rodada."
+      }
+    ],
+    "perguntas": [
+      {
+        "pergunta": "Helena, que premissa de estoque você consideraria defensável para aprovar o payback?",
+        "para": "Helena Martins",
+        "objetivo": "Fazer ela definir o número que aceita, em vez de só contestar.",
+        "_": null
+      },
+      {
+        "pergunta": "Ricardo, se o investimento passar de R$ 1,5 milhão, como funciona a ida ao conselho e quando ele se reúne?",
+        "para": "Ricardo Andrade",
+        "objetivo": "Mapear o caminho de aprovação e o calendário real de fechamento.",
+        "_": null
+      },
+      {
+        "pergunta": "Simone, como vocês estão comparando as propostas: valor total, cronograma, forma de pagamento?",
+        "para": "Simone Rocha",
+        "objetivo": "Descobrir os critérios de comparação com a Sigma.",
+        "_": null
+      }
+    ],
+    "objecoes": [
+      {
+        "objecao": "Sem 20% de desconto não conseguimos fechar.",
+        "quem": "Simone Rocha",
+        "resposta": "Simone, 20% não existe para nós. Posso melhorar a condição em troca de algo concreto: cronograma fechado hoje e implantação em até seis parcelas, cada uma atrelada a um marco entregue.",
+        "_": null
+      },
+      {
+        "objecao": "Vocês atrasaram Sorocaba em dois meses. Não aceito esse risco de novo.",
+        "quem": "Helena Martins",
+        "resposta": "Você tem razão, atrasamos e isso pesa. Por isso a implantação é paga por marco entregue: se a fase não for entregue, vocês não pagam por ela. O risco de caixa fica do nosso lado.",
+        "_": null
+      },
+      {
+        "objecao": "A Sigma deixa a gente testar 60 dias de graça.",
+        "quem": "Simone Rocha",
+        "resposta": "Entendo. O risco real de vocês está na migração do legado e das customizações críticas. Se pudermos provar isso com dados de vocês antes da assinatura, essa é a comparação justa. Deixa eu confirmar o formato e volto com isso.",
+        "_": null
+      }
+    ],
+    "proximos_passos": [
+      {
+        "acao": "Definir com sua diretoria o teto de desconto por rodada e o cenário acima de R$ 1,5 mi.",
+        "com_quem": "Diretoria comercial da Nuvia",
+        "prazo": "imediato",
+        "sinal_de_sucesso": "Plano de três rodadas aprovado, sem passar de 12%."
+      },
+      {
+        "acao": "Ligar para Ricardo antes de 03/12 e alinhar o caminho até o conselho.",
+        "com_quem": "Ricardo Andrade",
+        "prazo": "esta_semana",
+        "sinal_de_sucesso": "Ricardo se compromete a patrocinar o valor no conselho, com data."
+      },
+      {
+        "acao": "Enviar à Helena o business case revisado, com cenário conservador de estoque.",
+        "com_quem": "Helena Martins",
+        "prazo": "esta_semana",
+        "sinal_de_sucesso": "Helena responde discutindo números, não rejeitando a premissa."
+      },
+      {
+        "acao": "Alinhar com Paulo o status da prova de migração e o que a Sigma ofereceu.",
+        "com_quem": "Paulo Teixeira",
+        "prazo": "esta_semana",
+        "sinal_de_sucesso": "Paulo valida a prova ou indica o que falta para defendê-la."
+      }
+    ],
+    "lacunas": [
+      "Se R$ 1,8 mi é o valor total dos 18 meses ou o desembolso de 2027; isso muda se cabe no orçamento.",
+      "Se a Nuvia aceita cláusula de garantia ou multa por atraso, além do pagamento por marcos.",
+      "O que causou o atraso de Sorocaba e se a causa foi corrigida; não afirme correção sem confirmar."
+    ]
+  }
+}

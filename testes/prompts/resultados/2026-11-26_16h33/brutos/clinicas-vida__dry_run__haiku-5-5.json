@@ -1,0 +1,77 @@
+{
+  "modelo": "claude-haiku-5-5",
+  "status": "ok",
+  "ms": 29051,
+  "tokens_entrada": 5433,
+  "tokens_saida": 5850,
+  "custo_usd": 0.0034683,
+  "resposta": {
+    "resumo": "O material não sustenta a reunião de diagnóstico. Ele apresenta a empresa como solução pronta, com promessa de 40% de redução e preço fechado, enquanto o Marcos ainda não sabe a própria taxa de faltas. O risco central é a negociação começar pelo preço antes de o problema ser quantificado.",
+    "ajustes_prioritarios": [
+      "Seção Resultados: remover 'até 40%' e 'já no primeiro mês'.",
+      "Seção Quem somos: remover 'a plataforma que mais cresce no Brasil'.",
+      "Seção Preço: tirar a tabela desta reunião ou marcar como preliminar.",
+      "Acrescentar um slide com perguntas sobre o fluxo atual de agendamento de exames.",
+      "Corrigir o valor da oportunidade no CRM antes da reunião."
+    ],
+    "pontos_fracos": [
+      {
+        "ponto": "Seção Resultados: 'até 40% já no primeiro mês', sem caso, base de cálculo ou fonte.",
+        "por_que": "O Marcos disse que a taxa é alta, mas não sabe o número. Sem linha de base, ele não tem como validar o percentual, e um diretor neutro vai pedir a fonte. 'Já no primeiro mês' é um prazo que o material não sustenta.",
+        "como_reforcar": "Trocar o percentual por uma pergunta: qual é a taxa atual de faltas por unidade? Tratar qualquer redução como hipótese a medir após o diagnóstico. Citar caso só se houver um nomeado, e confirmar antes com a empresa."
+      },
+      {
+        "ponto": "Seção Quem somos: 'a plataforma que mais cresce no Brasil' é afirmação de mercado sem dado.",
+        "por_que": "A Fernanda, promotora, pode repetir a frase para outros colegas e o Marcos vai tratá-la como propaganda. Sem número ou fonte, a frase reduz a credibilidade do restante do material.",
+        "como_reforcar": "Remover a frase. Se a empresa tiver dado de crescimento verificável, usá-lo com fonte e data. Caso contrário, falar sobre o problema da clínica, não sobre a posição da empresa no mercado."
+      },
+      {
+        "ponto": "Seção Preço: R$ 1.250 por unidade e contrato de 24 meses aparecem antes do diagnóstico, e o valor da oportunidade (R$ 180.000) não bate com a conta.",
+        "por_que": "Para 12 unidades, a mensalidade é R$ 15.000, a implantação soma R$ 36.000 e 24 meses dão R$ 360.000. O R$ 180.000 corresponde a apenas 12 meses. Se o Marcos fizer essa conta, o vendedor perde credibilidade e o preço vira a discussão principal antes de o problema estar medido.",
+        "como_reforcar": "Tirar a tabela da apresentação desta reunião. Antes do próximo encontro, alinhar com a empresa qual é a base de cálculo do valor da oportunidade e corrigir o CRM."
+      },
+      {
+        "ponto": "O deck fala de 'clínicas' em geral. Não há nada sobre exames de diagnóstico por imagem nem sobre o fluxo de agendamento desse tipo de atendimento.",
+        "por_que": "A Rede Clínicas Vida é de diagnóstico por imagem. A Fernanda, que cuida do atendimento, vai perguntar como a confirmação funciona no fluxo dela. Um material genérico transmite que a empresa ainda não entende a operação.",
+        "como_reforcar": "Acrescentar um slide com três perguntas sobre o fluxo atual: como o paciente marca, como é feita a confirmação e onde as faltas aparecem hoje. Não apresentar funcionalidades que não estejam listadas no material."
+      }
+    ],
+    "questionamentos_esperados": [
+      {
+        "pergunta": "Quanto isso fica no total, com as 12 unidades, a implantação e os 24 meses?",
+        "quem": "Marcos Lima",
+        "resposta_sugerida": "Fazer a conta com ele: R$ 15.000 por mês para 12 unidades, R$ 36.000 de implantação e R$ 360.000 no contrato mínimo. Dizer que o escopo final depende do diagnóstico. Não prometer desconto nem condição diferente sem confirmação da empresa."
+      },
+      {
+        "pergunta": "A confirmação por WhatsApp funciona com o nosso sistema atual? A equipe ainda vai precisar ligar para o paciente?",
+        "quem": "Fernanda Costa",
+        "resposta_sugerida": "Dizer que hoje não tem detalhes de integração para confirmar e que vai verificar com a equipe técnica. Perguntar como é o fluxo atual de confirmação e quais sistemas são usados. Não afirmar integrações não listadas."
+      },
+      {
+        "pergunta": "Vocês já atenderam redes de diagnóstico por imagem, ou o foco é consultório?",
+        "quem": "Marcos Lima",
+        "resposta_sugerida": "Responder que, nesta reunião, o objetivo é entender o processo de agendamento de exames. Perguntar quais tipos de exame e quantas unidades entram no escopo. Só falar de casos se a empresa confirmar um nomeado no segmento."
+      }
+    ],
+    "risco_desconto": {
+      "probabilidade": "alta",
+      "justificativa": "Contrato mínimo de 24 meses em 12 unidades, preço visível antes do diagnóstico e um diretor neutro, sem urgência. A oportunidade está em qualificação, sem número de faltas definido, o que deixa o preço como única variável de comparação.",
+      "como_defender": "Não oferecer desconto nesta reunião. Ancorar o valor no custo das faltas que o Marcos medir no diagnóstico. Se a empresa tiver condições como escopo por fases ou unidade piloto, usar apenas depois de confirmá-las e somente se estiverem autorizadas."
+    },
+    "pontos_fortes": [
+      "O painel de faltas por unidade e por médico responde diretamente à visão multiunidade de uma rede de 12 clínicas.",
+      "A confirmação automática por WhatsApp está ligada ao problema central do material, que são as faltas.",
+      "O deck é curto e focado em um único problema, o que facilita a leitura na reunião."
+    ],
+    "faltou_informacao": [
+      "Integrações disponíveis com os sistemas de gestão das clínicas de imagem.",
+      "Se existe caso nomeado de clínica de diagnóstico por imagem e, em caso positivo, com quais números.",
+      "Taxa atual de faltas da rede (o Marcos ainda não informou).",
+      "Se a rede tem 12 unidades cobráveis ou se alguma delas é compartilhada.",
+      "Qual base o valor de R$ 180.000 representa no CRM.",
+      "Política de desconto, alçadas de aprovação e se contratos menores que 24 meses são aceitos.",
+      "Quem coordena a implantação e o prazo típico de onboarding.",
+      "Se a confirmação por WhatsApp usa canal oficial e como tratar dados de pacientes."
+    ]
+  }
+}

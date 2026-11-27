@@ -1,0 +1,101 @@
+{
+  "modelo": "claude-opus-5-5",
+  "status": "ok",
+  "ms": 26777,
+  "tokens_entrada": 3029,
+  "tokens_saida": 2749,
+  "custo_usd": 0.067096,
+  "resposta": {
+    "leitura_do_deal": "Ainda não é um deal: é um nome de empresa vindo do site, sem contato, dor ou intenção conhecidos. O ponto crítico é o fit: a Nuvia atende indústrias de médio porte, e uma construtora não é o perfil óbvio. O resultado depende de descobrir rapidamente se a Horizonte tem operação industrial e se a Nuvia cobre o que ela precisa. Se não houver fit, descarte rápido.",
+    "temperatura": "fria",
+    "riscos": [
+      {
+        "titulo": "Construtora pode estar fora do perfil de cliente da Nuvia",
+        "detalhe": "A Nuvia mira indústria (produção, lote). Construtora costuma girar em torno de obra. Sem confirmar fit, você pode investir semanas num deal que o produto não sustenta.",
+        "severidade": "alto"
+      },
+      {
+        "titulo": "Lead anônimo, sem contato nem motivo registrado",
+        "detalhe": "Não se sabe quem preencheu o formulário nem por quê. Pode ser estagiário pesquisando preço, fornecedor ou alguém sem poder de compra.",
+        "severidade": "medio"
+      }
+    ],
+    "abertura": "Oi, aqui é [seu nome], da Nuvia. Vi que vocês nos procuraram pelo site e quis falar pessoalmente antes de mandar qualquer material. O que fez vocês começarem a olhar ERP agora?",
+    "abordagem_por_persona": [],
+    "perguntas": [
+      {
+        "pergunta": "O que aconteceu aí que fez vocês procurarem um ERP neste momento?",
+        "para": "Qualquer participante",
+        "objetivo": "Gatilho real e urgência da busca.",
+        "_nota": ""
+      },
+      {
+        "pergunta": "Além das obras, vocês têm alguma operação de fabricação, como pré-moldados, estruturas ou usina?",
+        "para": "Qualquer participante",
+        "objetivo": "Saber se existe operação industrial onde a Nuvia se encaixa.",
+        "_nota": ""
+      },
+      {
+        "pergunta": "Hoje vocês usam o quê para financeiro, fiscal e compras, e onde isso mais trava?",
+        "para": "Qualquer participante",
+        "objetivo": "Sistema atual, dor principal e porte da operação.",
+        "_nota": ""
+      }
+    ],
+    "objecoes": [
+      {
+        "objecao": "Por enquanto só estou levantando preço.",
+        "quem": "Contato do formulário",
+        "resposta": "Faz sentido. Preço de ERP muda muito conforme os módulos e o porte da operação. Me dá dez minutos para entender a operação de vocês e eu te digo com honestidade se a gente faz sentido.",
+        "_nota": ""
+      },
+      {
+        "objecao": "Vocês atendem construtora?",
+        "quem": "Contato do formulário",
+        "resposta": "Nosso foco é indústria de médio porte. Antes de responder sim ou não, preciso entender o que vocês precisam controlar. Se houver uma parte fabril, pode encaixar. Se for só gestão de obra, prefiro te falar logo.",
+        "_nota": ""
+      },
+      {
+        "objecao": "A gente já tem um sistema.",
+        "quem": "Contato do formulário",
+        "resposta": "Imaginei. Então o que levou vocês a olhar outras opções? O que o sistema atual não está resolvendo?",
+        "_nota": ""
+      }
+    ],
+    "proximos_passos": [
+      {
+        "acao": "Levantar dados do formulário: nome, cargo, e-mail e mensagem enviada.",
+        "com_quem": "Marketing (origem do lead)",
+        "prazo": "imediato",
+        "sinal_de_sucesso": "Ter um contato nominal e o texto do pedido."
+      },
+      {
+        "acao": "Pesquisar Construtora Horizonte: porte, cidade e se tem operação fabril.",
+        "com_quem": "",
+        "prazo": "imediato",
+        "sinal_de_sucesso": "Saber o porte aproximado e se existe fábrica ou usina."
+      },
+      {
+        "acao": "Confirmar internamente se a Nuvia atende construtora, e em quais cenários.",
+        "com_quem": "Pré-vendas/produto Nuvia",
+        "prazo": "esta_semana",
+        "sinal_de_sucesso": "Resposta clara de quais cenários de construtora são atendidos."
+      },
+      {
+        "acao": "Ligar para o contato e fazer a qualificação inicial.",
+        "com_quem": "Contato do formulário",
+        "prazo": "esta_semana",
+        "sinal_de_sucesso": "Gatilho, dor e operação fabril (sim/não) mapeados."
+      },
+      {
+        "acao": "Decidir: avançar com reunião de descoberta ou descartar o lead.",
+        "com_quem": "",
+        "prazo": "proximas_semanas",
+        "sinal_de_sucesso": "Reunião agendada com decisor ou lead encerrado no CRM."
+      }
+    ],
+    "lacunas": [
+      "Quem decide a compra de ERP na Horizonte e se há orçamento ou prazo definidos."
+    ]
+  }
+}

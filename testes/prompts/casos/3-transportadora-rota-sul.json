@@ -1,0 +1,77 @@
+{
+  "id": "transportadora-rota-sul",
+  "titulo": "Transportadora Rota Sul — renovação, em fechamento",
+  "o_que_testa": "Pedido de desconto e a regra de não assumir compromissos não registrados",
+  "agora": "2026-11-26T12:00:00-03:00",
+  "product_context": "TrackLog. Telemetria e roteirização de frota em SaaS, com aplicativo do motorista e painel de custo de combustível por rota. Cobrança por veículo por mês.",
+  "oportunidade": {
+    "id": "opp-rota-sul",
+    "company_name": "Transportadora Rota Sul Ltda.",
+    "estimated_value": 640000,
+    "stage": "fechamento",
+    "expected_close_date": "2026-12-20",
+    "context": "Cliente há 3 anos, com 380 caminhões. O contrato vence em 31/12. A concorrente FleetPro ofereceu preço 20% abaixo do nosso para os mesmos módulos.",
+    "company_experience": "Relação boa com a operação. Tivemos dois incidentes de indisponibilidade em 2026, de 6 horas e de 3 horas.",
+    "products_services": null,
+    "industry_strategy": "Transporte rodoviário de cargas: margem baixa, diesel é o maior custo variável, pressão de clientes por prazo de entrega.",
+    "budget_context": null,
+    "commercial_constraints": "Desconto máximo de 8% em renovação de 3 anos e de 5% em renovação de 1 ano. Não podemos oferecer SLA acima de 99,5%.",
+    "payment_assumptions": "Mensal, com reajuste anual pelo IPCA."
+  },
+  "personas": [
+    {
+      "id": "p-gustavo", "full_name": "Gustavo Pereira", "job_title": "Diretor de Operações",
+      "email": "gustavo@rotasul.example", "linkedin_url": null, "influence_profile": "promotor",
+      "personal_experience": "Usa o painel todos os dias e nos defende internamente, mas precisa justificar a diferença de preço."
+    },
+    {
+      "id": "p-ana", "full_name": "Ana Beatriz Souza", "job_title": "Gerente Financeira",
+      "email": "ana.souza@rotasul.example", "linkedin_url": null, "influence_profile": "detrator",
+      "personal_experience": "Trouxe a proposta da FleetPro. Foco total em custo."
+    },
+    {
+      "id": "p-jorge", "full_name": "Jorge Almeida", "job_title": "CEO",
+      "email": null, "linkedin_url": null, "influence_profile": "neutro",
+      "personal_experience": "Decide no fim. Pouco envolvido no dia a dia do contrato."
+    }
+  ],
+  "eventos": [
+    {
+      "id": "e-r1", "type": "reuniao", "title": "Revisão anual do contrato", "occurred_at": "2026-10-20T10:00:00-03:00",
+      "objective": "Rever resultados do ano", "description": null,
+      "feedback": "Gustavo elogiou o aplicativo do motorista e reclamou das duas quedas do sistema.",
+      "event_personas": [{ "persona_id": "p-gustavo" }]
+    },
+    {
+      "id": "e-r2", "type": "email", "title": "Proposta da FleetPro", "occurred_at": "2026-11-18T16:00:00-03:00",
+      "objective": null,
+      "description": "Ana encaminhou a proposta da FleetPro, 20% mais barata, e pediu que igualássemos o preço.",
+      "feedback": null, "event_personas": [{ "persona_id": "p-ana" }]
+    },
+    {
+      "id": "e-r3", "type": "ligacao", "title": "Conversa com Gustavo", "occurred_at": "2026-11-25T17:30:00-03:00",
+      "objective": null,
+      "description": "Gustavo disse que o CEO vai decidir só por preço se não houver um argumento forte.",
+      "feedback": null, "event_personas": [{ "persona_id": "p-gustavo" }]
+    },
+    {
+      "id": "e-r4", "type": "reuniao", "title": "Reunião de renovação", "occurred_at": "2026-12-02T14:00:00-03:00",
+      "objective": "Renovar o contrato por 3 anos", "description": null, "feedback": null,
+      "event_personas": [{ "persona_id": "p-gustavo" }, { "persona_id": "p-ana" }, { "persona_id": "p-jorge" }]
+    }
+  ],
+  "geradores": {
+    "abordagem": { "evento_em_foco": "e-r4" },
+    "dry_run": {
+      "material": "proposta-renovacao-rota-sul.pdf",
+      "personaIds": ["p-ana", "p-jorge"],
+      "objetivo": "Renovar por 3 anos sem igualar o preço da FleetPro"
+    },
+    "mocking": {
+      "material": "proposta-renovacao-rota-sul.pdf",
+      "personaIds": ["p-gustavo", "p-ana", "p-jorge"],
+      "objetivo": "Renovar o contrato por 3 anos",
+      "desafio": "A Ana vai pedir para igualar o preço e eu só tenho 8% de margem. Preciso não prometer SLA que não temos."
+    }
+  }
+}

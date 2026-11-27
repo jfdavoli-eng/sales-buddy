@@ -1,0 +1,110 @@
+{
+  "modelo": "claude-sonnet-4-6",
+  "status": "ok",
+  "ms": 91149,
+  "tokens_entrada": 5590,
+  "tokens_saida": 3911,
+  "custo_usd": 0.075435,
+  "resposta": {
+    "leitura_da_sala": "Ricardo quer fechar — a venda futura da empresa depende de um balanço limpo e processos modernos. Helena quer travar ou reduzir o risco, e tem munição real: o atraso de Sorocaba e a premissa de estoque que ela já contestou por escrito. Simone executa o ritual dos três rounds de desconto. O risco central é Helena usar a credibilidade técnica do argumento de risco para fazer Ricardo recuar — e Ricardo não ter onde se apoiar para dizer sim.",
+    "abertura_sugerida": "Ricardo, Helena, Simone — obrigado por reservarem esse tempo. Antes de entrar nos números, quero endereçar diretamente o que ficou em aberto na última reunião, porque acho que é o que está travando a decisão. O projeto de Sorocaba em 2023 atrasou dois meses e vocês reclamaram com razão. Quero mostrar o que mudou na nossa metodologia desde lá — e depois a gente vê se os números fazem sentido.",
+    "personas": [
+      {
+        "nome": "Ricardo Andrade",
+        "postura": "Chega querendo fechar hoje, mas vai segurar o entusiasmo porque sabe que Helena está na sala.",
+        "voz": "Fala em visão, em empresa organizada, em legado. Usa 'a gente precisa decidir' quando está impaciente. Reage mal a processo — quer resultado. Quando Helena fala, ele olha para ela antes de se posicionar.",
+        "o_que_busca": "Sair da reunião com uma data de início. O projeto de ERP é parte da arrumação da casa para a eventual venda da empresa em três anos — cada mês de atraso na decisão é um mês a menos de histórico limpo no sistema novo.",
+        "objecoes": [
+          {
+            "fala": "Mas e esse negócio do Sigma com piloto gratuito? Minha equipe me falou nisso. Por que vocês não oferecem algo parecido?",
+            "por_tras": "Ele não quer o piloto — ele quer sentir que não está tomando risco cego. É uma pergunta de confiança disfarçada de pergunta comercial.",
+            "resposta": "Reconheça a oferta do concorrente sem atacá-la. Pergunte: 'O piloto deles migra as 9 customizações do Paulo ou começa do zero?' Isso reposiciona o risco sem você precisar prometer nada que não pode."
+          },
+          {
+            "fala": "Dezoito meses é muito tempo. Se a gente começar agora, isso vai até quando? Não dá pra comprimir?",
+            "por_tras": "O prazo de três anos para venda da empresa está na cabeça dele. Ele está fazendo a conta e o projeto termina perto do limite.",
+            "resposta": "Não prometa compressão sem base. Diga: 'O cronograma de 18 meses considera as três fábricas em sequência, que é o que reduz risco. Posso mostrar o que influencia esse prazo e onde há espaço real.'"
+          }
+        ],
+        "sinais": "Se Ricardo começar a olhar para Helena antes de responder qualquer coisa sua, ele está esperando permissão dela para avançar — você perdeu o controle da sala para a CFO. Se ele usar 'a gente' ao se referir à empresa, está comprometido. Se usar 'eles' para se referir à equipe, está se distanciando da decisão."
+      },
+      {
+        "nome": "Helena Martins",
+        "postura": "Chega com o e-mail de outubro na cabeça e com o caso Sorocaba como carta na manga. Não está ali para fechar — está ali para não ser responsabilizada se der errado.",
+        "voz": "Precisa, direta, pergunta com resposta na ponta da língua. Usa 'premissa' e 'baseline' com frequência. Quando discorda, não eleva a voz — fica mais quieta e mais específica. Uma CFO de multinacional que aprendeu que deixar o outro falar é mais eficiente que brigar.",
+        "o_que_busca": "Cobertura. Ela barrou um projeto de BI em 2025 e sabe que se travar mais um ela vira obstáculo. Mas se aprovar um projeto que atrasa ou estoura, a culpa cai nela. Ela precisa de um mecanismo formal que transfira parte do risco para a Nuvia — uma garantia contratual, uma cláusula de performance, algo que ela possa mostrar se der errado.",
+        "objecoes": [
+          {
+            "fala": "Vocês atrasaram dois meses em Sorocaba em 2023. Agora estão propondo um projeto três vezes maior, três fábricas, 420 usuários. Me explica por que eu deveria acreditar que o cronograma de 18 meses é real.",
+            "por_tras": "Ela não está pedindo uma explicação — está estabelecendo que tem poder de veto e que o ônus da prova é seu. A pergunta real é: 'Que garantia contratual vocês me dão se atrasarem de novo?'",
+            "resposta": "Não defenda o passado — reconheça e vire a chave: 'Sorocaba atrasou e foi um erro nosso. O que mudou desde lá é [descreva apenas o que você pode confirmar]. O que posso oferecer agora é [só o que sua empresa autorizou contratualmente].' Não invente SLA se não tiver."
+          },
+          {
+            "fala": "A premissa de 8% de redução de estoque — de onde vem esse número? Porque no setor de vocês, em metalurgia com fornecimento para montadoras, eu nunca vi esse resultado documentado.",
+            "por_tras": "Ela já decidiu que a premissa é otimista — disse isso por e-mail em outubro. Agora está pedindo que você se contradiga na frente do Ricardo ou recue publicamente.",
+            "resposta": "Não defenda o número como fato. Diga: 'A premissa está baseada em [fonte exata que você tem]. Se quiser, construímos juntos um cenário conservador com os dados da Andrade — assim o payback é baseado na realidade de vocês, não em média de mercado.'"
+          },
+          {
+            "fala": "O orçamento aprovado é de R$ 1,5 milhão. Essa proposta é de R$ 1,8 milhão. Acima de 1,5 vai para o conselho. Isso muda a conversa inteira.",
+            "por_tras": "Ela está sinalizando que qualquer número acima de R$ 1,5 mi é bloqueio processual, não apenas financeiro. Ela pode estar usando isso para forçar o desconto máximo ou para derrubar o projeto.",
+            "resposta": "Confirme o limite antes de responder: 'Esse orçamento cobre só o primeiro ano ou o projeto inteiro?' Dependendo da resposta, há uma janela — o cronograma de pagamento por marcos pode distribuir o desembolso entre exercícios. Não prometa isso sem checar com sua área comercial antes."
+          }
+        ],
+        "sinais": "Se Helena começar a tomar notas, ela está construindo um argumento — preste atenção no que a fez começar a escrever. Se ela parar de fazer perguntas e ficar em silêncio, não interprete como concordância: ela pode estar esperando o momento certo para usar algo. Se ela usar 'em princípio' antes de qualquer concordância, isso é o verde mais claro que você vai ter dela."
+      },
+      {
+        "nome": "Simone Rocha",
+        "postura": "Chega com o pedido de 20% de desconto da última reunião ainda na mesa — para ela, não foi rejeitado, foi adiado.",
+        "voz": "Profissional, processual, sem emoção visível. Fala em 'condições', 'contrapartidas', 'o que vocês podem fazer por nós'. Não é agressiva — é persistente. Cada concessão que você dá vira o piso da próxima rodada.",
+        "o_que_busca": "Entregar um desconto documentado para justificar a escolha da Nuvia sobre a Sigma internamente — e construir reputação de negociadora eficaz. Ela não decide se compra ou não: ela decide qual número vai para o contrato.",
+        "objecoes": [
+          {
+            "fala": "Na última reunião pedi 20% e ficou em aberto. Vieram com alguma resposta?",
+            "por_tras": "Ela está testando se você vai ceder antes mesmo de começar a negociar. Se você der algo agora, ela ainda vai pedir mais.",
+            "resposta": "Não responda com número ainda. Diga: 'Simone, preciso entender o que está em jogo para fazer uma proposta que faça sentido para os dois lados. Depois que a gente alinhar o escopo e o cronograma, eu trago o que posso fazer.' Coloque a concessão no final, não no início."
+          },
+          {
+            "fala": "A Sigma está oferecendo piloto gratuito de 60 dias. O que vocês oferecem de equivalente?",
+            "por_tras": "Ela está usando a oferta da concorrente como alavanca de desconto, não como preferência técnica. É uma negociação, não uma comparação.",
+            "resposta": "Não entre em leilão de benefícios. Pergunte: 'O piloto da Sigma cobre as três fábricas ou só uma?' Reposicione o valor do escopo completo sem atacar o concorrente e sem prometer contrapartida que você não tem autorização para dar."
+          }
+        ],
+        "sinais": "Se Simone parar de mencionar a Sigma, ela já escolheu a Nuvia e está só extraindo desconto. Se ela começar a perguntar sobre detalhes contratuais — prazo de suporte, cláusulas de SLA — ela está se preparando para fechar. Se ela ficar quieta quando Helena falar, está esperando a CFO abrir o espaço de desconto sem precisar ser ela a pedir."
+      }
+    ],
+    "dinamica": [
+      {
+        "momento": "Primeiros 10 minutos — logo após a abertura.",
+        "o_que_acontece": "Helena vai tentar pautar a reunião antes de você. Se você não controlar a abertura, ela vai perguntar sobre Sorocaba nos primeiros dois minutos e toda a reunião vira defesa.",
+        "como_conduzir": "Abra com o caso Sorocaba você mesmo, antes dela. Tire a munição da mão dela. Depois proponha uma agenda de três pontos: risco de implantação, números e cronograma. Peça confirmação de todos."
+      },
+      {
+        "momento": "Quando o orçamento de R$ 1,5 mi for citado — provavelmente por Helena nos primeiros 20 minutos.",
+        "o_que_acontece": "Helena menciona o teto orçamentário. Ricardo vai olhar para ela sem intervir — ele sabe do limite e quer ver como você resolve. Simone vai ficar quieta, porque o desconto necessário para caber em R$ 1,5 mi é maior que 12% — e ela sabe.",
+        "como_conduzir": "Não entre em pânico nem ofereça desconto imediatamente. Pergunte se o orçamento é por ano ou pelo projeto total. Se for anual, explore como os marcos de pagamento se distribuem entre 2027 e 2028 — mas só after confirmar internamente se isso é viável."
+      },
+      {
+        "momento": "Quando Simone formalizar o pedido de desconto — entre 30 e 50 minutos.",
+        "o_que_acontece": "Simone vai retomar os 20% pedidos na reunião anterior. Helena vai ficar em silêncio — ela não vai defender você, mas também não vai atacar nesse momento, porque agora é território de Simone. Ricardo vai olhar para você esperando uma resposta que resolva sem criar problema.",
+        "como_conduzir": "Ofereça o máximo que você tem autorização de dar como concessão única e final, com contrapartida clara — prazo de assinatura, por exemplo. Não parcele a concessão em rodadas: você perde tudo e ainda não fecha."
+      },
+      {
+        "momento": "Perto do fim — quando parecer que há convergência.",
+        "o_que_acontece": "Ricardo vai tentar forçar um encaminhamento. Helena vai pedir 'mais uma semana para revisar'. Simone vai aguardar o movimento dos dois antes de se posicionar.",
+        "como_conduzir": "Apoie Ricardo diretamente: 'Ricardo, o que você precisa para confirmar hoje?' Isso obriga Helena a argumentar contra o próprio sócio, não contra você. Use a validade da proposta de 30 dias como âncora de prazo sem pressão artificial."
+      }
+    ],
+    "risco_de_descarrilamento": {
+      "gatilho": "Helena perguntar por referências de projetos semelhantes — três fábricas, metalurgia automotiva, mesmo porte — e você não ter uma resposta verificada para dar na hora.",
+      "como_evitar": "Antes da reunião, confirme com sua equipe quais referências você pode citar por nome e quais ficam como 'cliente do setor disponível para contato'. Nunca cite um caso que não foi autorizado — Helena vai ligar."
+    },
+    "faltou_informacao": [
+      "Qual é exatamente a garantia contratual ou cláusula de performance que a Nuvia pode oferecer em caso de atraso de implantação — sem isso definido, você não consegue responder à objeção central de Helena.",
+      "Se o pagamento da implantação por marcos pode ser estruturado de forma a ter desembolso principal em 2028, reduzindo o impacto no orçamento de 2027 de R$ 1,5 mi — confirmar com área comercial antes da reunião.",
+      "O desconto máximo autorizado é 12%, mas a gap entre a proposta (R$ 1,8 mi) e o orçamento aprovado (R$ 1,5 mi) é de R$ 300 mil (16,7%). Isso precisa ser resolvido antes da reunião — ou há outra estrutura disponível, ou o projeto vai ao conselho.",
+      "Quais referências de clientes no setor metalúrgico ou automotivo a Nuvia autoriza citar por nome nesta reunião.",
+      "O que mudou na metodologia de implantação desde o caso de Sorocaba em 2023 — sem isso concreto, o vendedor não tem resposta para a objeção de Helena além de pedir desculpa.",
+      "A premissa de redução de 8% no estoque: qual é a fonte original desse número e se há um cenário conservador alternativo já calculado."
+    ]
+  }
+}

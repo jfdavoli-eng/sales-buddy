@@ -1,0 +1,109 @@
+{
+  "modelo": "claude-sonnet-4-6",
+  "status": "ok",
+  "ms": 35919,
+  "tokens_entrada": 2514,
+  "tokens_saida": 1745,
+  "custo_usd": 0.033717,
+  "resposta": {
+    "leitura_do_deal": "Deal em qualificação inicial com sinal fraco de urgência. Marcos reconhece o problema de faltas mas não o quantificou — sem número, sem dor concreta, sem pressão para comprar. Fernanda é promotora ainda sem voz ativa no processo. A reunião de 01/12 é o momento que define se o deal avança ou esfria.",
+    "temperatura": "fria",
+    "riscos": [
+      {
+        "titulo": "Marcos sem urgência e sem métrica de dano",
+        "detalhe": "Sem saber a taxa de faltas nem o custo operacional, Marcos não tem argumento interno para priorizar o projeto. Deal pode ficar em standby indefinido.",
+        "severidade": "alto"
+      },
+      {
+        "titulo": "Fernanda sem visibilidade ou voz no processo",
+        "detalhe": "Promotora com contato operacional diário, mas ainda não acionada. Se a decisão ficar só com Marcos, o deal perde seu maior aliado interno.",
+        "severidade": "medio"
+      },
+      {
+        "titulo": "Decisor financeiro desconhecido",
+        "detalhe": "R$ 180 mil anuais exigem aprovação além de Marcos. Não saber quem autoriza impede antecipar bloqueios de orçamento.",
+        "severidade": "medio"
+      }
+    ],
+    "abertura": "Marcos, antes de entrarmos no diagnóstico dia 1º, queria entender melhor o impacto das faltas hoje — volume, perfil de exame, retrabalho da equipe. Isso vai ajudar a reunião render mais.",
+    "abordagem_por_persona": [
+      {
+        "persona": "Marcos Lima",
+        "papel": "Neutro com poder de operações; provavelmente influencia a decisão final.",
+        "angulo": "Transformar a percepção vaga de 'taxa de faltas alta' em número e custo. Urgência nasce do dado, não da conversa.",
+        "evitar": "Apresentar solução antes de ele reconhecer a dor em termos concretos."
+      },
+      {
+        "persona": "Fernanda Costa",
+        "papel": "Promotora operacional; pode construir o caso internamente se ativada.",
+        "angulo": "Explorar o impacto no dia a dia da equipe de atendimento: retrabalho, ligações de confirmação, reclamações. Ela já sente a dor — deixe ela articular.",
+        "evitar": "Posicioná-la como subordinada a Marcos; trate como especialista no problema."
+      }
+    ],
+    "perguntas": [
+      {
+        "pergunta": "Fernanda, numa semana normal, quanto tempo a equipe gasta em ligações de confirmação e reagendamento por causa de faltas?",
+        "para": "Fernanda Costa",
+        "objetivo": "Quantificar o custo operacional e criar âncora de valor."
+      },
+      {
+        "pergunta": "Marcos, se vocês soubessem hoje a taxa exata de faltas por unidade, isso mudaria alguma decisão de gestão?",
+        "para": "Marcos Lima",
+        "objetivo": "Testar se dado concreto gera urgência real."
+      },
+      {
+        "pergunta": "Como está sendo feita hoje a confirmação de consultas — tem alguém responsável por isso ou cada clínica resolve do seu jeito?",
+        "para": "Qualquer participante",
+        "objetivo": "Mapear fragmentação do processo e identificar pontos de dor."
+      }
+    ],
+    "objecoes": [
+      {
+        "objecao": "A gente já usa um sistema interno, não sei se precisamos de mais uma ferramenta.",
+        "quem": "Marcos Lima",
+        "resposta": "Faz sentido. A pergunta não é substituir o sistema, é o sistema atual conseguindo reduzir falta e gerar visibilidade por unidade? Se já resolve, a conversa para aqui mesmo."
+      },
+      {
+        "objecao": "O time de atendimento já é pequeno, não teria como absorver uma mudança agora.",
+        "quem": "Fernanda Costa",
+        "resposta": "Exatamente por isso que vale avaliar — a ideia é tirar carga do time, não adicionar. Mas quero entender o processo de vocês primeiro antes de afirmar qualquer coisa."
+      },
+      {
+        "objecao": "Preciso ver orçamento para 2027, ainda não temos isso definido.",
+        "quem": "Marcos Lima",
+        "resposta": "Entendo. Quem mais está envolvido nessa definição? Dependendo do impacto que a gente mapear, pode fazer sentido levar os números para essa conversa de orçamento."
+      }
+    ],
+    "proximos_passos": [
+      {
+        "acao": "Enviar mensagem a Marcos antes de 01/12 pedindo dados de faltas que ele tiver.",
+        "com_quem": "Marcos Lima",
+        "prazo": "imediato",
+        "sinal_de_sucesso": "Marcos responde com qualquer número ou confirma que vai buscar o dado."
+      },
+      {
+        "acao": "Preparar duas ou três perguntas de diagnóstico focadas em custo operacional para a reunião.",
+        "com_quem": "",
+        "prazo": "imediato",
+        "sinal_de_sucesso": "Roteiro pronto antes de 01/12."
+      },
+      {
+        "acao": "Na reunião de 01/12, identificar quem aprova orçamento acima de Marcos.",
+        "com_quem": "Marcos Lima",
+        "prazo": "proximas_semanas",
+        "sinal_de_sucesso": "Nome ou cargo do decisor financeiro mapeado."
+      },
+      {
+        "acao": "Na reunião de 01/12, garantir que Fernanda fale sobre o impacto operacional em voz alta.",
+        "com_quem": "Fernanda Costa",
+        "prazo": "proximas_semanas",
+        "sinal_de_sucesso": "Fernanda descreve o problema com detalhes concretos na frente de Marcos."
+      }
+    ],
+    "lacunas": [
+      "Taxa real de faltas e custo operacional associado — sem esse número, não há base para proposta de valor ou urgência.",
+      "Quem aprova o orçamento final (R$ 180 mil anuais exigem alçada além de Marcos) — desconhecido.",
+      "Se há sistema atual de agendamento e quais suas limitações — sem isso, não dá para posicionar diferencial."
+    ]
+  }
+}

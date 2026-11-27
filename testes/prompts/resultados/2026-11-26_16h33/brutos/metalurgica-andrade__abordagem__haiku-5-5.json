@@ -1,0 +1,9 @@
+{
+  "modelo": "claude-haiku-5-5",
+  "status": "cortada",
+  "ms": 40985,
+  "tokens_entrada": 4741,
+  "tokens_saida": 8000,
+  "custo_usd": 0.0044741,
+  "resposta": ""
+}

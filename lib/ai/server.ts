@@ -133,8 +133,8 @@ function dataCurta(iso: string): string {
  * Sem a data de hoje, o modelo não distingue passado de futuro: uma reunião
  * marcada para daqui a dois dias virava "reunião sem feedback registrado".
  */
-export function hojeExtenso(): string {
-  return new Date().toLocaleDateString('pt-BR', {
+export function hojeExtenso(agora: Date = new Date()): string {
+  return agora.toLocaleDateString('pt-BR', {
     timeZone: FUSO,
     weekday: 'long',
     day: '2-digit',
@@ -143,8 +143,8 @@ export function hojeExtenso(): string {
   })
 }
 
-export function ehFuturo(iso: string): boolean {
-  return new Date(iso).getTime() > Date.now()
+export function ehFuturo(iso: string, agora: Date = new Date()): boolean {
+  return new Date(iso).getTime() > agora.getTime()
 }
 
 /**
@@ -156,9 +156,10 @@ export function ehFuturo(iso: string): boolean {
  */
 function eventoParaTexto(
   evento: Record<string, any>,
-  nomePorPersonaId: Map<string, string>
+  nomePorPersonaId: Map<string, string>,
+  agora: Date = new Date()
 ): string {
-  const agendado = ehFuturo(evento.occurred_at)
+  const agendado = ehFuturo(evento.occurred_at, agora)
   const cabecalho = `### ${dataCurta(evento.occurred_at)} · ${ROTULO_TIPO[evento.type] ?? evento.type} — ${evento.title}${agendado ? ' [AGENDADO — ainda não aconteceu]' : ''}`
   const linhas: string[] = []
 
@@ -236,8 +237,38 @@ export async function carregarContexto(
     .order('occurred_at', { ascending: false })
     .limit(LIMITE_EVENTOS)
 
-  const listaPersonas = todasPersonas ?? []
-  const eventos = eventosRecentes ?? []
+  return montarContexto({
+    oportunidade,
+    productContext: organizacao?.product_context ?? null,
+    personas: todasPersonas ?? [],
+    eventos: eventosRecentes ?? [],
+    personaIdsSelecionadas,
+  })
+}
+
+/**
+ * Monta o texto enviado à IA a partir de dados já carregados.
+ *
+ * Separado da busca no banco para que os testes de regressão (testes/prompts)
+ * usem exatamente a mesma formatação com dados fictícios, sem tocar no
+ * Supabase. `agora` permite fixar a "data de hoje" nos testes.
+ */
+export function montarContexto(dados: {
+  oportunidade: Record<string, any>
+  productContext: string | null
+  personas: Record<string, any>[]
+  eventos: Record<string, any>[]
+  personaIdsSelecionadas?: string[]
+  agora?: Date
+}): ContextoOportunidade {
+  const { oportunidade, productContext, personaIdsSelecionadas } = dados
+  const agora = dados.agora ?? new Date()
+  const listaPersonas = dados.personas
+  // Os mais recentes primeiro, para o recorte pegar os certos (D10). No app a
+  // consulta já vem assim; os testes podem mandar em qualquer ordem.
+  const eventos = [...dados.eventos]
+    .sort((a, b) => new Date(b.occurred_at).getTime() - new Date(a.occurred_at).getTime())
+    .slice(0, LIMITE_EVENTOS)
 
   // Mapa completo de nomes: os participantes de um evento podem incluir
   // personas que não foram selecionadas para a reunião atual.
@@ -267,7 +298,7 @@ export async function carregarContexto(
       ? 'Nenhum evento registrado. Não presuma histórico de relacionamento.'
       : [...eventos]
           .reverse()
-          .map((e) => eventoParaTexto(e, nomePorPersonaId))
+          .map((e) => eventoParaTexto(e, nomePorPersonaId, agora))
           .join('\n\n')
 
   const tituloEventos =
@@ -278,13 +309,13 @@ export async function carregarContexto(
   // O portfólio vem primeiro: ele enquadra tudo o que vem depois. Sem saber o
   // que o vendedor vende, a IA infere a partir do material anexado — o que
   // funciona com um catálogo e falha com uma proposta comercial.
-  const contextoProduto = (organizacao?.product_context ?? '').trim()
+  const contextoProduto = (productContext ?? '').trim()
   const blocoProduto = contextoProduto
     ? `## O QUE O VENDEDOR VENDE\n${contextoProduto}`
     : '## O QUE O VENDEDOR VENDE\nNão informado. Infira a partir do material anexado e não afirme capacidades que o material não sustenta.'
 
   const texto = [
-    `## DATA DE HOJE\n${hojeExtenso()}. Eventos com data posterior estão agendados e ainda não aconteceram.`,
+    `## DATA DE HOJE\n${hojeExtenso(agora)}. Eventos com data posterior estão agendados e ainda não aconteceram.`,
     '',
     blocoProduto,
     '',
@@ -373,7 +404,7 @@ export async function carregarPdf(
  * antes. Em vez de brigar com isso no prompt, recortamos do primeiro `{` até o
  * último `}` — mais robusto e sem custo.
  */
-function extrairJson(texto: string): any {
+export function extrairJson(texto: string): any {
   const limpo = texto.replace(/```json/gi, '').replace(/```/g, '').trim()
   const inicio = limpo.indexOf('{')
   const fim = limpo.lastIndexOf('}')
@@ -395,11 +426,23 @@ export type BlocoConteudo =
  *
  * `max_tokens` em 4000 por decisão anterior: 2000 truncava o Roteiro.
  */
-export async function gerarJson(
+export type RespostaModelo = {
+  texto: string
+  stopReason: string | null
+  usage: { input_tokens: number; output_tokens: number }
+}
+
+/**
+ * Chama o modelo e devolve o texto bruto, o motivo de parada e o consumo de
+ * tokens. Usada pelo app (via gerarJson) e pelos testes de regressão, que
+ * escolhem o modelo e medem custo.
+ */
+export async function chamarModelo(
   system: string,
   blocos: BlocoConteudo[],
-  maxTokens = 4000
-): Promise<any> {
+  maxTokens = 4000,
+  modelo: string = MODEL
+): Promise<RespostaModelo> {
   const apiKey = process.env.ANTHROPIC_API_KEY
   if (!apiKey) {
     throw new Error(
@@ -410,7 +453,7 @@ export async function gerarJson(
   const anthropic = new Anthropic({ apiKey })
 
   const resposta = await anthropic.messages.create({
-    model: MODEL,
+    model: modelo,
     max_tokens: maxTokens,
     system,
     messages: [{ role: 'user', content: blocos as any }],
@@ -421,13 +464,35 @@ export async function gerarJson(
     .map((bloco: any) => bloco.text)
     .join('\n')
 
-  if (resposta.stop_reason === 'max_tokens') {
+  return {
+    texto,
+    stopReason: resposta.stop_reason ?? null,
+    usage: {
+      input_tokens: resposta.usage.input_tokens,
+      output_tokens: resposta.usage.output_tokens,
+    },
+  }
+}
+
+/**
+ * Chama o modelo do app (MODEL) e devolve o JSON já parseado.
+ *
+ * `max_tokens` em 4000 por decisão anterior: 2000 truncava o Roteiro.
+ */
+export async function gerarJson(
+  system: string,
+  blocos: BlocoConteudo[],
+  maxTokens = 4000
+): Promise<any> {
+  const resposta = await chamarModelo(system, blocos, maxTokens)
+
+  if (resposta.stopReason === 'max_tokens') {
     throw new Error(
       'A resposta foi cortada por limite de tamanho. Selecione menos personas ou um documento menor.'
     )
   }
 
-  return extrairJson(texto)
+  return extrairJson(resposta.texto)
 }
 
 /* -------------------------------------------------------------------------- */

@@ -50,7 +50,7 @@ Todas em `app/api/`, com limite de 60 segundos por chamada (meta de resposta: 45
 | `/api/dry-run` | Dry Run de um material em PDF | `dryrun` | 8.000 tokens |
 | `/api/mocking-meeting` | Mocking Meeting | `mocking` | 8.000 tokens |
 
-O texto de cada prompt fica no próprio arquivo da rota, na constante `SYSTEM`.
+O texto de cada prompt e a montagem da mensagem ficam em `lib/ai/prompts/` (`abordagem.ts`, `dry-run.ts` e `mocking-meeting.ts`). As rotas e os testes de regressão usam os mesmos arquivos.
 
 ## Núcleo da IA — `lib/ai/server.ts`
 
@@ -58,12 +58,14 @@ O texto de cada prompt fica no próprio arquivo da rota, na constante `SYSTEM`.
 | --- | --- |
 | `MODEL` | Modelo usado por todas as rotas. Na V1.0: `claude-sonnet-4-6` |
 | `supabaseFromRequest` | Cria o acesso ao banco com o login do vendedor, para o RLS valer |
-| `carregarContexto` | Monta o texto enviado à IA: oportunidade, personas, os 15 eventos mais recentes (D10) e o contexto global de produto |
+| `carregarContexto` | Busca no banco a oportunidade, as personas, os 15 eventos mais recentes (D10) e o contexto global de produto |
+| `montarContexto` | Transforma esses dados no texto enviado à IA. Separada da busca para os testes usarem a mesma formatação com dados fictícios |
 | `carregarPdf` | Baixa o PDF do armazenamento (limite de 10 MB) |
-| `gerarJson` | Chama a Anthropic e devolve a resposta em JSON |
+| `chamarModelo` | Chama a Anthropic com o modelo escolhido e devolve texto, motivo de parada e tokens usados |
+| `gerarJson` | Usa `chamarModelo` com o modelo do app e devolve a resposta em JSON |
 | `salvarOutput` | Grava o resultado em `ai_outputs`, ligado ou não a um evento |
 
-Atenção: `carregarContexto` lê todas as colunas de oportunidades e personas (`select('*')`). Uma coluna nova passa a ir para a IA automaticamente. Isso inclui hoje nome, e-mail e LinkedIn das personas, e muda na semana 2 da V2 (LGPD).
+Atenção: a busca lê todas as colunas de oportunidades e personas (`select('*')`). Uma coluna nova passa a ir para a IA automaticamente. Isso inclui hoje nome, e-mail e LinkedIn das personas, e muda na semana 2 da V2 (LGPD).
 
 ## Banco de dados (Supabase)
 
@@ -96,7 +98,12 @@ A estrutura completa, com colunas, regras e gatilhos, está em `supabase/schema_
 | A regra "editar próprio perfil" permite ao usuário mudar a própria organização e o próprio papel | Quem souber o código de outra organização poderia se mover para ela e ver os dados; qualquer vendedor poderia se promover a gestor | Semana 1 da V2, junto com o MFA |
 | As regras "criar organização no cadastro" e "criar próprio perfil" não são usadas pelo app (o gatilho já faz isso) | Permitem criar organizações soltas | Mesma correção |
 | Arquivos ficam no armazenamento depois que a oportunidade é apagada | Dados sobram após a exclusão (LGPD) | Item de retenção, semana 3 |
+| O Mocking Meeting levou 71 e 91 segundos em dois dos três casos do teste de 26/11; as rotas de IA têm limite de 60 segundos | Em deals ricos, a geração pode ser interrompida antes de terminar | Semana 1 da V2 |
 | O gestor vê todas as oportunidades da organização | Precisa ser compatível com a decisão de que cada vendedor vê só as suas | Ao desenhar o compartilhamento, semana 4 |
+
+## Testes de regressão dos prompts
+
+Em `testes/prompts/`. Rodam os geradores com casos fictícios em vários modelos e geram um relatório de qualidade, tempo e custo. Instruções em `testes/prompts/LEIAME.md`.
 
 ## Variáveis de ambiente
 

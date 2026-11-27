@@ -1,0 +1,9 @@
+{
+  "modelo": "claude-sonnet-5-5",
+  "status": "cortada",
+  "ms": 70712,
+  "tokens_entrada": 5972,
+  "tokens_saida": 8000,
+  "custo_usd": 0.091944,
+  "resposta": ""
+}

@@ -7,6 +7,13 @@ Cada entrega da V2 acrescenta uma linha em "Em desenvolvimento" no mesmo commit 
 
 ### Registro e governança
 - Registro da V1: este CHANGELOG, mapa do sistema (`docs/ARQUITETURA.md`), registro de decisões (`docs/DECISOES.md`), instruções para o Claude (`CLAUDE.md`) e cópia da estrutura do banco (`supabase/schema_v1.sql`).
+- Testes de regressão dos prompts: 4 casos fictícios, 3 materiais em PDF e o comando `npm run testar-prompts`, que compara modelos em qualidade, tempo e custo (`testes/prompts/`).
+
+- Escolha do modelo de IA: mantido o Sonnet 4.6, depois da comparação com Sonnet 5.5, Opus 5.5 e Haiku 5.5 (relatório em `testes/prompts/resultados/2026-11-26_16h33/`).
+
+### Técnico
+- No computador do desenvolvedor, a tela de login mostra o motivo técnico do erro. Em produção, a mensagem continua genérica.
+- Os três prompts passaram para `lib/ai/prompts/`, usados pelo app e pelos testes. A montagem do texto enviado à IA virou a função `montarContexto`, separada da busca no banco. Nada mudou para o usuário.
 
 ## [1.0] — 23/09/2026
 

@@ -1,0 +1,91 @@
+{
+  "modelo": "claude-haiku-5-5",
+  "status": "ok",
+  "ms": 13502,
+  "tokens_entrada": 3029,
+  "tokens_saida": 2886,
+  "custo_usd": 0.0017459,
+  "resposta": {
+    "leitura_do_deal": "Lead de site com apenas o nome da empresa. Não sabemos quem é o contato, o que ele buscava nem o porte da Horizonte. Pelo nome, é construtora, e o ERP da Nuvia foi desenhado para indústrias de 200 a 1.500 funcionários com produção, suprimentos e rastreabilidade de lote. O fit ainda não está demonstrado. Antes de qualquer proposta, é preciso confirmar se há operação industrial e porte compatível.",
+    "temperatura": "fria",
+    "riscos": [
+      {
+        "titulo": "Fit de segmento e porte não confirmados",
+        "detalhe": "Construtora pode executar obras sem operação fabril, e a proposta de valor da Nuvia pressupõe produção e rastreabilidade de lote. Sem essa confirmação, o deal pode consumir tempo sem chance real.",
+        "severidade": "alto"
+      },
+      {
+        "titulo": "Nenhum decisor identificado",
+        "detalhe": "Não há contato nem cargo cadastrados. Quem preencheu o formulário pode não ter poder de compra nem influência sobre o sistema atual.",
+        "severidade": "medio"
+      }
+    ],
+    "abertura": "Recebemos o contato da Construtora Horizonte pelo nosso site e queria entender o que motivou a busca. Como vocês organizam hoje o controle de obras, compras e faturamento?",
+    "abordagem_por_persona": [],
+    "perguntas": [
+      {
+        "pergunta": "Como a Horizonte controla hoje compras, estoque de materiais e custos por obra?",
+        "para": "Qualquer participante",
+        "objetivo": "Identificar se há processos de suprimentos e custo com dor real e se existem ferramentas em uso."
+      },
+      {
+        "pergunta": "A Horizonte fabrica algum insumo próprio, como pré-moldados ou argamassa, ou só executa obras?",
+        "para": "Qualquer participante",
+        "objetivo": "Confirmar se existe operação industrial que justifique o escopo de produção e rastreabilidade do ERP."
+      },
+      {
+        "pergunta": "Quem mais precisaria participar de uma decisão sobre troca ou melhoria de sistema de gestão?",
+        "para": "Qualquer participante",
+        "objetivo": "Mapear decisores, influenciadores e a alçada de aprovação."
+      }
+    ],
+    "objecoes": [
+      {
+        "objecao": "Já usamos planilhas e um sistema de obras. Não vemos motivo para trocar.",
+        "quem": "Não identificado (sem persona cadastrada)",
+        "resposta": "Faz sentido. Quais partes desse processo hoje geram mais retrabalho ou demora para fechar o mês? Assim vemos se faz sentido conversar ou se não é o momento."
+      },
+      {
+        "objecao": "Nossa operação não é indústria. Isso serve para a gente?",
+        "quem": "Não identificado (sem persona cadastrada)",
+        "resposta": "Essa é justamente a primeira coisa a validar. Me conta como funciona a parte de suprimentos e de produção de vocês, se existir, para eu avaliar honestamente se encaixa."
+      },
+      {
+        "objecao": "Manda uma proposta por e-mail que a gente analisa.",
+        "quem": "Não identificado (sem persona cadastrada)",
+        "resposta": "Posso mandar, mas sem entender o cenário a proposta vai ser genérica. Me dá 20 minutos para entender o processo de vocês e aí monto algo que faça sentido."
+      }
+    ],
+    "proximos_passos": [
+      {
+        "acao": "Pesquisar porte, segmento e se a Horizonte tem operação industrial própria.",
+        "com_quem": "",
+        "prazo": "imediato",
+        "sinal_de_sucesso": "Ficha da empresa com porte e tipo de operação preenchida."
+      },
+      {
+        "acao": "Retornar o lead e agendar 20 a 30 minutos de diagnóstico.",
+        "com_quem": "Contato que preencheu o formulário no site",
+        "prazo": "esta_semana",
+        "sinal_de_sucesso": "Reunião marcada com data e pelo menos um nome de cargo confirmado."
+      },
+      {
+        "acao": "Registrar no CRM o nome, cargo e origem exata do contato.",
+        "com_quem": "",
+        "prazo": "esta_semana",
+        "sinal_de_sucesso": "Pessoa cadastrada com cargo e canal de origem preenchidos."
+      },
+      {
+        "acao": "Se o fit for confirmado, mapear decisores de TI, financeiro e operações.",
+        "com_quem": "Contato da Horizonte",
+        "prazo": "proximas_semanas",
+        "sinal_de_sucesso": "Pelo menos três pessoas com papel e posição na decisão identificados."
+      }
+    ],
+    "lacunas": [
+      "A Horizonte tem operação industrial ou fabril própria, ou apenas executa obras?",
+      "Qual o porte da empresa em número de funcionários e faturamento?",
+      "O que motivou o contato pelo site e quem preencheu o formulário?"
+    ]
+  }
+}

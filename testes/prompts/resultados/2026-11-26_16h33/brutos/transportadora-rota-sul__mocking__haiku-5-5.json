@@ -1,0 +1,105 @@
+{
+  "modelo": "claude-haiku-5-5",
+  "status": "ok",
+  "ms": 29018,
+  "tokens_entrada": 5972,
+  "tokens_saida": 6057,
+  "custo_usd": 0.0036257,
+  "resposta": {
+    "leitura_da_sala": "Gustavo é o aliado, mas precisa de argumento para justificar um preço 5% acima do que a Ana trouxe da FleetPro, que está 20% abaixo. Ana é a detratora com foco em custo, e o CEO Jorge decide no fim. Gustavo já avisou que ele pode decidir só por preço se não houver argumento forte. O risco central é a reunião virar uma negociação de preço sem valor defendido, e o vendedor ceder além dos 8% permitidos ou prometer um SLA acima de 99,5% para ganhar a discussão.",
+    "abertura_sugerida": "Antes de falar de preço, quero reconhecer o que vocês já sentiram na operação: as duas quedas em 2026 foram um problema real e eu não vou tratá-las como detalhe. Hoje quero mostrar as condições da renovação de 3 anos e o que está incluído, para decidirmos com clareza o que pesa na comparação com a FleetPro.",
+    "personas": [
+      {
+        "nome": "Gustavo Pereira",
+        "postura": "Aliado que usa o produto todo dia e quer ver a renovação aprovada, mas chega com a cobrança de justificar a diferença de preço.",
+        "voz": "Direto e prático, fala de operação e de dia a dia da frota. Valoriza exemplo concreto e reconhece o que funciona antes de criticar. Quando pressionado pela Ana, fica defensivo e pede números. Não gosta de promessa vaga.",
+        "o_que_busca": "Sair da reunião com uma justificativa que ele consiga levar ao CEO para manter a TrackLog sem parecer que aceitou cegamente um preço maior. Também quer que os incidentes de 2026 não se repitam.",
+        "objecoes": [
+          {
+            "fala": "Eu defendo esse sistema todo dia, mas a Ana tem uma proposta 20% mais barata e eu preciso explicar para o Jorge por que pagamos mais.",
+            "por_tras": "Ele precisa de uma razão que se sustente sozinha perante o CEO, não de um elogio ao produto.",
+            "resposta": "Diferença de preço se justifica com o que a Rota Sul usa e perde se sair: telemetria, roteirização, aplicativo do motorista e o painel de custo de combustível por rota, que está na proposta. Vale mostrar a ele o que cada um desses módulos resolve no dia a dia dele para levar à Ana."
+          },
+          {
+            "fala": "Vocês caíram duas vezes este ano. Como eu garanto que isso não acontece de novo se eu vou pagar mais?",
+            "por_tras": "Ele quer saber se a TrackLog assume risco concreto, porque se o sistema cair de novo a responsabilidade é dele.",
+            "resposta": "O nível de serviço contratado é de 99,5% ao mês, com suporte 24x7 para incidentes críticos, e não posso oferecer nada acima disso. Pergunte a ele o que precisa estar no contrato para se sentir seguro e leve essa pergunta internamente antes de prometer qualquer compensação."
+          }
+        ],
+        "sinais": "Se ele começa a usar o painel e o aplicativo como exemplo na conversa, está ganhando argumento para defender a renovação. Se responde à Ana só com números e evita falar de operação, está se sentindo sozinho e precisa de apoio do vendedor."
+      },
+      {
+        "nome": "Ana Beatriz Souza",
+        "postura": "Detratora que trouxe a proposta concorrente e chega com o objetivo de igualar o preço, sem interesse no valor do produto.",
+        "voz": "Objetiva e seca, fala em percentual e em total anual. Interrompe quando a conversa foge de números. Não se impressiona com elogios nem com histórias de operação. Quando alguém tenta contornar o preço, repete a pergunta.",
+        "o_que_busca": "Reduzir o custo anual de tecnologia da empresa, que é margem baixa, e mostrar que a área financeira fez o trabalho de comparar o mercado. Ela quer que o vendedor reconheça a diferença.",
+        "objecoes": [
+          {
+            "fala": "A FleetPro cobra 20% a menos pelos mesmos módulos. Por que eu deveria aceitar pagar mais por uma coisa igual?",
+            "por_tras": "Ela não está pedindo qualidade, está pedindo que o preço caia para o nível do concorrente, sem olhar o que muda entre as duas propostas.",
+            "resposta": "Os módulos podem ser parecidos, mas a comparação precisa ser feita pelo que está incluído e pelo nível de serviço. Pergunte à Ana o que a proposta da FleetPro inclui em disponibilidade e suporte e quais custos extras ela tem, porque não sabemos isso e não devemos especular na sala."
+          },
+          {
+            "fala": "Vocês me dizem para renovar por 3 anos, mas se o preço é o mesmo do primeiro ano eu não tenho motivo para me comprometer tanto tempo.",
+            "por_tras": "Ela quer entender se o contrato de 3 anos é de fato vantagem ou se só prende a empresa.",
+            "resposta": "A renovação por 3 anos sai a R$133,00 por veículo por mês, contra R$140,00 no contrato de 1 ano, e o reajuste é anual pelo IPCA. Mostre o total anual de cada opção, sem prometer nada que não esteja no documento."
+          },
+          {
+            "fala": "Você tem 8% de desconto. Igualar a FleetPro é 20%. Então não tem como fechar, certo?",
+            "por_tras": "Ela testa se o vendedor tem margem real ou se está blefando, e quer ver se ele aceita o número dela sem questionar.",
+            "resposta": "Não vou igualar 20%, porque está fora do que posso oferecer. Reforce que o desconto disponível vale para a renovação de 3 anos e volte para o valor entregue, sem entrar em negociação de percentual que a empresa não autorizou."
+          }
+        ],
+        "sinais": "Se ela para de falar de percentual e pergunta o que está incluído, está abrindo espaço para comparação de valor. Se repete a mesma cobrança de preço e ignora o que o vendedor diz, a reunião não tem avanço e ela pode estar só registrando posição para o CEO."
+      },
+      {
+        "nome": "Jorge Almeida",
+        "postura": "Neutro que decide no fim e chega pouco envolvido no dia a dia do contrato, à espera do resumo de quem já conhece o assunto.",
+        "voz": "Não há registro de como ele fala. Pela posição, provavelmente faz perguntas curtas e quer ouvir a recomendação dos outros dois antes de se posicionar. Tende a querer decisão, não detalhe técnico.",
+        "o_que_busca": "Entender se a renovação é um bom negócio para a empresa em relação ao risco de trocar de fornecedor, sem se aprofundar na operação.",
+        "objecoes": [
+          {
+            "fala": "Quero saber se esse preço faz sentido. A concorrente é 20% mais barata, por que eu deveria manter o contrato?",
+            "por_tras": "Ele quer uma resposta simples que possa defender, e vai usar a palavra preço como critério principal se não receber outro.",
+            "resposta": "Responda com o valor anual de cada opção e com o que a empresa perde ao trocar de plataforma durante a operação, sem entrar em detalhes técnicos. Se ele pedir uma recomendação, deixe que Gustavo fale primeiro sobre a operação."
+          },
+          {
+            "fala": "O Gustavo está me dizendo que vocês têm problemas de queda. Isso é aceitável?",
+            "por_tras": "Ele quer saber se o problema foi resolvido ou se a empresa está arriscando a operação com um fornecedor instável.",
+            "resposta": "Reconheça as duas quedas em 2026, de 6 e 3 horas, sem minimizar. Não afirme que foram corrigidas nem que o problema não vai voltar, porque isso não está no material; diga que o nível de serviço contratado é de 99,5% e que o suporte 24x7 atende incidentes críticos."
+          }
+        ],
+        "sinais": "Se ele faz perguntas diretas ao Gustavo e não à Ana, está procurando um responsável pela recomendação. Se fica em silêncio até o fim e pergunta só o valor total, a decisão deve ser de preço e o vendedor precisa ter a justificativa já clara."
+      }
+    ],
+    "dinamica": [
+      {
+        "momento": "Quando a Ana colocar a proposta da FleetPro na mesa e pedir a igualação de preço.",
+        "o_que_acontece": "Gustavo tende a olhar para o vendedor antes de responder, porque precisa de argumento para não ficar exposto perante a Ana e o Jorge. Ana repete o percentual e o total anual, e Jorge fica quieto até um dos dois falar com ele.",
+        "como_conduzir": "Pergunte a Gustavo o que pesa mais na operação dele, para que ele responda com a própria experiência antes de a Ana entrar com números. Não negocie percentual antes de ouvir a justificativa."
+      },
+      {
+        "momento": "Quando a conversa tocar nas duas quedas de 2026.",
+        "o_que_acontece": "Gustavo usa o incidente para reforçar a posição dele de que a TrackLog deve oferecer algo mais, e Ana aproveita para dizer que, com instabilidade, o preço maior não se justifica. Jorge tende a perguntar para Gustavo se o problema se repete.",
+        "como_conduzir": "Reconheça o problema sem minimizar e separe o que está no contrato (99,5% e suporte 24x7) do que não está. Não deixe a discussão virar uma prova de que o sistema é bom ou ruim."
+      },
+      {
+        "momento": "Quando Jorge perguntar para qual dos dois deve olhar para decidir.",
+        "o_que_acontece": "Ana tende a responder primeiro, com o número, e Gustavo entra para equilibrar. Essa disputa pode fazer Jorge decidir só pelo preço se os dois não estiverem alinhados.",
+        "como_conduzir": "Peça que Gustavo e Ana concordem no que é diferença real de valor antes de Jorge decidir. Se não houver acordo, sugira que a decisão fique com o que está no documento, sem prometer nada a mais."
+      }
+    ],
+    "risco_de_descarrilamento": {
+      "gatilho": "Ana pede para igualar 20% ou o vendedor aceita prometer um SLA acima de 99,5% para compensar as quedas de 2026.",
+      "como_evitar": "Deixe claro que o desconto máximo disponível na renovação de 3 anos é de 8% e que o nível de serviço é de 99,5%. Se a pressão aumentar, diga que a condição precisa ser confirmada internamente antes de qualquer alteração."
+    },
+    "faltou_informacao": [
+      "Base do desconto de 8%: se incide sobre os R$140,00 da renovação de 1 ano, o teto seria cerca de R$128,80 por veículo por mês na renovação de 3 anos. Confirme antes de citar qualquer valor.",
+      "Índice de disponibilidade efetivamente entregue em 2026, para responder com dado real e não com estimativa.",
+      "Se existe algum tipo de compensação ou crédito de serviço para os incidentes, e quem autoriza.",
+      "Escopo da proposta concorrente da FleetPro: o que inclui em disponibilidade, suporte e custos extras.",
+      "Se o painel de custo de combustível sem custo no primeiro ano pode ser estendido ou se é só condição de renovação.",
+      "Perfil, estilo de comunicação e interesses específicos do Jorge Almeida, que não constam no contexto."
+    ]
+  }
+}

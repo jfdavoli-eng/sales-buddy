@@ -1,0 +1,82 @@
+{
+  "modelo": "claude-opus-5-5",
+  "status": "ok",
+  "ms": 40925,
+  "tokens_entrada": 5433,
+  "tokens_saida": 4186,
+  "custo_usd": 0.105452,
+  "resposta": {
+    "resumo": "O material não sustenta a reunião de 01/12. É um pitch de fechamento levado a um diagnóstico. Mostra preço e contrato de 24 meses antes de existir dor quantificada: Marcos nem sabe sua taxa de faltas. O risco central é ancorar o custo, R$ 396 mil em 24 meses para 12 unidades, numa conta sem urgência. Isso estaciona o deal antes de você entender o processo.",
+    "ajustes_prioritarios": [
+      "Seção Preço: retirar da versão usada na reunião de 01/12.",
+      "Seção Resultados: trocar 'até 40%' por espaço para calcular faltas da Vida.",
+      "Incluir slide com perguntas de diagnóstico para Marcos e Fernanda.",
+      "Quem somos: cortar 'mais cresce no Brasil' ou citar a fonte."
+    ],
+    "pontos_fracos": [
+      {
+        "ponto": "Seção Preço: R$ 1.250/unidade, implantação de R$ 3.000 e contrato mínimo de 24 meses numa reunião de diagnóstico.",
+        "por_que": "Marcos está interessado, mas sem urgência. Ele vai multiplicar por 12 unidades e ver cerca de R$ 396 mil comprometidos antes de saber quanto as faltas custam. A dor ainda não foi quantificada.",
+        "como_reforcar": "Guardar o preço para a proposta. Hoje, fechar a conversa com o próximo passo: levantar com a Fernanda a taxa de faltas por unidade e o custo de um horário de exame vazio."
+      },
+      {
+        "ponto": "Resultados: 'reduzem as faltas em até 40% já no primeiro mês', sem base, cliente ou período.",
+        "por_que": "Marcos admitiu na ligação de 10/11 que não sabe a própria taxa de faltas. Sem linha de base, 40% de nada não convence. O 'até' soa como teto de marketing.",
+        "como_reforcar": "Transformar o slide numa conta em branco: faltas/mês × valor médio do exame × 12 unidades, preenchida com a Fernanda. Se existir caso nomeado de clínica de imagem, incluir com número e período."
+      },
+      {
+        "ponto": "O material inteiro fala da Agendê e nada do processo da Vida, nem da rotina de diagnóstico por imagem.",
+        "por_que": "O objetivo registrado da reunião é entender o processo atual. Fernanda, promotora e dona do atendimento, não encontra nada que a ajude a defender o projeto internamente diante de Marcos.",
+        "como_reforcar": "Abrir com perguntas para a Fernanda: como confirma hoje, quantas pessoas fazem isso, qual sistema usa, quais unidades têm mais falta. Usar as respostas para montar a proposta seguinte."
+      },
+      {
+        "ponto": "Quem somos: 'a plataforma de agendamento que mais cresce no Brasil', sem fonte.",
+        "por_que": "Uma afirmação superlativa sem prova na primeira página contamina a credibilidade do número de 40% logo abaixo. Um neutro como Marcos tende a descontar tudo o que vem depois.",
+        "como_reforcar": "Cortar a frase ou substituir por um fato verificável: número de clientes, de clínicas atendidas ou a própria indicação que trouxe a Vida, se o cliente indicador autorizar citar."
+      }
+    ],
+    "questionamentos_esperados": [
+      {
+        "pergunta": "Isso conversa com o sistema que a gente já usa para marcar exame?",
+        "quem": "Fernanda Costa",
+        "resposta_sugerida": "Qual sistema vocês usam hoje, e em todas as 12 unidades é o mesmo? Vou anotar e confirmar a integração com nosso time técnico antes de qualquer proposta. Não quero prometer algo que eu não tenha validado."
+      },
+      {
+        "pergunta": "Quem indicou vocês? Dá para eu conversar com eles?",
+        "quem": "Marcos Lima",
+        "resposta_sugerida": "Prefiro pedir autorização a eles antes de passar o contato. Faço isso ainda esta semana e te retorno. Enquanto isso, o que você gostaria de perguntar a eles? Assim já direciono a conversa."
+      },
+      {
+        "pergunta": "Quanto tempo leva para colocar isso no ar nas doze unidades?",
+        "quem": "Marcos Lima",
+        "resposta_sugerida": "Depende do que a gente mapear hoje: sistema atual, quantas agendas, se todas as unidades entram juntas. Vocês pensariam em começar por todas ou por algumas? Com isso eu volto com um prazo confirmado pelo time de implantação."
+      },
+      {
+        "pergunta": "E o paciente que não responde WhatsApp? A gente tem muito paciente mais velho.",
+        "quem": "Fernanda Costa",
+        "resposta_sugerida": "Boa pergunta para dimensionar. Hoje, quantos pacientes vocês confirmam por telefone e quantos por mensagem? Vou verificar quais alternativas temos para quem não usa WhatsApp e trago a resposta junto com a proposta."
+      }
+    ],
+    "risco_desconto": {
+      "probabilidade": "media",
+      "justificativa": "O valor ainda não está estabelecido, porque a taxa de faltas é desconhecida. Se o preço aparecer agora, Marcos sem urgência compara R$ 396 mil em 24 meses com 'não sei quanto perco' e pede menos ou adia.",
+      "como_defender": "Não negociar preço nesta reunião. Se perguntarem, informar o valor da tabela e dizer que a proposta vem depois de calcular o custo das faltas da Vida. O que oferecer no lugar de preço: esse cálculo, feito junto com a Fernanda. Concessões só se sua empresa autorizar, e depois do diagnóstico."
+    },
+    "pontos_fortes": [
+      "O painel de faltas por unidade e por médico responde diretamente ao fato de Marcos não saber a taxa nas 12 clínicas.",
+      "A confirmação automática por WhatsApp é tangível para a Fernanda: tira trabalho manual da equipe que ela coordena.",
+      "A agenda unificada para todas as unidades conversa com uma rede de 12 clínicas. Vale perguntar se hoje cada unidade agenda separado."
+    ],
+    "faltou_informacao": [
+      "Restrições comerciais: desconto autorizado e flexibilidade no contrato mínimo de 24 meses e na implantação.",
+      "Integrações que a Agendê suporta com sistemas de agendamento e de clínicas de imagem.",
+      "Prazo padrão de implantação por unidade.",
+      "Canais de confirmação além do WhatsApp.",
+      "Base do número de 40% (clientes, segmento, período) e se existe caso de diagnóstico por imagem.",
+      "Quem é o cliente que indicou e se ele autoriza ser citado ou contatado.",
+      "Composição do valor estimado de R$ 180 mil: equivale a 12 meses de mensalidade e exclui implantação e o segundo ano do contrato.",
+      "Experiência registrada com a Fernanda e quem decide e aprova o orçamento na Vida.",
+      "Sistema de agendamento usado hoje pela Rede Clínicas Vida."
+    ]
+  }
+}

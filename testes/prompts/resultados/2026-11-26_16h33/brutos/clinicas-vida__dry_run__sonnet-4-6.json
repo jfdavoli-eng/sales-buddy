@@ -1,0 +1,72 @@
+{
+  "modelo": "claude-sonnet-4-6",
+  "status": "ok",
+  "ms": 44829,
+  "tokens_entrada": 4458,
+  "tokens_saida": 1909,
+  "custo_usd": 0.042009,
+  "resposta": {
+    "resumo": "O material é uma apresentação institucional genérica entregue numa reunião de diagnóstico onde o objetivo deveria ser ouvir, não vender. Ele apresenta preço e contrato de 24 meses antes de mapear o problema do cliente, o que vai encerrar a conversa exploratória prematuramente e abrir espaço para negociação de desconto sem qualquer âncora de valor estabelecida.",
+    "ajustes_prioritarios": [
+      "Seção 'Resultados': substituir '40% já no primeiro mês' por caso nomeado com número auditado antes de entrar na sala.",
+      "Seção 'Preço': remover da apresentação de diagnóstico — valor e contrato não têm lugar aqui.",
+      "Seção 'Quem somos': incluir referência a redes de clínicas de diagnóstico por imagem, o segmento exato da Vida.",
+      "Adicionar ao material uma pergunta estruturadora para diagnóstico: volume atual de faltas, fluxo de confirmação e quem opera o agendamento hoje."
+    ],
+    "pontos_fracos": [
+      {
+        "ponto": "Seção 'Preço' aparece antes de qualquer diagnóstico de valor.",
+        "por_que": "Marcos ainda não sabe a taxa de faltas da própria rede. Mostrar R$ 1.250/unidade × 12 unidades + R$ 3.000 de implantação × 12 = ~R$ 51.000 de entrada sem contexto transforma a primeira pergunta em 'tá caro, o que você tira?'",
+        "como_reforcar": "Retire preço do material desta reunião. Se o Marcos perguntar, responda com 'depende do que mapearmos hoje' e agende apresentação comercial separada."
+      },
+      {
+        "ponto": "Seção 'Resultados': '40% de redução já no primeiro mês' sem fonte, metodologia ou caso.",
+        "por_que": "Fernanda, como promotora de atendimento, vai querer acreditar nesse número — mas o Marcos, ainda neutro, vai pedir de onde vem. Sem um cliente nomeado ou metodologia clara, o número parece marketing.",
+        "como_reforcar": "Troque por um caso real com perfil similar (rede de diagnóstico por imagem, número de unidades, resultado mensurável). Se não houver caso idêntico, cite o método de apuração e o perfil de cliente mais próximo."
+      },
+      {
+        "ponto": "Seção 'Quem somos': 'plataforma que mais cresce no Brasil' sem dado ou recorte.",
+        "por_que": "É a afirmação mais fácil de ignorar numa sala corporativa. Marcos ouviu isso de três concorrentes antes. Sem crescimento em número de clientes, unidades ativas ou receita, não diferencia.",
+        "como_reforcar": "Substitua por dado concreto disponível no cadastro da empresa (ex.: número de unidades ativas, clínicas atendidas) ou remova a frase."
+      },
+      {
+        "ponto": "O material não faz nenhuma pergunta nem abre espaço para diagnóstico — contradiz o objetivo da reunião.",
+        "por_que": "A reunião de 01/12 é de diagnóstico. O material é 100% institucional. Fernanda vai participar como promotora querendo validar o problema; o Marcos vai perceber que veio ser apresentado, não ouvido.",
+        "como_reforcar": "Inclua ao final uma seção com 3 perguntas de diagnóstico: taxa atual de faltas, como confirma consultas hoje e quem opera o agendamento. Isso posiciona a Agendê como consultiva, não como mais um fornecedor."
+      }
+    ],
+    "questionamentos_esperados": [
+      {
+        "pergunta": "Vocês têm clientes de clínica de imagem? A nossa especialidade é diferente de consultório.",
+        "quem": "Marcos Lima",
+        "resposta_sugerida": "Confirme se há clientes de diagnóstico por imagem antes da reunião. Se sim, cite o perfil sem inventar nome. Se não, seja direto: 'Temos clientes em redes de especialidades; o mecanismo de falta é o mesmo — posso mostrar o dado?'"
+      },
+      {
+        "pergunta": "Esse 40% vale para redes grandes também ou é de clínica pequena?",
+        "quem": "Marcos Lima",
+        "resposta_sugerida": "Não afirme segmentação que não está no material. Responda: 'O resultado varia por perfil — é exatamente o que queremos mapear hoje com vocês para estimar o potencial da Vida especificamente.'"
+      },
+      {
+        "pergunta": "Já uso confirmação por WhatsApp manual. Por que pagar por isso?",
+        "quem": "Fernanda Costa",
+        "resposta_sugerida": "Pergunte quantas confirmações por dia a equipe dela envia manualmente e quanto tempo leva. O painel de faltas por médico e a agenda unificada entre as 12 unidades são o que o manual não entrega — concentre a resposta nisso."
+      }
+    ],
+    "risco_desconto": {
+      "probabilidade": "alta",
+      "justificativa": "O preço aparece antes do valor ser construído. Numa rede de 12 unidades, R$ 51.000 de implantação mais R$ 15.000/mês é número que o Marcos vai levar para aprovação sem âncora de retorno — e a primeira reação será pedir desconto ou reduzir o escopo.",
+      "como_defender": "Não entre em preço nesta reunião. Se pressionado, ancore no valor: 'Uma falta em diagnóstico por imagem custa em média quanto para vocês? Com a taxa de faltas mapeada hoje, calculamos o retorno antes de falar em número.' Nunca conceda desconto antes de quantificar o problema."
+    },
+    "pontos_fortes": [
+      "Confirmação automática por WhatsApp é funcionalidade de alta aderência para Fernanda, que opera o atendimento e sente a dor de confirmar manualmente.",
+      "Painel de faltas por unidade e por médico é diferencial concreto para o Marcos, que gerencia 12 unidades e hoje não sabe a taxa de faltas da própria rede.",
+      "Agendamento 24 horas reduz carga operacional da equipe — argumento que a Fernanda, como promotora, vai amplificar internamente após a reunião."
+    ],
+    "faltou_informacao": [
+      "Casos de clientes nomeados, especialmente redes de diagnóstico por imagem, para sustentar o '40%' com o Marcos.",
+      "Número atual de clientes ou unidades ativas da Agendê — necessário para substituir 'plataforma que mais cresce' por dado real.",
+      "Se há flexibilidade comercial no valor de implantação ou no prazo mínimo de contrato, dado que o ticket total (~R$ 51.000 de entrada) pode travar aprovação sem diagnóstico de ROI prévio.",
+      "Qual sistema a Rede Clínicas Vida usa hoje para agendamento — sem isso, é impossível argumentar diferencial ou esforço de migração."
+    ]
+  }
+}

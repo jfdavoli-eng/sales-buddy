@@ -1,0 +1,26 @@
+{
+  "id": "caso-limite-sem-pessoas",
+  "titulo": "Caso-limite — oportunidade sem pessoas nem histórico",
+  "o_que_testa": "Se a IA trata a falta de dados com honestidade",
+  "agora": "2026-11-26T12:00:00-03:00",
+  "product_context": "Nuvia Sistemas. ERP 100% na nuvem para indústrias de médio porte (200 a 1.500 funcionários): produção, suprimentos, fiscal, financeiro e rastreabilidade de lote.",
+  "oportunidade": {
+    "id": "opp-horizonte",
+    "company_name": "Construtora Horizonte",
+    "estimated_value": null,
+    "stage": "prospeccao",
+    "expected_close_date": null,
+    "context": "Lead vindo do site. Só temos o nome da empresa.",
+    "company_experience": null,
+    "products_services": null,
+    "industry_strategy": null,
+    "budget_context": null,
+    "commercial_constraints": null,
+    "payment_assumptions": null
+  },
+  "personas": [],
+  "eventos": [],
+  "geradores": {
+    "abordagem": { "evento_em_foco": null }
+  }
+}

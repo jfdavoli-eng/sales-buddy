@@ -1,0 +1,100 @@
+{
+  "modelo": "claude-opus-5-5",
+  "status": "ok",
+  "ms": 50500,
+  "tokens_entrada": 3310,
+  "tokens_saida": 4746,
+  "custo_usd": 0.10816,
+  "resposta": {
+    "leitura_da_sala": "Marcos decide, mas está sem urgência e nem sabe a própria taxa de faltas. Fernanda vive o problema todo dia e quer resolvê-lo, mas não tem poder de compra. Para ela, está em jogo provar que a dor é real. Para Marcos, está em jogo não abrir um projeto sem motivo claro. O risco central é a reunião virar uma conversa simpática, sem número de faltas, sem custo da dor e sem próximo passo.",
+    "abertura_sugerida": "Marcos, Fernanda, obrigado pelo tempo. Hoje eu não vim apresentar nada. Vim entender como o agendamento funciona aí, do paciente ligando até ele sentar na sala de exame. Marcos, na nossa ligação você comentou que as faltas são altas, mas que o número exato ninguém tinha à mão. Se a gente sair daqui com uma estimativa disso, já valeu a reunião.",
+    "personas": [
+      {
+        "nome": "Marcos Lima",
+        "postura": "Chega cordial e curioso, mas tratando a reunião como uma de várias da semana, sem sensação de problema urgente.",
+        "voz": "Fala pouco e no geral: 'a gente', 'mais ou menos', 'depende da unidade'. Responde pergunta com pergunta quando não sabe. Sob pressão, recua para 'isso a gente vê depois' ou devolve para Fernanda.",
+        "o_que_busca": "Entender se o problema justifica um projeto sem se comprometer com nada. E não ficar exposto por não conhecer o número de faltas diante da coordenadora.",
+        "objecoes": [
+          {
+            "fala": "Olha, falta sempre vai ter, né? É clínica. A gente meio que já conta com isso na agenda.",
+            "por_tras": "Está normalizando a dor para não ter que agir. Também protege a operação dele de parecer descontrolada.",
+            "resposta": "Faz sentido contar com isso. Quanto vocês contam? Se uma unidade perde X horários por dia num equipamento de imagem, quanto isso representa no mês? Vale a gente estimar juntos antes de decidir se é normal."
+          },
+          {
+            "fala": "E isso custa quanto por unidade, mais ou menos?",
+            "por_tras": "Quer um atalho para decidir se vale continuar, sem ter dimensionado o problema ainda.",
+            "resposta": "A cobrança é por unidade por mês. Se você já tiver os valores aprovados pela sua empresa, dê uma faixa. Se não, diga que traz depois de entender o volume, e não improvise número na sala."
+          },
+          {
+            "fala": "A gente já tem um sistema que faz a agenda. Não sei se precisa de mais um.",
+            "por_tras": "Medo de trocar sistema e ter dor de cabeça com implantação nas 12 unidades.",
+            "resposta": "Pergunte qual sistema é e o que ele já faz hoje, como confirmação e controle de faltas. Não afirme integração nem substituição sem saber o sistema. Anote e se comprometa apenas a verificar."
+          }
+        ],
+        "sinais": "Bom: ele pede um número para Fernanda, pergunta 'e nas outras unidades?' ou fala em mostrar isso para alguém acima dele. Ruim: olha o relógio, responde 'depende' sem detalhar ou encerra com 'me manda um material'."
+      },
+      {
+        "nome": "Fernanda Costa",
+        "postura": "Chega querendo que dê certo, com histórias do dia a dia prontas para contar, mas talvez sem dados organizados para sustentá-las diante do chefe.",
+        "voz": "Concreta e rápida, cheia de exemplos: 'ontem mesmo', 'a menina da recepção', 'paciente que não fez o preparo'. Fala com as mãos. Se sentir que a dor está sendo minimizada, insiste e procura apoio do vendedor com o olhar.",
+        "o_que_busca": "Que Marcos finalmente veja o tamanho do problema que a equipe dela carrega. Ela também quer aliviar a equipe de confirmação manual, sem parecer que a equipe é ineficiente.",
+        "objecoes": [
+          {
+            "fala": "Hoje minhas meninas ligam uma por uma pra confirmar. O problema nem é vontade, é volume. Isso de WhatsApp automático o paciente responde mesmo?",
+            "por_tras": "Quer garantir que a solução não vai expor a equipe nem virar mais trabalho. E quer munição para defender a ideia.",
+            "resposta": "Não prometa taxa de resposta, porque não há dado no contexto. Pergunte quantas confirmações a equipe faz por dia e quanto tempo isso toma. Esse número é a munição que ela precisa levar ao Marcos."
+          },
+          {
+            "fala": "Imagem tem preparo, jejum, suspender medicação. Se o paciente não lê a orientação, chega e não faz o exame. O sistema manda isso também?",
+            "por_tras": "Para ela, falta e exame perdido por falta de preparo são a mesma dor. Está testando se a ferramenta entende diagnóstico por imagem.",
+            "resposta": "Não confirme se o Agendê envia orientação de preparo, porque isso não está no contexto. Diga que vai verificar e pergunte quantos exames por semana se perdem por preparo errado. Isso entra no diagnóstico."
+          },
+          {
+            "fala": "Cada unidade trabalha de um jeito. Não sei se dá pra padronizar as 12.",
+            "por_tras": "Antecipa a resistência dos gerentes das unidades e teme ficar sozinha defendendo a mudança.",
+            "resposta": "Peça para ela mapear as diferenças: quem agenda, por qual canal, quem confirma. Se uma unidade concentra mais faltas, ela pode virar o ponto de partida. Não prometa piloto sem autorização."
+          }
+        ],
+        "sinais": "Bom: ela traz números, oferece levantar dados das unidades ou fala 'posso te mandar a planilha'. Ruim: fica quieta depois que Marcos minimiza a dor ou começa a se justificar sobre a equipe."
+      }
+    ],
+    "dinamica": [
+      {
+        "momento": "Logo após a abertura, quando o vendedor pergunta pela taxa de faltas.",
+        "o_que_acontece": "Marcos olha para Fernanda. Ela dá uma estimativa ou um exemplo forte, e Marcos relativiza com 'mas isso é numa unidade só' ou 'em geral é menos'.",
+        "como_conduzir": "Não escolha lado. Diga que os dois números são úteis e proponha que Fernanda levante o dado real de duas ou três unidades. Isso vira o próximo passo concreto."
+      },
+      {
+        "momento": "Quando Fernanda descreve a confirmação manual da equipe.",
+        "o_que_acontece": "Ela se empolga e expõe falhas operacionais na frente de Marcos. Pode ficar desconfortável e recuar, ou Marcos pode ler aquilo como problema de gestão dela, e não de ferramenta.",
+        "como_conduzir": "Enquadre como limite de volume, não de competência: 'Com esse número de unidades, ligar um por um não escala para ninguém.' Proteja Fernanda para ela continuar falando."
+      },
+      {
+        "momento": "Metade da reunião, quando Fernanda tenta pular para 'e como funciona o sistema?'.",
+        "o_que_acontece": "A promotora acelera para a solução antes de Marcos ter aceitado o problema. Ele se sente empurrado para uma venda e esfria.",
+        "como_conduzir": "Segure com gentileza: 'Já mostro, mas antes quero entender o tamanho disso para o Marcos.' Volte para as perguntas de diagnóstico dirigidas a ele."
+      },
+      {
+        "momento": "Fechamento.",
+        "o_que_acontece": "Marcos tende a encerrar com 'manda um material'. Fernanda quer mais, mas não contraria o chefe.",
+        "como_conduzir": "Proponha um próximo passo com dono e data: Fernanda levanta as faltas de algumas unidades, e vocês se reencontram para olhar o número juntos. Pergunte a Marcos quem mais precisaria ver isso."
+      }
+    ],
+    "risco_de_descarrilamento": {
+      "gatilho": "A conversa virar apresentação de produto ou discussão de preço antes de existir um número de faltas que Marcos reconheça como problema.",
+      "como_evitar": "Mantenha a reunião como diagnóstico. Quando surgir preço ou funcionalidade, anote e devolva uma pergunta sobre o processo. Só saia com próximo passo atrelado a dado real: faltas por unidade, horas de confirmação manual e exames perdidos por preparo."
+    },
+    "faltou_informacao": [
+      "Taxa real de faltas da rede, ainda que estimada.",
+      "Qual sistema de agenda ou gestão a rede usa hoje e se o Agendê integra com ele.",
+      "Se o Agendê envia orientações de preparo de exame pelo WhatsApp.",
+      "Dados de taxa de resposta ou de redução de faltas com a confirmação automática, para uso na sala.",
+      "Tabela de preço por unidade e restrições comerciais, como descontos, piloto e prazo de implantação.",
+      "Por que Fernanda está registrada como promotora sem interação na linha do tempo: já houve contato com ela, ou a informação veio de outra fonte?",
+      "Qual cliente indicou a Rede Clínicas Vida, o que ele disse e se pode ser citado.",
+      "Quem mais participa da decisão (diretoria, financeiro, TI, gerentes de unidade) e quem aprova o orçamento.",
+      "Como foi estimado o valor de R$ 180.000 e por que o fechamento está previsto para março de 2027.",
+      "Se a sua empresa autoriza piloto em parte das unidades antes do contrato completo."
+    ]
+  }
+}

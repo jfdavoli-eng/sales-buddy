@@ -1,0 +1,115 @@
+{
+  "modelo": "claude-sonnet-5-5",
+  "status": "ok",
+  "ms": 40206,
+  "tokens_entrada": 3342,
+  "tokens_saida": 5058,
+  "custo_usd": 0.057264,
+  "resposta": {
+    "leitura_do_deal": "Está em qualificação inicial, e ainda fraca. Há um único contato por telefone, com dor declarada (faltas altas) mas sem número e sem urgência. Não se sabe quem decide nem se há orçamento. O que decide o resultado é transformar a dor em custo mensurável para Marcos, com Fernanda fornecendo os dados reais.",
+    "temperatura": "morna",
+    "riscos": [
+      {
+        "titulo": "Dor sem número vira deal parado",
+        "detalhe": "Marcos reconhece a falta, mas não sabe o tamanho e não tem urgência. Sem custo quantificado, nada justifica priorizar o projeto antes de 31/03/2027.",
+        "severidade": "alto"
+      },
+      {
+        "titulo": "Cadeia de decisão desconhecida",
+        "detalhe": "Marcos é neutro e é o único contato com cargo de direção. Não se sabe se ele decide sozinho nem quem mais aprova um contrato para 12 unidades.",
+        "severidade": "alto"
+      },
+      {
+        "titulo": "Promotora pode não ter poder de influência",
+        "detalhe": "Fernanda é coordenadora e promotora, mas é o primeiro contato com ela. Seu apoio pode não chegar a quem assina se ela não tiver acesso à diretoria.",
+        "severidade": "medio"
+      }
+    ],
+    "abertura": "Marcos, Fernanda, obrigado pelo tempo. Na nossa ligação, Marcos, você disse que as faltas pesam, mas sem o número. Hoje quero entender como o agendamento funciona na prática, com a Fernanda que vive isso, e ver se vale quantificar.",
+    "abordagem_por_persona": [
+      {
+        "persona": "Marcos Lima",
+        "papel": "Diretor de Operações, neutro; provável voto de desempate, sem urgência declarada.",
+        "angulo": "Traduzir faltas em horários ociosos e receita perdida nas 12 clínicas. Deixar que ele chegue ao número, para a urgência nascer dele.",
+        "evitar": "Demonstrar funcionalidades cedo ou pressionar prazo. Ele não sente urgência e reage mal a empurrão."
+      },
+      {
+        "persona": "Fernanda Costa",
+        "papel": "Coordenadora de Atendimento, promotora; conhece a operação diária e os dados.",
+        "angulo": "Pedir que descreva o fluxo real e onde ele falha. Torná-la coautora do diagnóstico, para que ela defenda a conclusão com Marcos.",
+        "evitar": "Tratá-la como decisora ou deixá-la defender o projeto internamente sem um número ou material pronto."
+      }
+    ],
+    "perguntas": [
+      {
+        "pergunta": "Quando um paciente falta, o que acontece com aquele horário no equipamento e quanto isso pesa no resultado da clínica?",
+        "para": "Marcos Lima",
+        "objetivo": "Fazer Marcos quantificar o custo das faltas e sentir o peso do problema."
+      },
+      {
+        "pergunta": "Me conta como um exame é marcado e confirmado hoje, do primeiro contato até o dia. Onde costuma escapar?",
+        "para": "Fernanda Costa",
+        "objetivo": "Mapear o processo atual e localizar onde as faltas nascem."
+      },
+      {
+        "pergunta": "Se isso fizer sentido, como vocês costumam aprovar um investimento desse tipo e quem mais participa?",
+        "para": "Marcos Lima",
+        "objetivo": "Mapear decisores, etapas de aprovação e prazo real."
+      }
+    ],
+    "objecoes": [
+      {
+        "objecao": "Não é prioridade agora, a gente vê isso no ano que vem.",
+        "quem": "Marcos Lima",
+        "resposta": "Faz sentido. Só para eu entender o custo de esperar: se as faltas são altas, quanto de receita fica sem ser aproveitado por mês? Vamos medir isso e aí você decide com o número na mão."
+      },
+      {
+        "objecao": "Nossa equipe já confirma tudo na mão, funciona.",
+        "quem": "Fernanda Costa",
+        "resposta": "Imagino o esforço que isso dá. Quanto tempo da equipe vai nessas confirmações, e quantas faltas passam mesmo assim? Isso mostra se o processo atual segura."
+      },
+      {
+        "objecao": "Isso precisa integrar com os nossos sistemas, e a TI está sobrecarregada.",
+        "quem": "Marcos Lima",
+        "resposta": "Justo. Qual sistema vocês usam hoje? Eu confirmo com o time técnico se e como conecta e volto com resposta concreta, sem prometer antes de checar."
+      }
+    ],
+    "proximos_passos": [
+      {
+        "acao": "Peça à Fernanda os dados de faltas por unidade dos últimos meses, para levar à reunião.",
+        "com_quem": "Fernanda Costa",
+        "prazo": "imediato",
+        "sinal_de_sucesso": "Fernanda confirma que levará números, mesmo que aproximados."
+      },
+      {
+        "acao": "Envie a pauta curta da reunião de 01/12 a Marcos e Fernanda.",
+        "com_quem": "Marcos Lima e Fernanda Costa",
+        "prazo": "imediato",
+        "sinal_de_sucesso": "Os dois confirmam presença e a pauta."
+      },
+      {
+        "acao": "Monte uma planilha simples de custo de faltas para preencher junto na reunião.",
+        "com_quem": "",
+        "prazo": "esta_semana",
+        "sinal_de_sucesso": "Planilha pronta, com campos para volume, taxa de faltas e valor por exame."
+      },
+      {
+        "acao": "Feche na reunião de 01/12 quem mais participa da decisão e agende a próxima conversa.",
+        "com_quem": "Marcos Lima",
+        "prazo": "proximas_semanas",
+        "sinal_de_sucesso": "Segunda reunião marcada, com ao menos um novo decisor nomeado."
+      },
+      {
+        "acao": "Envie o resumo com o custo estimado das faltas, usando os números da própria rede.",
+        "com_quem": "Marcos Lima e Fernanda Costa",
+        "prazo": "proximas_semanas",
+        "sinal_de_sucesso": "Marcos responde ao número ou o repassa a outra pessoa."
+      }
+    ],
+    "lacunas": [
+      "Orçamento disponível e janela de decisão: não se sabe se o fechamento em 31/03/2027 é realista.",
+      "Sistema e ferramenta de agendamento atuais, e se a Agendê integra com eles.",
+      "Se há concorrente ou outra solução em avaliação na rede."
+    ]
+  }
+}

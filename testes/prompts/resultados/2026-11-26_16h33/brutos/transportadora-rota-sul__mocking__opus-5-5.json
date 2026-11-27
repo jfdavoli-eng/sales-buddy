@@ -1,0 +1,111 @@
+{
+  "modelo": "claude-opus-5-5",
+  "status": "ok",
+  "ms": 52434,
+  "tokens_entrada": 5972,
+  "tokens_saida": 5156,
+  "custo_usd": 0.127008,
+  "resposta": {
+    "leitura_da_sala": "Jorge decide e, segundo Gustavo, vai olhar só o preço se ninguém der outro argumento. Ana chega com um número pronto: FleetPro 20% abaixo. Gustavo quer renovar, mas precisa de algo defensável. Ele mesmo reclamou das duas quedas e não pode parecer refém do fornecedor. O risco central é a conversa virar 'iguala ou não iguala'. O teto de 8% não fecha essa diferença: a 3 anos, sobram cerca de R$ 76,6 mil por ano.",
+    "abertura_sugerida": "Antes de falar de preço, quero falar das duas quedas deste ano, de seis e de três horas. Elas afetaram a operação de vocês, e o Gustavo foi direto comigo sobre isso. Hoje quero mostrar com clareza o que está na mesa, o que eu consigo fazer e o que eu não consigo, para o Jorge decidir com tudo à vista.",
+    "personas": [
+      {
+        "nome": "Gustavo Pereira",
+        "postura": "Chega querendo renovar, mas com receio de ficar sem argumento na frente do CEO e da Ana.",
+        "voz": "Prático, fala da rotina: motorista, rota, caminhão parado. Defende pelo uso, não pelo contrato. Sob pressão de números, recua e passa a palavra. Não vai defender o fornecedor contra a própria reclamação das quedas.",
+        "o_que_busca": "Sair com um motivo concreto para justificar pagar mais que a FleetPro, sem que pareça apego pessoal à ferramenta que ele usa todo dia.",
+        "objecoes": [
+          {
+            "fala": "Eu gosto do sistema, uso todo dia. Mas eu reclamei das quedas em outubro, e o que mudou desde então?",
+            "por_tras": "Ele precisa de uma resposta para o argumento que a Ana vai usar contra ele.",
+            "resposta": "Responda só com o que sua empresa puder documentar sobre a causa e a correção dos incidentes. Se não houver nada formal, diga isso e não improvise. Não ofereça SLA acima de 99,5%."
+          },
+          {
+            "fala": "O pessoal da frota já se acostumou com o aplicativo. Quanto tempo leva para trocar isso, na verdade?",
+            "por_tras": "Ele está oferecendo a você o argumento do custo de troca e quer que você o sustente.",
+            "resposta": "Devolva a pergunta à sala, sem afirmar prazos da FleetPro: quanto tempo para trocar o sistema de 380 caminhões e treinar os motoristas, com o contrato vencendo em 31/12? Deixe Gustavo estimar."
+          }
+        ],
+        "sinais": "Bom sinal: ele cita exemplos de uso diante do Jorge. Mau sinal: ele fica calado quando Ana fala das quedas, ou diz 'aí é com a Ana' sobre preço. Nesse caso ele desistiu de defender."
+      },
+      {
+        "nome": "Ana Beatriz Souza",
+        "postura": "Chega com a proposta da FleetPro na mão e a convicção de que o resto é conversa.",
+        "voz": "Fala em números exatos e percentuais. Repete a pergunta se você desviar. Ironiza discursos de 'parceria'. Usa as quedas como prova de que pagar mais não garante nada. Calma, mas não cede.",
+        "o_que_busca": "Mostrar ao CEO que encontrou uma economia real e sair com o preço igualado ou com a troca aprovada.",
+        "objecoes": [
+          {
+            "fala": "Eu pedi por e-mail para igualar os 20%. Vocês igualam ou não?",
+            "por_tras": "Ela quer um sim ou não rápido na frente do Jorge para encerrar o debate.",
+            "resposta": "Não. Seja direto, porque enrolar confirma a tese dela. Diga que seu limite é 8% numa renovação de 3 anos, R$ 128,80 por veículo, e que esse valor depende do compromisso de 3 anos."
+          },
+          {
+            "fala": "Vocês cobram 99,5% de disponibilidade e caíram seis horas num dia só. Estão pedindo mais caro por um SLA que não cumpriram.",
+            "por_tras": "Ela quer desqualificar o argumento de qualidade e transformar a escolha em pura questão de preço.",
+            "resposta": "Admita o fato: num mês de 30 dias, 99,5% permite cerca de 3,6 horas fora do ar. Não prometa SLA maior. Só fale de crédito ou compensação se sua empresa tiver definido isso antes."
+          },
+          {
+            "fala": "E esse painel de combustível 'sem custo no primeiro ano'. Quanto custa no segundo e no terceiro?",
+            "por_tras": "Ela leu a proposta e desconfia de um aumento escondido num contrato de 3 anos.",
+            "resposta": "Responda somente se sua empresa tiver definido o preço a partir do segundo ano. Se não tiver, diga que vai confirmar por escrito. Prefira chegar com isso resolvido antes da reunião."
+          }
+        ],
+        "sinais": "Bom sinal: ela começa a negociar condições (prazo, cláusulas) em vez de repetir o 'igualar'. Mau sinal: ela se dirige só ao Jorge, ignora o que você diz e repete a diferença em reais."
+      },
+      {
+        "nome": "Jorge Almeida",
+        "postura": "Chega neutro e com pouca informação, esperando que alguém simplifique a decisão.",
+        "voz": "Fala pouco e pergunta curto. Quer a conta final e o risco em uma frase. Perde a paciência com detalhe técnico. Olha para quem domina o assunto antes de responder.",
+        "o_que_busca": "Uma decisão que ele consiga justificar depois: economizar sem pôr a operação em risco, ou pagar mais com um motivo claro.",
+        "objecoes": [
+          {
+            "fala": "Resumindo: quanto a mais eu pago por ano para ficar com vocês?",
+            "por_tras": "Ele quer o tamanho real da diferença para avaliar se vale a discussão.",
+            "resposta": "Dê o número sem rodeio. A 8% em 3 anos, são R$ 587.328 por ano. A FleetPro, 20% abaixo da tabela, fica em cerca de R$ 510.720. A diferença é de cerca de R$ 76,6 mil por ano."
+          },
+          {
+            "fala": "Se trocar, o que de pior pode acontecer?",
+            "por_tras": "Ele está pesando o risco operacional contra a economia.",
+            "resposta": "Não fale da FleetPro sem dados. Passe a pergunta ao Gustavo: o que acontece com 380 caminhões se a troca atrasar em pleno fim de ano? O argumento pesa mais vindo dele."
+          }
+        ],
+        "sinais": "Bom sinal: ele pergunta ao Gustavo sobre a operação. Mau sinal: ele pergunta à Ana 'e a outra, cumpre o mesmo?' e encerra com 'manda a proposta final'."
+      }
+    ],
+    "dinamica": [
+      {
+        "momento": "Logo depois da abertura, quando o assunto quedas aparece.",
+        "o_que_acontece": "Ana usa a reclamação de outubro do próprio Gustavo: 'até o Gustavo reclamou'. Gustavo fica num dilema e tende a se calar para não parecer defensor do fornecedor.",
+        "como_conduzir": "Tire o peso dele: diga que a reclamação do Gustavo foi justa e que foi você quem levantou o assunto. Assim ele fica livre para falar do valor sem se contradizer."
+      },
+      {
+        "momento": "Quando Ana apresentar a proposta da FleetPro.",
+        "o_que_acontece": "Jorge olha para Ana, que domina o número, e depois para Gustavo, esperando o contraponto. Se Gustavo hesitar, Jorge conclui que a diferença é só preço.",
+        "como_conduzir": "Não dispute com Ana. Pergunte a Gustavo, diante do Jorge, como o aplicativo do motorista e o painel entram na rotina. Deixe o cliente argumentar."
+      },
+      {
+        "momento": "Na negociação de preço.",
+        "o_que_acontece": "Ana tenta arrancar o desconto máximo já no prazo de 1 ano. Jorge tende a preferir não se comprometer por 3 anos com um fornecedor que teve quedas.",
+        "como_conduzir": "Amarre o desconto extra ao prazo: até 5% em 1 ano, até 8% só em 3 anos. Não ofereça os 8% antes de ouvir o compromisso de 3 anos."
+      },
+      {
+        "momento": "No fechamento.",
+        "o_que_acontece": "Jorge pode adiar com um 'mandem a proposta final'. Isso devolve a decisão para a mesa da Ana, sem Gustavo presente.",
+        "como_conduzir": "Proponha fechar os termos na sala ou marcar a decisão antes de 20/12 com os três presentes. Lembre que o contrato vence em 31/12."
+      }
+    ],
+    "risco_de_descarrilamento": {
+      "gatilho": "Ana usar a queda de seis horas para dizer que nem os 99,5% atuais são cumpridos, e você, pressionado, insinuar uma garantia maior ou uma compensação não autorizada.",
+      "como_evitar": "Reconheça o incidente antes que ela o use. Repita que o compromisso é 99,5% e que você não promete mais que isso. Leve definido o que sua empresa autoriza sobre causa, correção e créditos."
+    },
+    "faltou_informacao": [
+      "Detalhes da proposta da FleetPro: SLA, prazo de contrato, custo e prazo de implantação, reajuste.",
+      "Causa raiz dos incidentes de 6h e 3h e se houve correção documentada.",
+      "Se houve crédito ou penalidade aplicada pela violação do SLA no mês da queda de 6h, e se a empresa autoriza alguma compensação.",
+      "Preço do painel de custo de combustível a partir do segundo ano.",
+      "Dados de uso ou economia de diesel da Rota Sul com o TrackLog que sustentem o argumento de valor.",
+      "Se o desconto de 8% exige aprovação interna adicional e se há flexibilidade em outros termos, como reajuste ou prazo.",
+      "Quanto o Jorge sabe hoje sobre os incidentes e sobre o uso diário da plataforma."
+    ]
+  }
+}

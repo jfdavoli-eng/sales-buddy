@@ -1,0 +1,121 @@
+{
+  "modelo": "claude-haiku-5-5",
+  "status": "ok",
+  "ms": 32935,
+  "tokens_entrada": 4009,
+  "tokens_saida": 7221,
+  "custo_usd": 0.0040114,
+  "resposta": {
+    "leitura_do_deal": "O deal está em disputa de preço. A FleetPro cobra 20% a menos e nosso desconto máximo é 8% em renovação de 3 anos, então não há como igualar a proposta concorrente. A Ana, detratora e foco total em custo, trouxe a FleetPro. O Gustavo é promotor e usa o painel todo dia, mas precisa de um argumento financeiro para defender a diferença. O Jorge decide no fim e, segundo o Gustavo, decide por preço sem um argumento forte. O resultado depende de transformar valor operacional em número que sustente a diferença.",
+    "temperatura": "morna",
+    "riscos": [
+      {
+        "titulo": "Diferença de preço maior que a margem de desconto",
+        "detalhe": "A FleetPro está 20% abaixo e nosso teto é 8% em 3 anos. Fechar só com desconto deixa 12% sem resposta e pede uma justificativa que ainda não existe no contexto.",
+        "severidade": "alto"
+      },
+      {
+        "titulo": "Quedas de 2026 ainda pesam na decisão",
+        "detalhe": "Foram quedas de 6 e 3 horas, e o Gustavo já as citou. Não podemos oferecer SLA acima de 99,5%, então a confiança precisa vir de causa e prevenção comprovadas.",
+        "severidade": "medio"
+      },
+      {
+        "titulo": "Jorge decide sem vínculo com o contrato",
+        "detalhe": "Ele tem pouco contato com o dia a dia e decide no fim. Se o argumento não couber em uma página, ele tende a olhar só o preço.",
+        "severidade": "medio"
+      }
+    ],
+    "abertura": "Gustavo, para o dia 2 quero chegar com números, não só com preço. Quanto a Rota Sul gasta hoje com diesel por rota, e quanto da economia você consegue atribuir ao painel? Assim a diferença de 20% vira uma conta que o Jorge consegue ler.",
+    "abordagem_por_persona": [
+      {
+        "persona": "Gustavo Pereira",
+        "papel": "Promotor e principal aliado. Precisa de argumento para levar ao CEO.",
+        "angulo": "Ajudá-lo a montar a conta: custo de trocar 380 caminhões e o ganho que o painel de combustível gera, se os números existirem.",
+        "evitar": "Pedir que ele defenda sozinho a diferença sem munição. Prometer desconto acima de 8%."
+      },
+      {
+        "persona": "Ana Beatriz Souza",
+        "papel": "Detratora e guardiã do custo. Trouxe a proposta da FleetPro.",
+        "angulo": "Comparar custo total em 3 anos, com mesmo escopo, disponibilidade e suporte, incluindo o custo de migração.",
+        "evitar": "Falar de experiência do motorista ou valor qualitativo sem número. Debater o preço da FleetPro antes de entender o escopo dela."
+      },
+      {
+        "persona": "Jorge Almeida",
+        "papel": "Decisor final e neutro. Pouco envolvido no contrato, decide o empate.",
+        "angulo": "Resumo executivo: o que a Rota Sul perderia ao trocar, em custo e operação, comparado à diferença de preço.",
+        "evitar": "Entrar em detalhe técnico. Revisitar as quedas com tom defensivo."
+      }
+    ],
+    "perguntas": [
+      {
+        "pergunta": "Se a decisão fosse só pelo valor mensal, qual seria o custo total de trocar de fornecedor em 3 anos, incluindo o que a operação teria que refazer?",
+        "para": "Ana Beatriz Souza",
+        "objetivo": "Saber se ela considera custo de migração e como mede custo total."
+      },
+      {
+        "pergunta": "Quanto de diesel por mês a sua operação consegue atribuir ao uso do painel de custo por rota?",
+        "para": "Gustavo Pereira",
+        "objetivo": "Obter um número que sustente a diferença de preço internamente."
+      },
+      {
+        "pergunta": "Qual é o pior cenário que a Rota Sul não aceita na operação de frota a partir de 2027?",
+        "para": "Jorge Almeida",
+        "objetivo": "Identificar o critério de decisão além do preço."
+      }
+    ],
+    "objecoes": [
+      {
+        "objecao": "A FleetPro é 20% mais barata. Por que eu pagaria mais?",
+        "quem": "Ana Beatriz Souza",
+        "resposta": "Não consigo igualar os 20%. O máximo em renovação de 3 anos é 8%. Antes de comparar preço, preciso entender se a proposta da FleetPro cobre os mesmos módulos, a mesma disponibilidade e o mesmo suporte, e quanto custaria trocar 380 caminhões."
+      },
+      {
+        "objecao": "Vocês tiveram duas quedas este ano. Por que confiar de novo?",
+        "quem": "Jorge Almeida",
+        "resposta": "Foram 6 horas e 3 horas, e a operação sentiu. Não vou prometer disponibilidade acima de 99,5%. Se nossa equipe técnica confirmar, trago a causa de cada queda e o que mudou depois."
+      },
+      {
+        "objecao": "Só decido se o preço fechar no nível da concorrente.",
+        "quem": "Jorge Almeida",
+        "resposta": "Entendo. Com 8% no máximo em 3 anos, o preço não fecha no nível da FleetPro. A pergunta é o que a Rota Sul perderia ao trocar, em custo e operação, e se essa perda supera a diferença."
+      }
+    ],
+    "proximos_passos": [
+      {
+        "acao": "Ligue para o Gustavo e confirme a presença da Ana e do Jorge em 2 de dezembro.",
+        "com_quem": "Gustavo Pereira",
+        "prazo": "imediato",
+        "sinal_de_sucesso": "Gustavo confirma os três participantes na data."
+      },
+      {
+        "acao": "Peça à equipe técnica a causa das quedas de 6h e 3h e as medidas adotadas.",
+        "com_quem": "Equipe técnica da TrackLog (a confirmar)",
+        "prazo": "imediato",
+        "sinal_de_sucesso": "Causa e medidas recebidas por escrito antes de 2 de dezembro."
+      },
+      {
+        "acao": "Defina com quem aprova alçada a limitação de desconto acima de 8% e as alternativas possíveis.",
+        "com_quem": "Quem aprova alçadas (a confirmar)",
+        "prazo": "esta_semana",
+        "sinal_de_sucesso": "Alçada e alternativas definidas antes da reunião."
+      },
+      {
+        "acao": "Peça ao Gustavo o custo mensal de diesel por rota e o ganho que ele atribui ao painel.",
+        "com_quem": "Gustavo Pereira",
+        "prazo": "esta_semana",
+        "sinal_de_sucesso": "Número recebido e validado com a operação."
+      },
+      {
+        "acao": "Feche a renovação com aprovação do Jorge e assine antes de 20/12.",
+        "com_quem": "Jorge Almeida",
+        "prazo": "proximas_semanas",
+        "sinal_de_sucesso": "Contrato assinado até 20/12, antes do vencimento em 31/12."
+      }
+    ],
+    "lacunas": [
+      "Se os 640 mil são o valor total de 3 anos ou anual, e quais módulos estão incluídos.",
+      "Se a proposta da FleetPro tem o mesmo escopo, disponibilidade e suporte. Não há esses dados no contexto.",
+      "Se há custo de migração e qual a causa técnica das duas quedas de 2026."
+    ]
+  }
+}

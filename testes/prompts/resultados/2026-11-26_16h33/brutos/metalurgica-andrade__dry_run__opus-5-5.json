@@ -1,0 +1,84 @@
+{
+  "modelo": "claude-opus-5-5",
+  "status": "ok",
+  "ms": 58634,
+  "tokens_entrada": 6879,
+  "tokens_saida": 6156,
+  "custo_usd": 0.150636,
+  "resposta": {
+    "resumo": "Não sustenta a negociação final. A proposta repete o que já deu errado em 05/11: promete prazo garantido sem responder ao atraso de Sorocaba, mantém o payback que a Helena já contestou e pede R$ 1,8 milhão contra um orçamento de R$ 1,5 milhão. Mesmo com os 12% de desconto máximo, o valor cai para R$ 1.584.000, ainda acima do orçamento, e a decisão vai ao conselho.",
+    "ajustes_prioritarios": [
+      "Seção 1: apagar 'garante implantações no prazo'; inserir plano anti-atraso citando Sorocaba 2023.",
+      "Seção 4: trocar o payback único por cenários conservador, base e otimista.",
+      "Seção 4: mostrar o desembolso de 2027 por marco e por licença.",
+      "Seção 2: listar as 9 customizações críticas do Paulo e o tratamento de cada uma.",
+      "Seção 2: anexar prova de migração com dados reais da Andrade, se a Nuvia puder fazê-la."
+    ],
+    "pontos_fracos": [
+      {
+        "ponto": "Seção 4: total de R$ 1,8 milhão no primeiro ano contra R$ 1,5 milhão aprovados para 2027.",
+        "por_que": "Com 12% de desconto, o total vai a R$ 1.584.000, ainda acima do orçamento. A Helena barrou o BI em 2025 justamente por estouro de orçamento. Ir ao conselho atrasa o fechamento previsto para 26/02.",
+        "como_reforcar": "Mostrar quanto de fato sai do caixa em 2027, já que a implantação é paga por marcos ao longo de 18 meses. Se a Nuvia autorizar cobrar licenças conforme cada fábrica entra em produção, apresentar essa simulação. Confirmar antes."
+      },
+      {
+        "ponto": "Seção 1 afirma que a 'metodologia garante implantações no prazo', sem citar o atraso de Sorocaba.",
+        "por_que": "Em 05/11 a Helena trouxe o atraso de 2 meses e a reclamação formal, e disse que não aceita risco de implantação. Repetir a promessa genérica soa como se a Nuvia não tivesse ouvido. E Sorocaba volta como última fase.",
+        "como_reforcar": "Reconhecer 2023 por escrito e dizer o que mudou: equipe, governança, aceite formal por marco. Se a Nuvia autorizar retenção ou penalidade por atraso de marco, este é o momento de colocá-la na seção 5. Confirmar antes."
+      },
+      {
+        "ponto": "Seção 4 repete o payback de 26 meses com redução de 8% no estoque.",
+        "por_que": "A Helena já disse, em 15/10, que os 8% são otimistas. Reapresentar o mesmo número confirma que a premissa não foi revista. Ela vai desmontar o business case inteiro na frente do Ricardo.",
+        "como_reforcar": "Mostrar o payback em cenários: estoque a 3%, 5% e 8%. Explicitar a base de cálculo usando o estoque médio da própria Andrade. Separar o ganho de horas extras, que ela ainda não contestou."
+      },
+      {
+        "ponto": "Seção 2 não menciona as 9 customizações críticas nem a prova de migração pedida pelo Paulo.",
+        "por_que": "O Paulo pediu isso em 10/09 e ficou calado em 05/11. Ele não estará em 03/12, mas a Helena pode usar a omissão como evidência de risco técnico. Num legado de 14 anos muito customizado, esse é o risco real.",
+        "como_reforcar": "Montar uma tabela com cada customização: nativo, configuração ou desenvolvimento. Validar a tabela com o Paulo antes de 03/12, para que ele deixe de ser silencioso e passe a ser aliado."
+      }
+    ],
+    "questionamentos_esperados": [
+      {
+        "pergunta": "A Sigma oferece 60 dias de piloto sem custo. Por que eu pagaria para testar vocês?",
+        "quem": "Simone Rocha",
+        "resposta_sugerida": "Perguntar o que o piloto da Sigma cobre: dados reais, customizações, integração com qualidade? O piloto da Nuvia é Joinville entrando em produção de verdade, não um teste de 60 dias. Comparar entregas, não gratuidade."
+      },
+      {
+        "pergunta": "Como isso mexe no meu custo por peça e no OEE das linhas?",
+        "quem": "Ricardo Andrade",
+        "resposta_sugerida": "Os indicadores de OEE são nativos no Nuvia, sem desenvolvimento extra. Propor definir agora, com ele, quais linhas de Joinville serão medidas no piloto, para a Andrade ver o número já na primeira fábrica."
+      },
+      {
+        "pergunta": "Se o histórico antes de 2024 não migra, como eu respondo a uma auditoria de lote de uma montadora?",
+        "quem": "Helena Martins",
+        "resposta_sugerida": "Perguntar quantos anos de histórico as montadoras exigem e em que formato. Registrar a necessidade e não prometer acesso ao legado nem migração extra sem confirmar com a Nuvia."
+      },
+      {
+        "pergunta": "Suporte só em horário comercial? E o reajuste pelo IPCA, vocês travam por quanto tempo?",
+        "quem": "Simone Rocha",
+        "resposta_sugerida": "Perguntar quais turnos as fábricas rodam e qual criticidade exige atendimento fora do horário. Se a Nuvia autorizar suporte estendido ou teto de reajuste, usar isso como troca no lugar de desconto. Confirmar antes da reunião."
+      }
+    ],
+    "risco_desconto": {
+      "probabilidade": "alta",
+      "justificativa": "A Simone pediu 20% em 05/11 e costuma fazer três rodadas. O piloto gratuito da Sigma dá a ela uma alavanca. A diferença entre o pedido e o teto de 12% é de 8 pontos.",
+      "como_defender": "Não abrir os 12% na primeira rodada: conceder em degraus, cada um condicionado a algo, como assinatura até 26/02 ou caso de referência. Como desconto sozinho não fecha o orçamento, negociar quando cada valor incide, não quanto vale. Respeitar o limite de 6 parcelas na implantação."
+    },
+    "pontos_fortes": [
+      "Seção 5: implantação paga por marcos. Para a Helena, avessa a risco, a Andrade só paga o que for entregue.",
+      "Rastreabilidade de lote no escopo, que é exigência das montadoras clientes da Andrade.",
+      "Seção 3: piloto em Joinville antes de expandir. O risco fica contido numa fábrica, e Sorocaba se beneficia do aprendizado."
+    ],
+    "faltou_informacao": [
+      "Cargo e papel decisório do Ricardo Andrade, que não tem cadastro de persona.",
+      "Se a Nuvia autoriza cobrar licenças por fábrica conforme a entrada em produção.",
+      "Se a Nuvia aceita retenção ou penalidade por atraso de marco.",
+      "O que mudou na Nuvia desde o atraso de Sorocaba em 2023.",
+      "Se a Nuvia pode fazer prova de migração com dados reais antes da assinatura.",
+      "Se há suporte estendido ou teto de reajuste disponíveis como contrapartida.",
+      "Escopo e preço da proposta da Sigma ERP.",
+      "Exigência das montadoras sobre retenção de histórico de lote.",
+      "Distribuição das datas dos 6 marcos entre 2027 e 2028.",
+      "Casos nomeados da Nuvia em metalurgia ou autopeças."
+    ]
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "modelo": "claude-haiku-5-5",
+  "status": "ok",
+  "ms": 15358,
+  "tokens_entrada": 3310,
+  "tokens_saida": 2851,
+  "custo_usd": 0.0017565,
+  "resposta": {
+    "leitura_da_sala": "Marcos Lima (Diretor de Operações) é o decisor de fato e chegou por telefone com interesse sem urgência; ainda não se sabe se ele sente a dor de faltas como prioridade. Fernanda Costa (Coordenadora de Atendimento, promotora) é quem vive o problema no dia a dia e tende a ser a defensora interna. O risco central é tratar a reunião como apresentação de produto: Marcos ainda não quantificou a taxa de faltas, e sem esse número o projeto não ganha prioridade. A reunião precisa sair com dados do processo atual, não com demonstração.",
+    "abertura_sugerida": "Obrigado por receberem a gente. Hoje não vim apresentar o sistema: quero entender como o agendamento funciona hoje nas 12 unidades, onde as faltas acontecem e o que já foi tentado. Se fizer sentido no fim, a gente conversa sobre solução.",
+    "personas": [
+      {
+        "nome": "Marcos Lima",
+        "postura": "Cordial e cético, quer entender se o problema vale o tempo da equipe antes de se comprometer com qualquer coisa.",
+        "voz": "Fala pouco e direto, com frases curtas. Desconfia de promessa genérica e pede número. Quando não sabe algo, admite sem constrangimento, mas espera que o vendedor saiba o que perguntar. Não se empolga com entusiasmo.",
+        "o_que_busca": "Saber se a taxa de faltas justifica mudança e se a operação das 12 unidades não vai virar mais uma frente de trabalho para a equipe dele.",
+        "objecoes": [
+          {
+            "fala": "Eu sei que as faltas são altas, mas não tenho o número exato. Por que eu deveria mudar alguma coisa antes de medir?",
+            "por_tras": "Ele não quer assumir um problema que não consegue quantificar diante da diretoria.",
+            "resposta": "Faz sentido medir antes. Podemos mapear juntos como o agendamento é feito hoje e quais dados já existem nos sistemas das unidades, para que o número saia de fato e não de estimativa."
+          },
+          {
+            "fala": "Já temos um sistema de agendamento. Por que mais um?",
+            "por_tras": "Quer saber se o problema é o sistema, o processo ou a falta de uso dele pelas equipes.",
+            "resposta": "Boa pergunta. Vamos entender o que o sistema atual faz e onde ele deixa a desejar, antes de falar em substituir qualquer coisa."
+          },
+          {
+            "fala": "Quanto custa isso por unidade e quem vai operar?",
+            "por_tras": "Quer saber o impacto no orçamento e se a operação exige mais gente.",
+            "resposta": "Ainda não temos como responder isso com segurança. Antes de falar de valores, precisamos entender o volume de agendamentos por unidade. Confirme antes da reunião a política de preço e quem opera, para não responder na sala sem base."
+          }
+        ],
+        "sinais": "Bom sinal: pede números, pergunta sobre volume por unidade ou quer ver os dados que a equipe dele já tem. Mau sinal: encerra a conversa com 'vou pensar' sem definir próximo passo, ou delega tudo à Fernanda sem se envolver."
+      },
+      {
+        "nome": "Fernanda Costa",
+        "postura": "Receptiva e engajada, vê o problema no atendimento diário e quer uma saída que alivie a equipe.",
+        "voz": "Fala com detalhe operacional, cita situações concretas de recepção e telefone. Usa 'a gente' e fala de pacientes e recepcionistas. Quando se empolga, interrompe. Sob pressão, tende a ceder para agradar, então precisa de espaço para dizer o que de fato acontece.",
+        "o_que_busca": "Reduzir o trabalho manual de confirmação e as faltas que deixam horário ocioso, e ter argumento para levar ao Marcos.",
+        "objecoes": [
+          {
+            "fala": "A recepção perde horas ligando para confirmar paciente. Isso é a parte que mais me incomoda.",
+            "por_tras": "Quer saber se a ferramenta realmente tira esse trabalho ou só cria outra tela para as recepcionistas.",
+            "resposta": "Vamos mapear quantas confirmações são feitas por dia e por quem. Assim fica claro o que muda no fluxo da recepção e o que continua manual."
+          },
+          {
+            "fala": "Se eu levar isso pro Marcos, ele vai perguntar quanto a gente perde com falta. Eu não sei esse número.",
+            "por_tras": "Teme ir à diretoria sem dado e ser desacreditada.",
+            "resposta": "Na reunião, vale levantar quais registros existem hoje, como faltas por unidade e por período. Isso pode virar a base do número que o Marcos precisa."
+          },
+          {
+            "fala": "Vocês já atendem clínica de imagem? Porque o fluxo é diferente de consultório.",
+            "por_tras": "Quer saber se o produto entende a rotina de exames, preparo e tempo por tipo de procedimento.",
+            "resposta": "Não posso afirmar casos ou aderência específica ao segmento sem verificar antes. Pergunte o que é diferente no fluxo de vocês e registre para validar internamente."
+          }
+        ],
+        "sinais": "Bom sinal: descreve o processo com detalhe e traz exemplos reais, sinal de que vai defender internamente. Mau sinal: fica vaga, responde 'depois a gente vê' ou não consegue indicar quem tem os dados das faltas."
+      }
+    ],
+    "dinamica": [
+      {
+        "momento": "Quando o vendedor pergunta sobre volume de faltas ou dados existentes.",
+        "o_que_acontece": "Fernanda responde com entusiasmo e cita números que parecem de memória; Marcos corta com um 'isso a gente tem que puxar do sistema' e deixa claro que não aceita estimativa.",
+        "como_conduzir": "Pergunte a Fernanda onde esses dados ficam e quem os extrai. Depois direcione a Marcos a pergunta sobre quem valida o número, para ele assumir a responsabilidade pela medição."
+      },
+      {
+        "momento": "Quando o assunto vai para solução ou preço.",
+        "o_que_acontece": "Fernanda se anima e tenta descrever o que o sistema faria; Marcos olha para ela e puxa o freio, pedindo que primeiro se entenda o processo atual.",
+        "como_conduzir": "Reconheça a vontade da Fernanda e devolva ao Marcos: pergunte se ele quer o diagnóstico antes de qualquer proposta. Assim a decisão de avançar fica com ele."
+      }
+    ],
+    "risco_de_descarrilamento": {
+      "gatilho": "Uma demonstração da plataforma ou preço apresentados antes do diagnóstico, ou promessa de redução de faltas em percentual.",
+      "como_evitar": "Mantenha o foco no processo atual e nos dados existentes. Se perguntarem por resultados, responda que a medição inicial define a expectativa, sem prometer índice."
+    },
+    "faltou_informacao": [
+      "Não há informação sobre o sistema de agendamento que as clínicas usam hoje, e portanto não se sabe se já existe integração ou substituição.",
+      "Não há dados sobre taxa de faltas, volume de agendamentos ou número de recepcionistas por unidade.",
+      "Não há informação sobre casos ou clientes de diagnóstico por imagem no segmento; não afirmar aderência até validar.",
+      "Não há definição de política de preço, de quem opera o sistema nem de quem assume custos de implantação ou treinamento.",
+      "Não há indicação de quem fez a indicação da rede nem se há algum compromisso assumido com esse cliente.",
+      "Não há prazo ou condição de implantação registrados; a data de fechamento prevista (31/03/2027) não tem base em cronograma."
+    ]
+  }
+}

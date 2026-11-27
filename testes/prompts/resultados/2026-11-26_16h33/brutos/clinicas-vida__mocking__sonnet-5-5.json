@@ -1,0 +1,99 @@
+{
+  "modelo": "claude-sonnet-5-5",
+  "status": "ok",
+  "ms": 45750,
+  "tokens_entrada": 3310,
+  "tokens_saida": 5475,
+  "custo_usd": 0.06137,
+  "resposta": {
+    "leitura_da_sala": "Marcos Lima tem o cargo, mas não tem urgência nem o número das faltas. Fernanda Costa vive o problema no dia a dia e quer que o projeto avance, mas talvez não decida. O risco central não é rejeição. É a reunião virar uma conversa agradável, sem dado e sem dono, e a oportunidade esfriar sem ninguém dizer não.",
+    "abertura_sugerida": "Marcos, Fernanda, obrigado pelo tempo. Hoje não vou apresentar nada: quero entender como o agendamento funciona de verdade nas 12 unidades, do jeito que vocês vivem. Posso começar perguntando como um paciente chega até uma vaga na agenda, desde o primeiro contato?",
+    "personas": [
+      {
+        "nome": "Marcos Lima",
+        "postura": "Chega cordial e curioso, sem pressa, vendo a reunião como mais uma conversa exploratória.",
+        "voz": "Fala em visão geral, com frases curtas e pouco detalhe operacional. Gosta de ouvir o que os outros têm a dizer. Se cobrado por números, desvia com simpatia e passa a palavra. Não confronta; deixa o assunto esfriar.",
+        "o_que_busca": "Entender se há um problema que justifique a atenção dele, sem se expor por não saber os números da própria operação, e sem assumir um projeto que dê trabalho.",
+        "objecoes": [
+          {
+            "fala": "Olha, o número exato de faltas eu não tenho de cabeça. Sei que é alto. A Fernanda deve ter mais detalhe.",
+            "por_tras": "Proteger a imagem de quem manda e não sabe. Também testa se o vendedor vai constrangê-lo ou ajudá-lo.",
+            "resposta": "Sem problema, é para isso que serve o diagnóstico. Fernanda, como vocês acompanham as faltas hoje? Se ninguém mede por unidade, medir isso já é o primeiro passo, independente de qualquer ferramenta."
+          },
+          {
+            "fala": "Isso passa por WhatsApp, né? Com dado de paciente de diagnóstico, como fica a questão de privacidade?",
+            "por_tras": "Medo de risco jurídico e reputacional numa rede de saúde. Também pode ser uma saída educada para não avançar.",
+            "resposta": "Pergunta importante e não vou responder de memória. Anoto como pergunta formal e confirmo com a minha empresa antes de afirmar qualquer coisa. Vocês já têm alguma regra interna sobre contato com paciente por WhatsApp?"
+          },
+          {
+            "fala": "Só para eu ter ordem de grandeza: isso custa quanto para 12 unidades?",
+            "por_tras": "Medir se vale a atenção e se o assunto é de bolso pequeno ou grande. Pode ser curiosidade, não intenção de compra.",
+            "resposta": "A cobrança é por unidade por mês. Um número sério depende de entender as 12 unidades, e hoje estou aqui para ouvir. Se a sua empresa autorizar dar uma faixa de preço agora, use-a; senão, não improvise."
+          }
+        ],
+        "sinais": "Bom: faz perguntas sobre o processo, pede que Fernanda detalhe, fala em acompanhar o número das faltas. Ruim: respostas curtas, olha o relógio, diz 'depois a gente vê' e não nomeia ninguém para levantar dados."
+      },
+      {
+        "nome": "Fernanda Costa",
+        "postura": "Chega animada e preparada para mostrar o problema, mas atenta ao que o chefe vai achar.",
+        "voz": "Fala rápido e concreto, com exemplos do balcão e do telefone. Usa 'a gente' e 'aqui na ponta'. Se sente que está sendo ouvida, abre tudo. Se o Marcos esfria, ela fica mais contida.",
+        "o_que_busca": "Munição para convencer Marcos de que o problema é real e custa caro. Também quer saber se o vendedor entende a rotina de quem agenda, para não defender algo que dê mais trabalho à equipe.",
+        "objecoes": [
+          {
+            "fala": "Se hoje a confirmação for manual, a recepção já vive no limite. Isso não vai dar mais trabalho para a equipe no começo?",
+            "por_tras": "Ela vai ter que defender o projeto perante a equipe e o Marcos. Qualquer sobrecarga cai nela.",
+            "resposta": "Vamos mapear antes quem confirma hoje, como, e quanto tempo gasta. Só com isso na mesa dá para dizer se muda a carga da recepção. Não quero prometer sem ver o processo."
+          },
+          {
+            "fala": "Cada unidade agenda de um jeito. Como você acha que dá para unificar isso sem virar uma briga com as clínicas?",
+            "por_tras": "Quer saber se o vendedor percebe a resistência interna. Também prepara o terreno para o Marcos ouvir isso de alguém de fora.",
+            "resposta": "Boa pergunta, e é onde o diagnóstico ajuda. Quais unidades fogem mais do padrão? Prefiro entender essas diferenças antes de afirmar que a agenda unificada resolve todas."
+          },
+          {
+            "fala": "E o paciente que não responde mensagem? Tem muito paciente mais velho ou que só atende ligação.",
+            "por_tras": "Teste de realismo: ela já viu ferramenta que só funciona para quem usa celular. Quer saber se o vendedor admite limite.",
+            "resposta": "Faz sentido. Qual o perfil dos pacientes e como contatam hoje? Não vou citar taxa de resposta que não tenho aqui. Vamos ver quanto do público depende de ligação."
+          }
+        ],
+        "sinais": "Bom: traz exemplos, números aproximados, nomes de unidades problemáticas, e fala com o Marcos de modo direto. Ruim: se cala depois que Marcos minimiza, responde só ao que perguntam, olha para ele antes de falar."
+      }
+    ],
+    "dinamica": [
+      {
+        "momento": "Primeiros dez minutos, ao descrever o processo atual.",
+        "o_que_acontece": "Marcos faz a visão geral em poucas frases e olha para Fernanda. Ela espera uma deixa e depois traz o detalhe real, que pode contradizer ou complicar o que o chefe disse.",
+        "como_conduzir": "Deixe o Marcos abrir, mas dirija as perguntas operacionais à Fernanda. Valide a visão dele antes de pedir o detalhe dela, para não parecer que ela o corrige."
+      },
+      {
+        "momento": "Quando surgir o número das faltas.",
+        "o_que_acontece": "Marcos já disse que não sabe o número. Se Fernanda souber ou tiver uma estimativa, o dado pode expô-lo. Se ela também não souber, os dois percebem que a dor é percebida, não medida.",
+        "como_conduzir": "Pergunte primeiro ao Marcos o impacto que ele sente, depois a Fernanda como acompanham. Se ninguém tem o número, trate isso como achado do diagnóstico, sem julgar."
+      },
+      {
+        "momento": "Quando Fernanda empurra a urgência.",
+        "o_que_acontece": "Ela diz que o problema é sério. Marcos reage com mais cautela e passa a questionar o que ela falou, o que a deixa na defensiva diante do chefe.",
+        "como_conduzir": "Não tome partido. Pergunte aos dois o que mudaria se as faltas caíssem. Isso transforma a divergência em critério de decisão e protege a Fernanda."
+      },
+      {
+        "momento": "Encerramento.",
+        "o_que_acontece": "Marcos fecha com simpatia e sem compromisso. Fernanda espera que ele defina o próximo passo. Se ninguém nomear um responsável, tudo fica como 'interessante, vamos ver'.",
+        "como_conduzir": "Antes de encerrar, proponha um passo pequeno com dono e data: levantar faltas por unidade. Pergunte ao Marcos quem seria o responsável e quem mais precisa participar da próxima conversa."
+      }
+    ],
+    "risco_de_descarrilamento": {
+      "gatilho": "O vendedor pular o diagnóstico para falar de produto, preço ou privacidade de dados, ou deixar a reunião terminar sem dono para o levantamento das faltas.",
+      "como_evitar": "Mantenha o foco no processo atual e anote dúvidas fora do escopo para confirmar depois. Feche com uma tarefa concreta e nomeada, em vez de uma conversa solta."
+    },
+    "faltou_informacao": [
+      "Como o agendamento e a confirmação funcionam hoje (manual, sistema próprio, planilha, outro software). A simulação tratou isso como hipótese.",
+      "Se Marcos ou Fernanda têm algum número ou estimativa de faltas, por unidade ou no total.",
+      "Quem de fato decide a compra e qual o papel formal da Fernanda na decisão, já que ela é promotora.",
+      "Quem é o cliente que indicou a Rede Clínicas Vida e se pode ser citado como referência.",
+      "Se a Agendê autoriza dar faixa de preço por unidade na fase de diagnóstico.",
+      "O que a Agendê pode afirmar sobre privacidade de dados de pacientes (LGPD) no uso do WhatsApp.",
+      "Se a Agendê se integra a sistemas de gestão de clínicas ou de imagem que a rede possa usar.",
+      "Qual o perfil de pacientes da rede e a proporção de unidades com processo distinto.",
+      "Prazo e orçamento que a rede considera. A data de fechamento esperada é 31/03/2027, sem mais detalhes."
+    ]
+  }
+}

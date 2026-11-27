@@ -1,0 +1,90 @@
+{
+  "modelo": "claude-sonnet-4-6",
+  "status": "ok",
+  "ms": 58286,
+  "tokens_entrada": 2468,
+  "tokens_saida": 2564,
+  "custo_usd": 0.045864,
+  "resposta": {
+    "leitura_da_sala": "Marcos tem o poder de decisão e chegou sem urgência — ele ainda está diagnosticando se existe problema, não comprando solução. Fernanda já chegou vendida: ela vive o problema todo dia e quer que alguém valide sua dor. O risco central é o vendedor falar de produto antes de Marcos reconhecer o tamanho do problema; se isso acontecer, Marcos sai da reunião sem compromisso e Fernanda perde munição interna.",
+    "abertura_sugerida": "Obrigado por abrirem agenda pra isso. Meu objetivo aqui é entender como vocês trabalham hoje — agenda, confirmação, o que acontece quando o paciente não aparece. Sem isso eu não consigo nem saber se faz sentido continuar a conversa. Pode ser que no final a conclusão seja que vocês não precisam de nada. Mas se precisarem, quero entender de verdade antes de falar qualquer coisa de produto.",
+    "personas": [
+      {
+        "nome": "Marcos Lima",
+        "postura": "Chega cordial mas distante — veio por obrigação de dono de agenda, não por urgência própria.",
+        "voz": "Fala com pausas, escolhe as palavras. Não dramatiza. Quando não sabe um número, diz 'não tenho isso na mão' e segue. Reage mal a pressão; reage bem a quem faz perguntas inteligentes e escuta a resposta.",
+        "o_que_busca": "Entender se o problema é grande o suficiente para justificar mudar o processo — sem disrupção operacional e sem expor que ele não controla as métricas da operação.",
+        "objecoes": [
+          {
+            "fala": "Olha, a gente sabe que tem falta, mas não sei se é um volume que justifica uma plataforma nova. As meninas já ligam pra confirmar.",
+            "por_tras": "Ele não sabe o tamanho real do problema e não quer parecer que está operando no escuro.",
+            "resposta": "Perfeito — é exatamente isso que preciso entender. Quantas confirmações por dia as atendentes fazem manualmente? E quando não conseguem ligar, o que acontece com aquele horário?"
+          },
+          {
+            "fala": "A gente tem 12 unidades, cada uma tem um jeito diferente de trabalhar. Não sei se dá pra padronizar isso.",
+            "por_tras": "Ele teme o custo político de impor mudança às unidades — cada gerente de clínica tem autonomia e ele não quer criar conflito.",
+            "resposta": "Faz sentido. Me conta como funciona hoje a diferença entre as unidades — agenda é cada uma no seu sistema, ou tem alguma coisa centralizada? Quero entender onde está a variação."
+          },
+          {
+            "fala": "E o custo disso? Porque se for por unidade, com 12 clínicas vai ser um número relevante.",
+            "por_tras": "Está tentando ancorar preço antes de enxergar valor — ou testando se o vendedor cede antes de apresentar proposta.",
+            "resposta": "Vou falar de investimento quando tiver clareza do que faz sentido pra vocês. Se sair daqui sem entender o impacto das faltas, qualquer número que eu der vai ser arbitrário pra mim e pra você."
+          }
+        ],
+        "sinais": "Se ele começar a fazer perguntas sobre como funciona o produto, está começando a imaginar a solução — bom sinal. Se cruzar os braços e responder com monossílabos, está esperando a reunião acabar. Se olhar para Fernanda antes de responder, ela tem mais influência do que o perfil sugere."
+      },
+      {
+        "nome": "Fernanda Costa",
+        "postura": "Chega com energia e um pouco de ansiedade — ela quer que essa reunião gere resultado e tem medo de que Marcos esfrie o assunto.",
+        "voz": "Fala rápido, usa exemplos concretos do dia a dia ('ontem mesmo aconteceu isso'), tende a completar frases. Quando está frustrada, não esconde — o tom muda. Não usa jargão gerencial.",
+        "o_que_busca": "Validação de que o problema que ela vive todo dia é real e que tem solução — e, idealmente, sair da reunião com Marcos comprometido a avançar.",
+        "objecoes": [
+          {
+            "fala": "O problema não é só a falta em si — é que a gente liga, não atende, liga de novo, aí o paciente não aparece do mesmo jeito. Fica tudo na mão da atendente.",
+            "por_tras": "Ela está descrevendo sobrecarga da equipe, não só falta de paciente. Quer que isso seja reconhecido como problema estrutural.",
+            "resposta": "Quantas tentativas em média a atendente faz antes de desistir? E quando ela desiste e o paciente não aparece, aquele horário fica vazio ou conseguem encaixar alguém?"
+          },
+          {
+            "fala": "A gente já tentou usar WhatsApp manual, mas cada uma faz de um jeito. Umas mandam mensagem, outras não mandam nada.",
+            "por_tras": "Ela já tentou resolver e não conseguiu sozinha — quer que o vendedor entenda que o problema não é falta de esforço, é falta de ferramenta.",
+            "resposta": "Entendo. E quando o paciente responde no WhatsApp da atendente confirmando ou cancelando, isso chega a atualizar a agenda de alguma forma, ou fica só na conversa dela?"
+          }
+        ],
+        "sinais": "Se ela começar a olhar para Marcos esperando que ele reaja ao que ela disse, está tentando puxar o chefe para o problema. Se ele não reagir e ela mudar de assunto, ela recuou. Se ela falar 'a gente precisa resolver isso' olhando para você e não para Marcos, ela já comprou e está esperando que você feche o argumento com o chefe."
+      }
+    ],
+    "dinamica": [
+      {
+        "momento": "Primeiros 10 minutos — enquanto o vendedor mapeia o processo atual.",
+        "o_que_acontece": "Fernanda vai responder antes de Marcos terminar de pensar. Ela tem os exemplos na ponta da língua. Marcos deixa ela falar, mas não confirma o que ela diz.",
+        "como_conduzir": "Deixe Fernanda falar — ela está construindo o caso. Depois vire para Marcos e pergunte: 'Isso que a Fernanda descreveu acontece em todas as unidades ou tem alguma que funciona diferente?'"
+      },
+      {
+        "momento": "Quando o tamanho do problema aparece — provável após 15 a 20 minutos.",
+        "o_que_acontece": "Fernanda vai dar um exemplo específico de falta que custou caro. Marcos vai relativizar ('mas isso é pontual'). Fernanda vai discordar, talvez com tensão no tom.",
+        "como_conduzir": "Não tome partido. Pergunte: 'Marcos, tem como a gente estimar, mesmo que por cima, quantos horários ficam vagos por semana por falta sem cancelamento prévio?'"
+      },
+      {
+        "momento": "Se Marcos perguntar sobre produto antes do diagnóstico estar completo.",
+        "o_que_acontece": "Fernanda vai se animar e querer que você responda. Marcos vai fazer a pergunta de forma prática ('como funciona a integração com o nosso sistema?').",
+        "como_conduzir": "Responda brevemente e devolva para o diagnóstico: 'Consigo detalhar isso — mas antes preciso entender qual sistema vocês usam hoje pra agenda, pra saber o que é relevante mostrar.'"
+      },
+      {
+        "momento": "Encerramento da reunião.",
+        "o_que_acontece": "Fernanda vai querer definir próximo passo. Marcos vai dizer que precisa pensar. Pode haver um momento de silêncio constrangedor.",
+        "como_conduzir": "Proponha um próximo passo concreto e pequeno: 'O que faz sentido é eu voltar com uma análise do que vocês me contaram. Para isso, preciso de um número: qual é o volume médio de agendamentos por semana em uma unidade típica de vocês?'"
+      }
+    ],
+    "risco_de_descarrilamento": {
+      "gatilho": "Marcos pergunta o preço antes de reconhecer o problema — e o vendedor responde com número.",
+      "como_evitar": "Não dê preço nesta reunião. Se Marcos insistir, diga: 'O modelo é por unidade por mês, mas o número que faz sentido depende do escopo — e ainda não sei o escopo de vocês.' Ponto final."
+    },
+    "faltou_informacao": [
+      "Sistema atual de agendamento da Rede Clínicas Vida — sem isso, não é possível antecipar perguntas sobre integração.",
+      "Volume de agendamentos por unidade — Marcos confirmou que não sabe a taxa de faltas; o vendedor deve entrar sem esse número e mapeá-lo na reunião.",
+      "Quem são os gerentes de unidade e se participam de decisões de tecnologia — Marcos mencionou indiretamente autonomia das unidades.",
+      "Se há algum contrato ou ferramenta vigente de agendamento — não foi registrado no contexto.",
+      "Qual foi a indicação de cliente que gerou o contato — conhecer o cliente que indicou permitiria referenciar a experiência dele se pertinente, mas isso não está disponível."
+    ]
+  }
+}

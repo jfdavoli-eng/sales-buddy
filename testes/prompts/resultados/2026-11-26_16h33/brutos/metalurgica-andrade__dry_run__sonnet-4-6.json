@@ -1,0 +1,73 @@
+{
+  "modelo": "claude-sonnet-4-6",
+  "status": "ok",
+  "ms": 55764,
+  "tokens_entrada": 5590,
+  "tokens_saida": 2352,
+  "custo_usd": 0.05205,
+  "resposta": {
+    "resumo": "A proposta chega a uma negociação final com R$ 1,8 M para uma conta com orçamento aprovado de R$ 1,5 M e uma CFO detratora que já rejeitou as premissas do payback em e-mail formal. O risco central não é preço: é credibilidade. O atraso de Sorocaba em 2023 ainda não foi endereçado no material, e isso vai dominar a sala antes de qualquer número.",
+    "ajustes_prioritarios": [
+      "Seção 1: substituir 'garante implantações no prazo' por um fato verificável — ou retirar a frase.",
+      "Seção 4: reconstruir o payback com premissas auditáveis em vez de '8% de estoque', que Helena já rejeitou por e-mail.",
+      "Seção 2: explicitar o que a integração com o sistema de qualidade cobre, listando as 9 customizações críticas levantadas por Paulo.",
+      "Seção 3: adicionar mecanismo concreto de garantia de prazo — penalidade, marco de saída ou cláusula de SLA — antes de Ricardo entrar na sala."
+    ],
+    "pontos_fracos": [
+      {
+        "ponto": "Seção 1 afirma 'metodologia garante implantações no prazo' — o histórico com a Andrade contradiz isso.",
+        "por_que": "Helena já levantou o atraso de Sorocaba em 2023 na reunião de 05/11. Essa frase, lida por ela na sala, vai soar como descaso. É o argumento mais fácil de usar para travar o deal.",
+        "como_reforcar": "Retirar a afirmação ou substituí-la por uma cláusula contratual concreta de SLA de entrega por fase, com consequência definida. Se não houver cláusula disponível, confirme com seu jurídico antes da reunião o que pode ser oferecido."
+      },
+      {
+        "ponto": "Payback de 26 meses usa premissa de 8% de redução de estoque que Helena já contestou formalmente em 15/10.",
+        "por_que": "Apresentar o mesmo número sem revisão sinaliza que o vendedor não ouviu a CFO. Helena, como detratora vinda do financeiro, vai usar isso para desacreditar todo o business case na frente de Ricardo.",
+        "como_reforcar": "Apresente um cenário conservador com premissa menor (ex.: 4% de estoque) e mostre o payback resultante. Se houver dado de cliente similar no setor metalmecânico ou automotivo, cite-o com fonte. Não invente o dado: se ele não existir no seu material, diga que vai enviar após a reunião."
+      },
+      {
+        "ponto": "Proposta custa R$ 1,8 M no primeiro ano; orçamento aprovado da Andrade é R$ 1,5 M — gap de R$ 300 K exige conselho.",
+        "por_que": "Esse gap não foi endereçado em nenhuma seção. Simone pediu 20% de desconto em 05/11 — provavelmente porque já sabia do teto. O desconto máximo autorizado (12%) cobre R$ 216 K, insuficiente para fechar o gap sem reestruturar o escopo ou o calendário.",
+        "como_reforcar": "Prepare antes da reunião uma alternativa de escopo ou de faseamento de licença que caiba em R$ 1,5 M no primeiro ano, sem desconto explícito. Por exemplo: licenciar apenas as 420 usuários da fábrica piloto no ano 1 e escalar nas fases seguintes. Confirme com sua área comercial se essa estrutura é permitida."
+      },
+      {
+        "ponto": "Seção 2 ignora as 9 customizações críticas que Paulo listou em 10/09 e não responde ao pedido de prova de migração de dados.",
+        "por_que": "Paulo ficou calado na reunião de 05/11, mas ele estará em 03/12 indiretamente representado por Ricardo. Se a proposta não responde ao que TI levantou, a implantação vira caixa-preta — e a Sigma, com piloto gratuito de 60 dias, oferece exatamente a prova que Paulo pediu.",
+        "como_reforcar": "Inclua um anexo ou slide de resposta às 9 customizações: quais são cobertas nativamente, quais exigem configuração e quais ficam fora do escopo. Para a migração, proponha uma demo de dados reais como contrapartida ao piloto da Sigma — confirme com sua equipe técnica o que é viável oferecer."
+      }
+    ],
+    "questionamentos_esperados": [
+      {
+        "pergunta": "Vocês atrasaram dois meses em Sorocaba. Por que desta vez seria diferente?",
+        "quem": "Helena Martins",
+        "resposta_sugerida": "Sorocaba foi nosso aprendizado mais caro com a Andrade e não vou minimizar. O que mudamos: o cronograma de 18 meses já embute as fases de diagnóstico que pulamos em 2023, e cada marco tem critério de aceite antes de liberar o pagamento seguinte. Se quiser, podemos inserir uma cláusula de compensação contratual por fase com atraso — me diga o que torna isso aceitável para você."
+      },
+      {
+        "pergunta": "O Sigma está oferecendo piloto de 60 dias sem custo. Por que eu pagaria pela implantação antes de ver funcionar?",
+        "quem": "Ricardo Andrade",
+        "resposta_sugerida": "O piloto da Sigma não cobre migração de dados nem as suas customizações de rastreabilidade automotiva — ele mostra o produto padrão. O que posso propor é uma prova de conceito técnica com dados reais de Joinville antes do contrato de implantação completo. Preciso confirmar o formato com minha equipe, mas é o caminho para você comparar de igual para igual."
+      },
+      {
+        "pergunta": "Vocês chegaram com R$ 1,8 M. Meu orçamento aprovado é R$ 1,5 M. O que você consegue fazer?",
+        "quem": "Simone Rocha",
+        "resposta_sugerida": "Entendo o teto. Antes de falar em desconto, quero mostrar uma alternativa de faseamento de licença que reduz o desembolso do ano 1 sem cortar escopo. Se ainda assim houver gap, posso aplicar até 12% de desconto autorizado — mas prefiro que seja a última alavanca, não a primeira."
+      }
+    ],
+    "risco_desconto": {
+      "probabilidade": "alta",
+      "justificativa": "Simone pediu 20% em 05/11. O gap entre proposta (R$ 1,8 M) e orçamento aprovado (R$ 1,5 M) dá argumento objetivo para pressão. Com Helena como detratora, o desconto vira alavanca política além de financeira.",
+      "como_defender": "Ancore a defesa no gap orçamentário, não no preço: proponha faseamento de licença antes de ceder em percentual. Se o desconto for inevitável, aplique sobre implantação (R$ 780 K), nunca sobre licença recorrente, para proteger ARR. Máximo autorizado: 12%."
+    },
+    "pontos_fortes": [
+      "Cronograma faseado por fábrica reduz risco operacional — Joinville como piloto é escolha defensável e Ricardo demonstrou entusiasmo com a abordagem em 24/09.",
+      "Pagamento por marcos de entrega alinha incentivo financeiro ao progresso real — argumento direto para Helena, que quer controle de risco.",
+      "OEE nativo e rastreabilidade de lote são diferenciais concretos para quem fornece para montadoras — falam a língua do setor sem precisar de customização adicional."
+    ],
+    "faltou_informacao": [
+      "Quais das 9 customizações críticas listadas por Paulo são cobertas nativamente pelo Nuvia — sem isso, não é possível responder ao risco técnico na sala.",
+      "Se existe algum cliente do setor metalmecânico ou automotivo com dado auditado de redução de estoque para substituir a premissa de 8% que Helena rejeitou.",
+      "Se a equipe técnica pode oferecer uma prova de conceito com dados reais de Joinville como contrapartida ao piloto da Sigma — viabilidade operacional e prazo.",
+      "Se o faseamento de licença por fábrica (licenciar apenas Joinville no ano 1) é comercialmente permitido pela Nuvia Sistemas.",
+      "Se há alguma cláusula contratual de SLA ou compensação por atraso de fase que o jurídico da Nuvia autoriza oferecer."
+    ]
+  }
+}

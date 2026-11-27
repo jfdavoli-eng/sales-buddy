@@ -27,7 +27,13 @@ export default function LoginPage() {
     const { error } = await supabase.auth.signInWithPassword({ email, password })
 
     if (error) {
-      setError('E-mail ou senha incorretos.')
+      // No computador do desenvolvedor (npm run dev), mostra o motivo real do
+      // erro. Em produção, a mensagem continua genérica por segurança.
+      setError(
+        process.env.NODE_ENV === 'development'
+          ? `E-mail ou senha incorretos. Detalhe técnico: ${error.message}`
+          : 'E-mail ou senha incorretos.'
+      )
       setLoading(false)
       return
     }

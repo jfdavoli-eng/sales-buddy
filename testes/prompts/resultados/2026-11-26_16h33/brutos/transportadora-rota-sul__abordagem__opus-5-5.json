@@ -1,0 +1,121 @@
+{
+  "modelo": "claude-opus-5-5",
+  "status": "ok",
+  "ms": 51489,
+  "tokens_entrada": 4009,
+  "tokens_saida": 5484,
+  "custo_usd": 0.125716,
+  "resposta": {
+    "leitura_do_deal": "Renovação em risco real. Jorge decide e, segundo Gustavo, vai por preço se não houver argumento forte. Com teto de 8% em 3 anos, sobram 12% de diferença para a FleetPro. Desconto não fecha esse buraco. O deal se decide se, antes de 02/12, você transformar os dados do painel da própria Rota Sul em reais de diesel, para Gustavo apresentar a Jorge.",
+    "temperatura": "morna",
+    "riscos": [
+      {
+        "titulo": "Diferença de preço que o desconto não cobre",
+        "detalhe": "Ana pediu igualar 20%. Seu limite é 8% em 3 anos. Se a reunião virar comparação de mensalidade, a FleetPro ganha por padrão.",
+        "severidade": "alto"
+      },
+      {
+        "titulo": "As quedas viram argumento da Ana",
+        "detalhe": "Foram 9 horas fora do ar em 2026, e Gustavo já reclamou. Você não pode oferecer SLA acima de 99,5%. Se Ana usar isso, vira 'mais caro e menos confiável'.",
+        "severidade": "alto"
+      },
+      {
+        "titulo": "Jorge chega frio, só com o número da Ana",
+        "detalhe": "Jorge acompanha pouco o contrato. Se a primeira referência dele for o '20% mais barato', você começa a reunião se defendendo, em vez de mostrar valor.",
+        "severidade": "medio"
+      }
+    ],
+    "abertura": "Jorge, obrigado por estar aqui. São três anos e 380 caminhões rodando conosco. Antes de falar de preço, quero mostrar, com os dados de vocês, o custo de diesel por rota e o que significa trocar de sistema na virada do ano. Depois entramos nos números da renovação.",
+    "abordagem_por_persona": [
+      {
+        "persona": "Gustavo Pereira",
+        "papel": "Promotor e usuário diário. Precisa de munição numérica para defender você.",
+        "angulo": "Leve a conta pronta para ele apresentar como dele. Reconheça as quedas antes que ele precise tocar no assunto.",
+        "evitar": "Deixá-lo sozinho defendendo a diferença de preço diante da Ana."
+      },
+      {
+        "persona": "Ana Beatriz Souza",
+        "papel": "Detratora e dona da comparação com a FleetPro.",
+        "angulo": "Mude a régua de mensalidade para custo total em 3 anos: migração de 380 caminhões, treinamento de motoristas e risco de transição em janeiro.",
+        "evitar": "Contestar se os 20% são reais. Insinuar que você pode igualar."
+      },
+      {
+        "persona": "Jorge Almeida",
+        "papel": "Decisor final. Hoje tende a escolher pelo preço.",
+        "angulo": "Diesel é o maior custo variável dele, e os clientes cobram prazo de entrega. Mostre um número em reais, numa página, com dados da própria Rota Sul.",
+        "evitar": "Detalhar módulos e funcionalidades. Explicar longamente as quedas."
+      }
+    ],
+    "perguntas": [
+      {
+        "pergunta": "Ana, na proposta da FleetPro, esse preço vale para qual prazo e qual SLA? E quem paga a migração e o treinamento dos motoristas?",
+        "para": "Ana Beatriz Souza",
+        "objetivo": "Comparar custo total, não preço de tabela."
+      },
+      {
+        "pergunta": "Jorge, olhando para 2027, o que pesa mais: a mensalidade do sistema ou o gasto com diesel e com atraso de entrega?",
+        "para": "Jorge Almeida",
+        "objetivo": "Fazer Jorge escolher o critério de decisão em voz alta."
+      },
+      {
+        "pergunta": "Gustavo, se a frota trocasse de sistema em janeiro, o que a operação sentiria primeiro?",
+        "para": "Gustavo Pereira",
+        "objetivo": "Fazer o risco de transição sair da boca do cliente."
+      }
+    ],
+    "objecoes": [
+      {
+        "objecao": "A FleetPro faz o mesmo por 20% menos. Por que pagaríamos mais?",
+        "quem": "Ana Beatriz Souza",
+        "resposta": "Não vou fingir que chego a 20%. Fechando 3 anos, consigo 8%. Proponho comparar o custo total: mensalidade, migração, treinamento e o diesel que o painel ajuda a controlar. Se a conta não fechar, vocês decidem com números."
+      },
+      {
+        "objecao": "Tivemos duas quedas este ano. Ficamos 9 horas sem sistema.",
+        "quem": "Gustavo Pereira",
+        "resposta": "É verdade, foram 6 e 3 horas, e afetaram vocês. Posso colocar em contrato um SLA de 99,5%. O que mais pesou nessas horas: o rastreio, o app do motorista ou a roteirização?"
+      },
+      {
+        "objecao": "Se não tem diferença clara, fico com o mais barato.",
+        "quem": "Jorge Almeida",
+        "resposta": "Justo. Por isso trouxe a conta com os dados da Rota Sul: o diesel por rota e quanto custa trocar o sistema de 380 caminhões na virada do ano. Se a diferença não se pagar, preço é critério legítimo."
+      }
+    ],
+    "proximos_passos": [
+      {
+        "acao": "Responda o e-mail de 18/11: não igualamos, levaremos custo total em 02/12.",
+        "com_quem": "Ana Beatriz Souza",
+        "prazo": "imediato",
+        "sinal_de_sucesso": "Ana confirma a pauta sem levar o preço ao Jorge antes da reunião."
+      },
+      {
+        "acao": "Extraia do painel o custo de diesel por rota da Rota Sul em 3 anos.",
+        "com_quem": "",
+        "prazo": "imediato",
+        "sinal_de_sucesso": "Ter um número de impacto em reais, defensável, numa página."
+      },
+      {
+        "acao": "Valide a conta com Gustavo e combine que ele apresenta a Jorge.",
+        "com_quem": "Gustavo Pereira",
+        "prazo": "esta_semana",
+        "sinal_de_sucesso": "Gustavo aceita abrir a reunião com o número."
+      },
+      {
+        "acao": "Prepare a proposta de 3 anos com 8% de desconto, SLA de 99,5% e IPCA.",
+        "com_quem": "",
+        "prazo": "esta_semana",
+        "sinal_de_sucesso": "Proposta de uma página pronta antes de 02/12."
+      },
+      {
+        "acao": "Feche na reunião uma data de assinatura até 20/12.",
+        "com_quem": "Jorge Almeida",
+        "prazo": "proximas_semanas",
+        "sinal_de_sucesso": "Jorge define a data e quem assina."
+      }
+    ],
+    "lacunas": [
+      "Se os R$ 640 mil são valor anual ou do contrato inteiro. Isso muda o peso dos 8% em reais.",
+      "Se as causas das quedas de 2026 foram corrigidas. Sem confirmação, não diga na sala que não se repetem.",
+      "Se Jorge já viu a proposta da FleetPro ou só ouviu o número pela Ana."
+    ]
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "modelo": "claude-sonnet-5-5",
+  "status": "ok",
+  "ms": 50643,
+  "tokens_entrada": 5433,
+  "tokens_saida": 6922,
+  "custo_usd": 0.080086,
+  "resposta": {
+    "resumo": "O material é um institucional com tabela de preço e não sustenta uma reunião de diagnóstico. O Marcos não sabe a taxa de faltas e não tem urgência, e o deck chega com '40%' sem fonte e 24 meses de contrato. O risco central é a conversa virar preço antes de a dor existir.",
+    "ajustes_prioritarios": [
+      "Seção Preço: remover tabela e contrato de 24 meses desta reunião.",
+      "Seção Resultados: trocar 'até 40%' por caso nomeado ou cortar a frase.",
+      "Quem somos: cortar 'mais cresce no Brasil' ou citar a fonte.",
+      "Acrescentar roteiro de perguntas sobre o fluxo atual de agendamento e confirmação.",
+      "Acrescentar lâmina de implantação, integração e dados de pacientes, só com o que a empresa confirmar."
+    ],
+    "pontos_fracos": [
+      {
+        "ponto": "Seção Preço: tabela e contrato mínimo de 24 meses numa reunião de diagnóstico, antes de qualquer número do cliente.",
+        "por_que": "Na ligação de 10/11, Marcos disse não saber a taxa de faltas e não demonstrou urgência. Sem dor quantificada, 24 meses para 12 unidades (R$ 396 mil a preço de tabela, com implantação) vira só custo e abre negociação.",
+        "como_reforcar": "Tirar o preço do material. Usar o tempo para levantar volume de agendamentos, faltas por unidade e custo de uma cadeira vazia; só depois precificar com esses números."
+      },
+      {
+        "ponto": "Seção Resultados: 'até 40% já no primeiro mês' e 'plataforma que mais cresce no Brasil' sem fonte, caso ou base de comparação.",
+        "por_que": "Marcos nem conhece a própria taxa, então o 40% não tem a que se ligar. Se alguém perguntar 'de quanto para quanto, em qual clínica?', o 'até' soa marketing e contamina o resto do material.",
+        "como_reforcar": "Se existir, usar um caso nomeado de clínica comparável, com taxa antes e depois e período. Se não existir, retirar a frase. Citar a fonte do 'mais cresce' ou remover."
+      },
+      {
+        "ponto": "Conteúdo genérico para 'clínicas': nada sobre diagnóstico por imagem, as 12 unidades em São Paulo ou a rotina do atendimento.",
+        "por_que": "Fernanda, promotora e coordenadora de atendimento, vive a confirmação e o remanejamento de agenda. Um texto institucional não lhe dá argumento para defender a solução internamente diante do Marcos, que está neutro.",
+        "como_reforcar": "Abrir com perguntas sobre o fluxo atual: quem confirma, por qual canal, o que acontece com o horário vago. Ligar cada módulo (WhatsApp, painel por unidade) a uma resposta da Fernanda."
+      },
+      {
+        "ponto": "Nada sobre implantação, integração com o sistema atual ou proteção de dados de pacientes, embora cobre R$ 3.000 por unidade.",
+        "por_que": "Marcos, como diretor de operações, vai perguntar o risco de virada em 12 unidades antes de ouvir benefício. Implantação cobrada sem escopo parece taxa sem contrapartida.",
+        "como_reforcar": "Preparar uma lâmina de como é a implantação, o que integra e como os dados são tratados, apenas com o que a empresa confirmar. Descobrir na reunião qual sistema eles usam hoje."
+      }
+    ],
+    "questionamentos_esperados": [
+      {
+        "pergunta": "Isso conversa com o sistema que a gente já usa hoje?",
+        "quem": "Marcos Lima",
+        "resposta_sugerida": "Depende do sistema de vocês, e não quero responder de cabeça. Qual vocês usam e como a agenda das 12 unidades está organizada? Com isso, levo a pergunta ao time responsável na minha empresa e volto com resposta objetiva."
+      },
+      {
+        "pergunta": "Mais ou menos, quanto ficaria para as 12 unidades?",
+        "quem": "Marcos Lima",
+        "resposta_sugerida": "A tabela é por unidade, mas prefiro fechar o número depois de entender o volume e a taxa de faltas de vocês. Assim a proposta sai com o cenário real e não com chute feito hoje."
+      },
+      {
+        "pergunta": "Tem algum cliente parecido com a gente com quem a gente possa conversar?",
+        "quem": "Marcos Lima",
+        "resposta_sugerida": "Vocês chegaram por indicação de um cliente nosso, então já existe um ponto de partida. Vou verificar se ele ou outro cliente aceita conversar com vocês. Não quero prometer antes de confirmar."
+      },
+      {
+        "pergunta": "A confirmação sai de qual número? Se o paciente remarcar ou cancelar, a agenda atualiza sozinha?",
+        "quem": "Fernanda Costa",
+        "resposta_sugerida": "Quero entender como sua equipe confirma hoje: quem liga, com que antecedência, quantos respondem. Assim mostro o fluxo no seu cenário. Número de envio e remarcação automática eu confirmo com o produto antes de afirmar."
+      }
+    ],
+    "risco_desconto": {
+      "probabilidade": "alta",
+      "justificativa": "Preço e 24 meses aparecem antes do diagnóstico, 12 unidades dão argumento de volume e Marcos não tem urgência. Sem dor medida, a única comparação possível é o preço.",
+      "como_defender": "Adiar o preço até quantificar o custo das faltas por unidade. Em vez de abater valor, discutir escopo: começar por algumas unidades ou outro prazo, só se a sua empresa autorizar. Confirme alçada e restrições comerciais antes de entrar na sala."
+    },
+    "pontos_fortes": [
+      "O painel de faltas por unidade e por médico responde direto à lacuna do Marcos, que sabe que a taxa é alta mas não o número.",
+      "Agenda unificada para todas as unidades encaixa na estrutura de 12 clínicas da Rede Clínicas Vida.",
+      "Preço simples, por unidade, facilita montar o cenário das 12 unidades quando o diagnóstico estiver feito."
+    ],
+    "faltou_informacao": [
+      "Sistema de agendamento e confirmação que a Rede Clínicas Vida usa hoje, e se a Agendê integra com ele.",
+      "Taxa de faltas atual e custo de um horário vago por unidade.",
+      "Se o '40%' e o 'mais cresce no Brasil' têm fonte ou caso documentado.",
+      "Se existem casos ou referências de clínicas de diagnóstico por imagem, e se o cliente que indicou aceita ser referência.",
+      "Quem decide a compra e qual o orçamento da Rede; Marcos está neutro e o decisor final não está identificado.",
+      "Se a empresa autoriza desconto de volume, piloto, prazo menor que 24 meses ou condição de pagamento.",
+      "Escopo e prazo de implantação, e como a Agendê trata dados de pacientes (LGPD).",
+      "Se o valor estimado de R$ 180 mil considera só 12 meses de mensalidade; com implantação e 24 meses, o total de tabela passa de R$ 390 mil."
+    ]
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "modelo": "claude-sonnet-4-6",
+  "status": "ok",
+  "ms": 30011,
+  "tokens_entrada": 2277,
+  "tokens_saida": 1465,
+  "custo_usd": 0.028806,
+  "resposta": {
+    "leitura_do_deal": "Lead frio de site, sem contato estabelecido, sem persona, sem qualificação. Não há evidência de fit: Nuvia atende indústrias de médio porte; Horizonte é construtora — segmento fora do perfil declarado do produto. A prioridade zero é qualificar se o lead tem fit antes de investir tempo em abordagem consultiva.",
+    "temperatura": "fria",
+    "riscos": [
+      {
+        "titulo": "Fit de segmento não confirmado",
+        "detalhe": "Nuvia é posicionado para indústrias. Construtora Horizonte pode estar fora do ICP. Avançar sem confirmar isso desperdiça ciclo de venda e gera promessas difíceis de cumprir.",
+        "severidade": "alto"
+      },
+      {
+        "titulo": "Sem persona: impossível mapear decisor",
+        "detalhe": "Sem saber quem preencheu o formulário, o primeiro contato pode aterrissar em assistente ou área errada, perdendo o timing do interesse inicial.",
+        "severidade": "medio"
+      },
+      {
+        "titulo": "Interesse superficial ou exploratório",
+        "detalhe": "Lead de site sem detalhe de demanda pode ser pesquisa de mercado, funcionário em transição ou concorrente. Qualificação rápida evita investimento desnecessário.",
+        "severidade": "medio"
+      }
+    ],
+    "abertura": "Oi, aqui é [nome], da Nuvia Sistemas. Vi que vocês acessaram nosso site — queria entender rapidamente o que chamou a atenção e se faz sentido marcarmos uma conversa de 20 minutos.",
+    "abordagem_por_persona": [],
+    "perguntas": [
+      {
+        "pergunta": "O que motivou a busca por um ERP agora — vocês já têm algum sistema em uso ou estão partindo do zero?",
+        "para": "Qualquer participante",
+        "objetivo": "Entender urgência e maturidade do projeto."
+      },
+      {
+        "pergunta": "Qual é o setor de operação de vocês — construção civil mesmo, ou têm uma frente industrial, como pré-moldados ou beneficiamento de materiais?",
+        "para": "Qualquer participante",
+        "objetivo": "Confirmar fit de segmento antes de avançar."
+      },
+      {
+        "pergunta": "Quem mais está envolvido nessa avaliação — é uma iniciativa de TI, do financeiro, da operação?",
+        "para": "Qualquer participante",
+        "objetivo": "Mapear decisor e sponsor real do projeto."
+      }
+    ],
+    "objecoes": [
+      {
+        "objecao": "Estamos só pesquisando, ainda não temos projeto definido.",
+        "quem": "Qualquer participante",
+        "resposta": "Sem problema. Posso fazer uma conversa de 20 minutos para entender o contexto de vocês e mostrar onde a Nuvia costuma ajudar. Sem compromisso — e você já sai com referência para quando o projeto avançar."
+      },
+      {
+        "objecao": "Fui eu que entrei no site, mas quem decide não sou eu.",
+        "quem": "Qualquer participante",
+        "resposta": "Ótimo ponto. Você consegue me dizer quem seria a pessoa certa para uma conversa inicial? Assim já falo com quem tem contexto para avaliar se faz sentido."
+      },
+      {
+        "objecao": "Vocês atendem construtoras? Achei que era para indústria.",
+        "quem": "Qualquer participante",
+        "resposta": "Boa pergunta — nosso foco é indústria de médio porte. Dependendo de como a operação de vocês funciona, pode haver aderência. Me conta um pouco mais sobre o que precisam e eu digo com honestidade se encaixa."
+      }
+    ],
+    "proximos_passos": [
+      {
+        "acao": "Pesquisar CNPJ e site da Construtora Horizonte para entender porte e operação.",
+        "com_quem": "",
+        "prazo": "imediato",
+        "sinal_de_sucesso": "Confirmar ou descartar fit de segmento antes do primeiro contato."
+      },
+      {
+        "acao": "Ligar ou enviar e-mail de primeiro contato usando a abertura definida acima.",
+        "com_quem": "Contato do formulário do site",
+        "prazo": "imediato",
+        "sinal_de_sucesso": "Resposta com nome do decisor ou confirmação de reunião."
+      },
+      {
+        "acao": "Realizar call de qualificação de 20 minutos com o contato identificado.",
+        "com_quem": "Contato ou decisor da Construtora Horizonte",
+        "prazo": "esta_semana",
+        "sinal_de_sucesso": "Fit confirmado, decisor mapeado e próximo passo acordado."
+      }
+    ],
+    "lacunas": [
+      "Quem preencheu o formulário: nome, cargo e área — sem isso, o primeiro contato é às cegas.",
+      "Fit de segmento: Horizonte opera com frente industrial (pré-moldados, beneficiamento) ou é construtora civil pura, fora do ICP da Nuvia?",
+      "Existência de projeto: há iniciativa formal de ERP em andamento ou é interesse difuso?"
+    ]
+  }
+}

@@ -65,3 +65,8 @@ Princípio que guia todas: **"Entrega valor no MVP, sofistica nas próximas vers
 | Histórico de perfil da persona | Retirado da V2 | Registraria ao longo do tempo como uma pessoa identificada é avaliada |
 | Enriquecimento web | Só dados da empresa, nunca de pessoas | Coerência com a promessa dos Termos |
 | Fechamento da V2 | 29/01/2027 (era 15/01) | Acomodar a adequação à LGPD sem cortar escopo |
+| Testes de regressão dos prompts (26/11/2026) | Casos fictícios, sem acesso ao banco; verificação automática só de formato; a qualidade é julgada pelo Juliano | Nenhum dado real em teste; o especialista em vendas avalia melhor que uma nota dada por outra IA |
+| Lugar dos prompts (26/11/2026) | Um arquivo por gerador em `lib/ai/prompts/` | App e testes usam exatamente o mesmo texto |
+| Modelo de IA (27/11/2026) | Manter o Sonnet 4.6 | No teste de 26/11 teve o melhor custo-benefício: respondeu bem e custou menos por geração (Abordagem US$ 0,038; Dry Run 0,047; Mocking 0,061). O Opus 5.5 ficou perto em qualidade, mas custa cerca de 2,7 vezes mais; o Sonnet 5.5 ficou abaixo dos dois |
+| Haiku 5.5 nos testes (27/11/2026) | Excluído das próximas rodadas | Não atingiu os critérios mínimos de qualidade, apesar de muito mais barato |
+| Ressalva do teste de 26/11 | Refazer a comparação com os modelos 5.5 antes de aposentar o Sonnet 4.6 | Nos modelos 5.5, o raciocínio interno consumiu boa parte do limite de 8.000 tokens: 5 das 10 respostas do Sonnet 5.5 vieram cortadas. Com essa configuração ajustada, o resultado pode mudar |

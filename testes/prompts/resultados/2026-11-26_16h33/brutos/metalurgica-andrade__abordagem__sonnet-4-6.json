@@ -1,0 +1,121 @@
+{
+  "modelo": "claude-sonnet-4-6",
+  "status": "ok",
+  "ms": 49314,
+  "tokens_entrada": 3585,
+  "tokens_saida": 2295,
+  "custo_usd": 0.04518,
+  "resposta": {
+    "leitura_do_deal": "O deal está vivo mas frágil. Ricardo quer fechar, mas Helena ainda não comprou: o atraso de Sorocaba virou objeção formal e o business case não a convenceu. Simone pediu 20% de desconto que o vendedor não pode dar. A Sigma com piloto gratuito pressiona Paulo, que ficou calado na última reunião. O que decide: Helena mudar de postura ou o Ricardo passar por cima dela.",
+    "temperatura": "morna",
+    "riscos": [
+      {
+        "titulo": "Helena pode vetar o deal por risco de implantação",
+        "detalhe": "Ela levantou o atraso de Sorocaba publicamente, não aceitou o business case e tem histórico de barrar projetos. Sem um compromisso concreto de mitigação, ela veta ou adia indefinidamente.",
+        "severidade": "alto"
+      },
+      {
+        "titulo": "Proposta do Sigma cria âncora de custo zero para piloto",
+        "detalhe": "Piloto gratuito de 60 dias da Sigma muda o critério de decisão de Paulo e pode dar argumento técnico para Helena adiar a escolha pedindo uma POC comparativa.",
+        "severidade": "alto"
+      },
+      {
+        "titulo": "Proposta de R$ 1,8 mi acima do orçamento aprovado",
+        "detalhe": "O orçamento aprovado é R$ 1,5 mi. Qualquer valor acima vai ao conselho, alongando o ciclo e dando a Helena mais tempo e instância para barrar.",
+        "severidade": "medio"
+      }
+    ],
+    "abertura": "Ricardo, quando nos reunimos na feira você falou em deixar a empresa pronta para uma possível venda. Quero começar por aí: o que fecha hoje precisa fazer sentido para esse objetivo. Posso mostrar como estruturamos isso?",
+    "abordagem_por_persona": [
+      {
+        "persona": "Ricardo Andrade",
+        "papel": "Patrocinador com poder de decisão final e agenda estratégica de venda da empresa.",
+        "angulo": "Conectar o ERP à valorização do negócio: auditabilidade, rastreabilidade e governança que um comprador exige no due diligence. Ele pode desempatar Helena.",
+        "evitar": "Entrar em detalhes técnicos ou comerciais sem antes ativar o interesse estratégico dele."
+      },
+      {
+        "persona": "Helena Martins",
+        "papel": "Detratora com poder de veto; foco em payback e aversão a risco de execução.",
+        "angulo": "Apresentar garantias contratuais de prazo e marcos financeiros. Revisar a premissa dos 8% de estoque com dado que ela aceite ou propor premissa conservadora. Não pedir confiança — oferecer mecanismo de controle.",
+        "evitar": "Reapresentar o mesmo business case. Qualquer dado sem base documentada que ela possa rebater."
+      },
+      {
+        "persona": "Simone Rocha",
+        "papel": "Condutora formal da negociação; tende a pedir rodadas sucessivas de desconto.",
+        "angulo": "Chegar com a proposta final estruturada: desconto máximo de 12% já embutido em concessão condicionada a prazo de assinatura ou marco de pagamento. Tirar espaço para rodada extra.",
+        "evitar": "Dar qualquer sinal de que há margem além do que está na mesa. Não ceder antes de Simone formalizar a contrapartida."
+      }
+    ],
+    "perguntas": [
+      {
+        "pergunta": "Ricardo, além do orçamento aprovado para 2027, o conselho já tem visibilidade deste projeto? Ou a decisão final fica aqui na diretoria?",
+        "para": "Ricardo Andrade",
+        "objetivo": "Entender se ultrapassar R$ 1,5 mi aciona o conselho e quem decide isso."
+      },
+      {
+        "pergunta": "Helena, o que precisaria estar no contrato para você se sentir protegida caso o cronograma atrase?",
+        "para": "Helena Martins",
+        "objetivo": "Transformar objeção de risco em cláusula negociável e controlável."
+      },
+      {
+        "pergunta": "Simone, além do desconto, tem alguma condição de pagamento ou de faseamento que facilitaria a aprovação interna?",
+        "para": "Simone Rocha",
+        "objetivo": "Descobrir se há alavanca além de preço que desbloqueie a assinatura."
+      }
+    ],
+    "objecoes": [
+      {
+        "objecao": "Em Sorocaba vocês atrasaram dois meses. Por que seria diferente agora com três fábricas?",
+        "quem": "Helena Martins",
+        "resposta": "Sorocaba foi o nosso erro e não vou minimizar. O que mudou: metodologia em fases com marcos contratuais e retenção de pagamento vinculada a entrega. Posso colocar isso em contrato agora — quer que eu mostre o modelo?"
+      },
+      {
+        "objecao": "A Sigma está oferecendo um piloto de 60 dias sem custo. Por que não testamos antes de decidir?",
+        "quem": "Helena Martins",
+        "resposta": "Piloto de 60 dias com ERP em metalurgia não cobre fiscal, rastreabilidade de lote nem integração com o legado — é vitrine. O risco está no que o piloto não mostra. Posso detalhar o que comparar se quiserem avaliar formalmente."
+      },
+      {
+        "objecao": "Precisamos de pelo menos 20% de desconto para fechar.",
+        "quem": "Simone Rocha",
+        "resposta": "O teto que tenho autorizado é 12%, condicionado à assinatura até 15 de dezembro. Posso trabalhar estrutura de pagamento por marcos que alivia o caixa no primeiro semestre — isso substitui desconto sem reduzir o escopo que vocês precisam."
+      }
+    ],
+    "proximos_passos": [
+      {
+        "acao": "Ligar para Ricardo antes da reunião e pedir 10 minutos para alinhar agenda estratégica.",
+        "com_quem": "Ricardo Andrade",
+        "prazo": "imediato",
+        "sinal_de_sucesso": "Ricardo confirma que quer fechar na reunião e aceita ser o âncora da conversa."
+      },
+      {
+        "acao": "Preparar adendo contratual com cláusula de retenção por atraso de marco e levar impresso para a reunião.",
+        "com_quem": "",
+        "prazo": "imediato",
+        "sinal_de_sucesso": "Documento em mãos antes do dia 03/12 para entregar a Helena na hora."
+      },
+      {
+        "acao": "Revisar business case trocando premissa de 8% de estoque por faixa conservadora com fonte citável.",
+        "com_quem": "",
+        "prazo": "imediato",
+        "sinal_de_sucesso": "Helena não consegue contestar a premissa revisada sem dados próprios."
+      },
+      {
+        "acao": "Definir internamente a proposta de faseamento de pagamento por marcos antes da reunião.",
+        "com_quem": "",
+        "prazo": "imediato",
+        "sinal_de_sucesso": "Ter no bolso uma alternativa comercial concreta ao desconto de 20% que Simone vai pedir."
+      },
+      {
+        "acao": "Conduzir a reunião de 03/12 mirando assinatura de LOI ou data-limite para contrato final.",
+        "com_quem": "Ricardo Andrade, Helena Martins, Simone Rocha",
+        "prazo": "esta_semana",
+        "sinal_de_sucesso": "Sair da sala com data de assinatura ou lista curta de pendências formais."
+      }
+    ],
+    "lacunas": [
+      "Qual é a posição real de Paulo após o piloto da Sigma? Ele ficou calado na última reunião e não está na negociação final — saber se virou detrator muda o risco técnico.",
+      "A premissa de redução de 8% de estoque: qual dado interno da Andrade Helena usaria para validar ou refutar? Sem isso, qualquer revisão do business case continua vulnerável.",
+      "O conselho foi informado sobre o projeto? Se o valor final ultrapassar R$ 1,5 mi, quem no conselho tem poder de barrar e qual é o calendário de aprovação?"
+    ]
+  }
+}

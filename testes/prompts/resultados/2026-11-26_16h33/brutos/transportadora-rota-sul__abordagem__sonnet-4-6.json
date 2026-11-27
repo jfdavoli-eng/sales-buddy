@@ -1,0 +1,121 @@
+{
+  "modelo": "claude-sonnet-4-6",
+  "status": "ok",
+  "ms": 46556,
+  "tokens_entrada": 3046,
+  "tokens_saida": 2309,
+  "custo_usd": 0.043773,
+  "resposta": {
+    "leitura_do_deal": "Deal em risco real: a FleetPro deu a Ana uma âncora de preço 20% menor e ela já pressionou por igualdade. Jorge decide no fim e, segundo Gustavo, pode ir só por preço. O contrato vence em 31/12 — sem renovação fechada em 02/12, o prazo comprime e o risco de perda cresce. O que salva o deal é transformar custo operacional (diesel, rotas) em argumento quantificado antes da reunião.",
+    "temperatura": "morna",
+    "riscos": [
+      {
+        "titulo": "Jorge decide só por preço sem argumento concreto de valor",
+        "detalhe": "Gustavo alertou ontem: sem um número forte, o CEO fecha com FleetPro. A reunião de 02/12 é a única chance com todos na mesa antes do vencimento.",
+        "severidade": "alto"
+      },
+      {
+        "titulo": "Histórico de indisponibilidade reforça narrativa da Ana",
+        "detalhe": "As duas quedas de 2026 são munição para a Ana justificar a troca. Se não forem endereçadas com resposta concreta antes da reunião, viram bloqueio na hora.",
+        "severidade": "alto"
+      },
+      {
+        "titulo": "Gap de 12% não coberto pelo desconto máximo",
+        "detalhe": "O teto de desconto é 8% (renovação 3 anos). A FleetPro está 20% abaixo. A diferença restante precisa ser convertida em valor medido, não em promessa.",
+        "severidade": "medio"
+      }
+    ],
+    "abertura": "Jorge, Gustavo, Ana — obrigado pelo tempo. Antes de falar de contrato, quero mostrar um número: o quanto a Rota Sul economizou em combustível nos últimos 12 meses usando o painel de rotas. A partir daí, a conversa sobre preço fica mais objetiva.",
+    "abordagem_por_persona": [
+      {
+        "persona": "Gustavo Pereira",
+        "papel": "Promotor interno que precisa de argumento concreto para defender o preço.",
+        "angulo": "Transformar o uso diário que ele faz do painel em números: litros economizados, rotas otimizadas, qualquer dado que ele possa repetir para Jorge.",
+        "evitar": "Pedir que ele 'convença' a Ana — isso desgasta quem já está do seu lado."
+      },
+      {
+        "persona": "Ana Beatriz Souza",
+        "papel": "Detratora que trouxe a proposta da FleetPro e controla o argumento de custo.",
+        "angulo": "Reconhecer que o preço dela é legítimo e mostrar o custo total de troca: migração, retraining de motoristas, risco operacional no pico de dezembro.",
+        "evitar": "Confrontar a proposta da FleetPro diretamente ou sugerir que o preço dela está errado."
+      },
+      {
+        "persona": "Jorge Almeida",
+        "papel": "Neutro que decide no fim; pouco envolvido no dia a dia.",
+        "angulo": "Falar em reais: se o painel gerou economia X, o diferencial de preço representa Y meses de payback. Deixar a decisão simples para quem não acompanha o detalhe.",
+        "evitar": "Jargão de produto ou features que ele não conhece — aumenta a distância, não reduz."
+      }
+    ],
+    "perguntas": [
+      {
+        "pergunta": "Gustavo, você usa o painel todo dia — consegue me dizer, mesmo que por estimativa, quanto isso representa em redução de consumo de diesel nos últimos meses?",
+        "para": "Gustavo Pereira",
+        "objetivo": "Extrair número real de economia para usar como argumento com Jorge."
+      },
+      {
+        "pergunta": "Jorge, além de preço, existe alguma condição que precisaria estar garantida para a Rota Sul renovar com tranquilidade?",
+        "para": "Jorge Almeida",
+        "objetivo": "Descobrir se há critério além de custo que ainda não foi verbalizado."
+      },
+      {
+        "pergunta": "Ana, fora o valor mensal, a proposta da FleetPro prevê algum custo de implantação ou prazo de migração?",
+        "para": "Ana Beatriz Souza",
+        "objetivo": "Revelar custos ocultos da troca que a comparação de preço ignora."
+      }
+    ],
+    "objecoes": [
+      {
+        "objecao": "A FleetPro oferece os mesmos módulos por 20% a menos. Precisamos que vocês igualem.",
+        "quem": "Ana Beatriz Souza",
+        "resposta": "Ana, entendo. Nosso teto de desconto na renovação de 3 anos é 8% — não chegamos a 20%. Por isso preparei o cálculo do custo total: desconto menor mais economia gerada versus desconto maior com custo de migração e risco de operação em dezembro."
+      },
+      {
+        "objecao": "O sistema caiu duas vezes em 2026. Como garantem que não vai acontecer de novo?",
+        "quem": "Ana Beatriz Souza",
+        "resposta": "As duas quedas aconteceram e foram inaceitáveis. Posso detalhar o que causou cada uma e o que foi corrigido. Nosso SLA contratual é 99,5% — se quiser, colocamos cláusula de crédito automático em caso de violação."
+      },
+      {
+        "objecao": "Se o preço não iguala, fica difícil justificar internamente.",
+        "quem": "Jorge Almeida",
+        "resposta": "Jorge, a justificativa é o número: se a operação já gerou economia maior que a diferença de preço, trocar de sistema para economizar a diferença não fecha a conta. Quero mostrar esse cálculo agora."
+      }
+    ],
+    "proximos_passos": [
+      {
+        "acao": "Pedir a Gustavo os dados de consumo de diesel e rotas dos últimos 12 meses para montar o cálculo de ROI antes da reunião.",
+        "com_quem": "Gustavo Pereira",
+        "prazo": "imediato",
+        "sinal_de_sucesso": "Receber os dados até 28/11 para ter tempo de processar."
+      },
+      {
+        "acao": "Preparar uma página com: economia gerada, custo de migração estimado para troca de sistema e comparativo de TCO de 3 anos.",
+        "com_quem": "",
+        "prazo": "imediato",
+        "sinal_de_sucesso": "Documento pronto e revisado antes de 01/12."
+      },
+      {
+        "acao": "Confirmar com área jurídica/comercial a inclusão de cláusula de crédito automático por violação de SLA na proposta de renovação.",
+        "com_quem": "",
+        "prazo": "imediato",
+        "sinal_de_sucesso": "Cláusula aprovada internamente e incluída na minuta antes de 01/12."
+      },
+      {
+        "acao": "Enviar a Gustavo a minuta de proposta com desconto de 8% e cláusula de SLA para ele revisar antes da reunião.",
+        "com_quem": "Gustavo Pereira",
+        "prazo": "esta_semana",
+        "sinal_de_sucesso": "Gustavo confirma que está alinhado com os termos antes de 02/12."
+      },
+      {
+        "acao": "Abrir a reunião de 02/12 com o cálculo de ROI antes de qualquer discussão de preço ou contrato.",
+        "com_quem": "Gustavo Pereira, Ana Beatriz Souza, Jorge Almeida",
+        "prazo": "proximas_semanas",
+        "sinal_de_sucesso": "Jorge engaja na discussão de número antes de pedir desconto adicional."
+      }
+    ],
+    "lacunas": [
+      "Não temos o valor real de economia de combustível gerado pelo TrackLog na frota da Rota Sul nos últimos 12 meses — sem esse número, o argumento de ROI é fraco na reunião.",
+      "Desconhecemos os custos de implantação e prazo de migração previstos na proposta da FleetPro — essas informações mudam o cálculo de TCO comparativo.",
+      "Não sabemos se Jorge já tem posição formada ou se ainda está genuinamente aberto — a pergunta direta a ele na reunião é a única forma de descobrir antes que ele decida."
+    ]
+  }
+}

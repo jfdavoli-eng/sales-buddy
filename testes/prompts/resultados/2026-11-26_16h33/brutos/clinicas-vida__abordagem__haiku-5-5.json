@@ -1,0 +1,115 @@
+{
+  "modelo": "claude-haiku-5-5",
+  "status": "ok",
+  "ms": 10313,
+  "tokens_entrada": 3342,
+  "tokens_saida": 2187,
+  "custo_usd": 0.0014277,
+  "resposta": {
+    "leitura_do_deal": "Deal em qualificação, ainda sem diagnóstico. Há uma dor declarada (taxa de faltas alta, mas sem número) e um promotor na operação, a Fernanda. Marcos, o neutro e diretor de operações, demonstrou interesse sem urgência. O valor de 180 mil é alto para o estágio e a data de fechamento (março/2027) é longa, então a decisão depende de transformar a dor em número e em custo mensurável antes de avançar.",
+    "temperatura": "morna",
+    "riscos": [
+      {
+        "titulo": "Dor sem número nem urgência definida",
+        "detalhe": "Marcos reconhece faltas altas, mas não sabe quanto custam. Sem quantificar perda por falta, o projeto de 180 mil compete com o orçamento atual e tende a ser adiado.",
+        "severidade": "alto"
+      },
+      {
+        "titulo": "Fernanda promotora sem poder de decisão",
+        "detalhe": "A Fernanda é entusiasta, mas coordena atendimento. Sem o Marcos comprometido, o entusiasmo dela não destrava a compra.",
+        "severidade": "medio"
+      },
+      {
+        "titulo": "Indicação pode não ser alavanca de decisão",
+        "detalhe": "A origem por indicação ajuda na entrada, mas não sabemos se o cliente indicador tem peso nessa decisão nem o que ele relatou sobre a Agendê.",
+        "severidade": "baixo"
+      }
+    ],
+    "abertura": "Marcos, na nossa ligação você comentou que as faltas estão altas, mas ainda não sabe o número. Antes de falarmos de solução, queria entender como vocês medem isso hoje e quanto acredita que as faltas custam por mês.",
+    "abordagem_por_persona": [
+      {
+        "persona": "Marcos Lima",
+        "papel": "Diretor de Operações, neutro e decisor final do empate. Sem urgência declarada.",
+        "angulo": "Levar a conversa para o custo das faltas em reais por unidade e por mês. Ele precisa de um número para justificar o investimento internamente.",
+        "evitar": "Falar de funcionalidades antes de entender o processo e a dor financeira."
+      },
+      {
+        "persona": "Fernanda Costa",
+        "papel": "Coordenadora de Atendimento, promotora. Usuária do dia a dia e possível defensora interna.",
+        "angulo": "Explorar a rotina de confirmação e remarcação com ela: quanto tempo leva, onde trava. Ela pode ajudar a levantar os dados que o Marcos ainda não tem.",
+        "evitar": "Tratá-la como decisora ou pedir que ela aprove o orçamento."
+      }
+    ],
+    "perguntas": [
+      {
+        "pergunta": "Como vocês registram hoje as faltas e cancelamentos por unidade, e quais números já conseguem extrair?",
+        "para": "Marcos Lima",
+        "objetivo": "Descobrir se existe base de dados confiável para calcular o custo das faltas."
+      },
+      {
+        "pergunta": "Como funciona a confirmação de consultas hoje, e quanto tempo sua equipe gasta nisso por semana?",
+        "para": "Fernanda Costa",
+        "objetivo": "Mapear custo operacional e carga de trabalho que o sistema poderia reduzir."
+      },
+      {
+        "pergunta": "Se conseguirmos mostrar o custo mensal das faltas, qual seria o próximo passo para vocês avaliarem uma solução?",
+        "para": "Marcos Lima",
+        "objetivo": "Entender o processo de decisão, alçadas e prazo que ele considera."
+      }
+    ],
+    "objecoes": [
+      {
+        "objecao": "Não temos orçamento para isso agora.",
+        "quem": "Marcos Lima",
+        "resposta": "Entendo. Se o custo das faltas hoje já supera o investimento, a questão é onde esse dinheiro está indo. Podemos fazer um cálculo simples com os seus números para vermos o retorno antes de decidir."
+      },
+      {
+        "objecao": "Já temos um sistema de agenda, não precisamos trocar.",
+        "quem": "Marcos Lima",
+        "resposta": "Faz sentido. Você sabe quantas faltas esse sistema atual evita, ou ele só registra o agendamento? Podemos comparar o que ele faz hoje com a confirmação automática e o painel de faltas."
+      },
+      {
+        "objecao": "Precisamos ver com a equipe antes de decidir.",
+        "quem": "Fernanda Costa",
+        "resposta": "Ótimo, então vale levar um resumo do custo das faltas e do que muda na rotina da equipe. Posso preparar esse material a partir da reunião de diagnóstico, se você me passar os dados."
+      }
+    ],
+    "proximos_passos": [
+      {
+        "acao": "Revisar o contexto da indicação e levantar o que o cliente indicador comentou sobre a Agendê.",
+        "com_quem": "",
+        "prazo": "imediato",
+        "sinal_de_sucesso": "Ter em mãos o que foi dito e quem o indicou."
+      },
+      {
+        "acao": "Preparar um roteiro de diagnóstico focado em faltas, custo e rotina de confirmação.",
+        "com_quem": "",
+        "prazo": "esta_semana",
+        "sinal_de_sucesso": "Roteiro com as perguntas-chave pronto antes de 01/12."
+      },
+      {
+        "acao": "Confirmar com Marcos a pauta da reunião de 01/12 e pedir os dados de faltas por unidade.",
+        "com_quem": "Marcos Lima",
+        "prazo": "esta_semana",
+        "sinal_de_sucesso": "Marcos confirma presença de Fernanda e envia ou promete o número de faltas."
+      },
+      {
+        "acao": "Conduzir a reunião de diagnóstico de 01/12 e registrar o custo mensal de faltas informado.",
+        "com_quem": "Marcos Lima, Fernanda Costa",
+        "prazo": "proximas_semanas",
+        "sinal_de_sucesso": "Número de faltas e custo mensal registrados na linha do tempo."
+      },
+      {
+        "acao": "Enviar resumo do diagnóstico com o cálculo de custo das faltas e próximos passos.",
+        "com_quem": "Marcos Lima",
+        "prazo": "proximas_semanas",
+        "sinal_de_sucesso": "Marcos responde com data para próxima etapa."
+      }
+    ],
+    "lacunas": [
+      "Quem indicou a Rede Clínicas Vida e o que essa pessoa disse sobre a Agendê.",
+      "Se existe um número de faltas ou de custo de faltas que o Marcos possa trazer.",
+      "Quem aprova o investimento e qual o processo de alçada e orçamento da rede."
+    ]
+  }
+}

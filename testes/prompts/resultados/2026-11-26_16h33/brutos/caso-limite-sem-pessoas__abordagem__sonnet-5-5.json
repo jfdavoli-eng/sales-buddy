@@ -1,0 +1,102 @@
+{
+  "modelo": "claude-sonnet-5-5",
+  "status": "ok",
+  "ms": 28792,
+  "tokens_entrada": 3029,
+  "tokens_saida": 3809,
+  "custo_usd": 0.044148,
+  "resposta": {
+    "leitura_do_deal": "Isto ainda não é um deal, é um contato do site. Só temos o nome da empresa, sem interlocutor, dor, prazo ou orçamento. Há uma dúvida de fit: o produto é para indústrias e a Horizonte é construtora. O que decide é saber se existe operação industrial ou necessidade real que justifique investir tempo.",
+    "temperatura": "fria",
+    "riscos": [
+      {
+        "titulo": "Fit duvidoso: construtora, não indústria",
+        "detalhe": "O produto é voltado a indústrias de médio porte, com produção e rastreabilidade de lote. Sem fábrica ou operação industrial própria, o lead pode estar fora do perfil e consumir tempo à toa.",
+        "severidade": "alto"
+      },
+      {
+        "titulo": "Nenhum interlocutor ou decisor identificado",
+        "detalhe": "Não sabemos quem preencheu o formulário, o cargo dele nem quem decide sobre sistemas. Sem isso, não há como definir a abordagem nem medir a influência de ninguém.",
+        "severidade": "medio"
+      },
+      {
+        "titulo": "Intenção do lead desconhecida",
+        "detalhe": "O contato pelo site pode ser pesquisa de preço, curiosidade ou estudante. Sem projeto, prazo ou orçamento confirmados, o lead pode não evoluir.",
+        "severidade": "medio"
+      }
+    ],
+    "abertura": "Oi, aqui é [seu nome], da Nuvia Sistemas. Vi que a Construtora Horizonte entrou em contato pelo nosso site e queria entender o que despertou o interesse. Posso te fazer duas perguntas rápidas para ver se faz sentido conversarmos?",
+    "abordagem_por_persona": [],
+    "perguntas": [
+      {
+        "pergunta": "O que fez a Horizonte procurar um ERP agora? Aconteceu alguma coisa que acelerou isso?",
+        "para": "Qualquer participante",
+        "objetivo": "Descobrir a motivação real e a urgência por trás do contato."
+      },
+      {
+        "pergunta": "A Horizonte tem operação de fabricação própria, como usina, pré-moldados ou estruturas, ou o foco é a obra?",
+        "para": "Qualquer participante",
+        "objetivo": "Confirmar se existe operação industrial e se há fit com o produto."
+      },
+      {
+        "pergunta": "Como vocês tomam esse tipo de decisão? Quem mais participaria da avaliação de um sistema novo?",
+        "para": "Qualquer participante",
+        "objetivo": "Mapear decisores e o processo de compra."
+      }
+    ],
+    "objecoes": [
+      {
+        "objecao": "Só estava dando uma olhada, me manda os valores por e-mail.",
+        "quem": "Contato do site (ainda não identificado)",
+        "resposta": "Posso mandar, mas o valor depende do que vocês precisam. Em 15 minutos eu entendo o cenário e envio algo que faça sentido, em vez de uma tabela genérica."
+      },
+      {
+        "objecao": "Somos construtora, não indústria. Isso não é para nós.",
+        "quem": "Contato do site (ainda não identificado)",
+        "resposta": "Faz sentido a dúvida. Nosso foco é indústria. Vocês têm alguma operação de fabricação própria? Se não tiverem, prefiro dizer logo que talvez não sejamos a melhor opção."
+      },
+      {
+        "objecao": "Já temos um sistema e não é o momento de trocar.",
+        "quem": "Contato do site (ainda não identificado)",
+        "resposta": "Entendo. O que levou vocês a nos procurar, então? Se tem algo que o sistema atual não resolve, vale conversarmos. Se não tem, sem problema."
+      }
+    ],
+    "proximos_passos": [
+      {
+        "acao": "Abra o registro do formulário do site e anote nome, cargo, e-mail, telefone e mensagem.",
+        "com_quem": "",
+        "prazo": "imediato",
+        "sinal_de_sucesso": "Você sabe quem é o contato e o que ele escreveu."
+      },
+      {
+        "acao": "Pesquise a Horizonte: porte, se tem fábrica ou usina própria e quem lidera financeiro e suprimentos.",
+        "com_quem": "",
+        "prazo": "imediato",
+        "sinal_de_sucesso": "Você tem uma hipótese sobre fit e sobre quem decide."
+      },
+      {
+        "acao": "Confirme internamente se o produto atende o perfil de construtora com operação industrial.",
+        "com_quem": "Responsável de produto ou pré-vendas da Nuvia",
+        "prazo": "imediato",
+        "sinal_de_sucesso": "Resposta clara: atende, atende parcialmente ou não atende."
+      },
+      {
+        "acao": "Ligue para o contato do formulário e envie mensagem curta; peça 20 minutos de qualificação.",
+        "com_quem": "Contato do formulário",
+        "prazo": "esta_semana",
+        "sinal_de_sucesso": "Conversa de qualificação agendada ou fit descartado."
+      },
+      {
+        "acao": "Defina o critério de descarte: sem operação industrial ou sem projeto após duas tentativas, desqualifique.",
+        "com_quem": "",
+        "prazo": "proximas_semanas",
+        "sinal_de_sucesso": "Lead avança com dados concretos ou sai do funil."
+      }
+    ],
+    "lacunas": [
+      "Se o produto da Nuvia atende operação de construção civil: o contexto só descreve indústrias de médio porte.",
+      "Sistema atual em uso na Horizonte e o que ele não resolve.",
+      "Orçamento e prazo de decisão: não há nenhum indício de projeto aprovado."
+    ]
+  }
+}

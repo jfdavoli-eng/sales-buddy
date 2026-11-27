@@ -1,0 +1,109 @@
+{
+  "modelo": "claude-sonnet-4-6",
+  "status": "ok",
+  "ms": 71051,
+  "tokens_entrada": 4909,
+  "tokens_saida": 3070,
+  "custo_usd": 0.060777,
+  "resposta": {
+    "leitura_da_sala": "Jorge decide, mas chegará sem opinião formada — quem enquadrar o problema primeiro vai conduzir. Ana já enquadrou: 'somos caros'. Gustavo precisa de munição para contra-argumentar, mas sozinho não vence Ana na frente do CEO. O risco central é a reunião virar uma negociação de preço puro, terreno onde TrackLog perde para FleetPro por definição.",
+    "abertura_sugerida": "Jorge, Gustavo, Ana — obrigado pelo tempo. Três anos de operação juntos nos deram um histórico real para conversar, não só uma proposta na mesa. Quero que a decisão de hoje seja baseada no que vocês perdem e no que ganham — não só no número por veículo. Posso começar mostrando o que mudou no escopo desta renovação?",
+    "personas": [
+      {
+        "nome": "Gustavo Pereira",
+        "postura": "Chega querendo que a renovação aconteça, mas pressionado — sabe que sua credibilidade interna depende de justificar o preço mais alto.",
+        "voz": "Direto, operacional, fala com exemplos do dia a dia. Quando está à vontade, é expansivo. Quando está na defensiva, fica mais curto e olha para o CEO antes de completar o raciocínio.",
+        "o_que_busca": "Sair da reunião tendo conseguido a renovação sem parecer que ignorou a oferta da concorrente — precisa de argumento técnico que ele possa repetir depois que o vendedor sair.",
+        "objecoes": [
+          {
+            "fala": "Eu defendo a TrackLog internamente, mas as duas quedas esse ano me deixaram sem resposta quando o cliente ligou perguntando onde estava a carga. Isso não pode repetir.",
+            "por_tras": "Ele quer garantia — ou pelo menos um compromisso documentado — para se cobrir se houver novo incidente durante o contrato de 3 anos.",
+            "resposta": "Reconheça os dois incidentes sem minimizar. Detalhe o SLA de 99,5% contratado e o suporte 24x7 para críticos. Não prometa SLA acima do que está na proposta."
+          },
+          {
+            "fala": "O painel de combustível é bom, mas vem sem custo só no primeiro ano. E depois? Isso entra no preço?",
+            "por_tras": "Quer saber o custo real do contrato no ano 2 e 3, não só o headline. Está construindo o argumento para defender internamente.",
+            "resposta": "Confirme o que a proposta diz: sem custo adicional no primeiro ano. Para o ano 2 em diante, defina internamente antes da reunião se há custo e qual é — não improvise esta resposta na sala."
+          }
+        ],
+        "sinais": "Se ele começar a completar suas frases ou dar exemplos do próprio uso, está comprado. Se ficar em silêncio quando Ana fala e olhar para Jorge, perdeu confiança e está esperando o CEO decidir sem ele."
+      },
+      {
+        "nome": "Ana Beatriz Souza",
+        "postura": "Chega com a proposta da FleetPro impressa ou na cabeça, sentindo que tem razão — e que a reunião é uma formalidade antes do preço ceder.",
+        "voz": "Precisa, fria quando quer, usa números como arma. Não ironiza abertamente, mas faz perguntas que já têm resposta embutida. Não se impressiona com funcionalidade — quer linha de item e comparação de custo.",
+        "o_que_busca": "Mostrar ao CEO que fez o trabalho de benchmarking e que a empresa está pagando mais do que deveria. A renovação em si não é o problema — o preço atual é.",
+        "objecoes": [
+          {
+            "fala": "A FleetPro ofereceu os mesmos módulos por 20% menos. O que justifica essa diferença?",
+            "por_tras": "Não está pedindo uma explicação técnica — está pedindo que o vendedor ceda no preço ou exponha uma fraqueza da proposta dela perante o CEO.",
+            "resposta": "Não entre em guerra de preço linha a linha. Mova para custo total: 'O que custa uma hora de frota parada sem visibilidade de rota?' Deixe Gustavo responder isso — é território dele."
+          },
+          {
+            "fala": "Vocês tiveram duas quedas esse ano. Se a disponibilidade não é garantida, por que eu renovaria por 3 anos agora?",
+            "por_tras": "Está usando o histórico de incidentes como alavanca legítima para reduzir o prazo ou o preço — ou para justificar não renovar.",
+            "resposta": "Confirme o SLA de 99,5% e o suporte 24x7 como compromisso contratual. Não prometa disponibilidade acima disso. Devolva: 'O que a FleetPro garante contratualmente em caso de indisponibilidade?'"
+          },
+          {
+            "fala": "Qual o máximo de desconto que vocês conseguem dar? Preciso levar um número para fechar isso.",
+            "por_tras": "Está tentando extrair o teto do desconto antes de qualquer concessão — para usar como piso de negociação.",
+            "resposta": "Não dê o teto. Apresente as duas opções da proposta como âncoras: 5% no plano anual, 5% de desconto adicional no trienal. Condicione qualquer concessão ao prazo de 3 anos."
+          }
+        ],
+        "sinais": "Se ela começar a anotar enquanto você fala, está avaliando — ainda dá para converter. Se cruzar os braços e parar de fazer perguntas, desistiu de negociar e está esperando o CEO encerrar."
+      },
+      {
+        "nome": "Jorge Almeida",
+        "postura": "Chega sem posição definida, mas com o número da FleetPro na cabeça — provavelmente Ana já o informou antes da reunião.",
+        "voz": "Econômico nas palavras, faz uma ou duas perguntas pesadas e espera. Não entra em detalhe técnico. Quando decide, decide com frase curta. Não gosta de reunião longa.",
+        "o_que_busca": "Tomar uma decisão que não vai custar caro nem agora nem daqui a seis meses — quer reduzir risco, não só custo.",
+        "objecoes": [
+          {
+            "fala": "Se o preço deles é 20% menor e é a mesma coisa, por que eu não troco?",
+            "por_tras": "Está testando se alguém na sala tem um argumento que justifique pagar mais — não quer tomar a decisão sozinho contra a evidência.",
+            "resposta": "Não responda por Gustavo. Abra para ele: 'Gustavo, você usa a plataforma todo dia — o que você perderia numa migração?' Deixe o promotor fazer o trabalho."
+          },
+          {
+            "fala": "E se eu renovar por 1 ano enquanto avalio o mercado?",
+            "por_tras": "Está considerando deixar a porta aberta para trocar em 2028 sem se comprometer agora.",
+            "resposta": "Apresente a diferença de custo entre 1 e 3 anos com os números da proposta. Não force — deixe o custo falar. Se renovar por 1 ano for aceitável comercialmente, não descarte a opção."
+          }
+        ],
+        "sinais": "Se ele fizer uma segunda pergunta de acompanhamento, está engajado. Se olhar para o relógio ou para Ana depois de uma resposta sua, você perdeu o fio — volte para o impacto operacional com uma frase curta."
+      }
+    ],
+    "dinamica": [
+      {
+        "momento": "Primeiros 5 minutos, quando o vendedor apresenta o escopo renovado.",
+        "o_que_acontece": "Ana vai interromper antes do fim da apresentação para trazer o número da FleetPro. Gustavo vai tentar defender, mas vai olhar para Jorge antes de terminar a frase.",
+        "como_conduzir": "Deixe Ana colocar o número na mesa — não resista. Diga 'ótimo ponto' e direcione para Jorge: pergunte o que pesaria mais na decisão além do preço."
+      },
+      {
+        "momento": "Quando os incidentes de indisponibilidade forem citados — provável que Ana use antes de Gustavo.",
+        "o_que_acontece": "Ana vai usar as quedas para enfraquecer Gustavo, que está na posição de quem 'escolheu errado' em 2024. Gustavo pode ficar na defensiva e se calar.",
+        "como_conduzir": "Assuma os incidentes antes que Ana os cite como acusação. Nomeie, durações, e mostre o SLA contratado. Tire de Ana a munição antes que ela atire."
+      },
+      {
+        "momento": "Quando Jorge fizer sua primeira pergunta direta — costuma acontecer no meio da reunião.",
+        "o_que_acontece": "Ana vai tentar responder antes de você — ela quer enquadrar a pergunta do CEO como questão financeira. Gustavo vai aguardar.",
+        "como_conduzir": "Se Ana responder, complete com impacto operacional e convide Gustavo: 'Gustavo, como isso aparece na sua rotina?' Não dispute com Ana — acrescente."
+      },
+      {
+        "momento": "Momento de fechamento, quando o prazo do contrato for colocado em decisão.",
+        "o_que_acontece": "Jorge pode propor 1 ano como saída de consenso. Ana vai apoiar. Gustavo não vai contrariar o CEO abertamente.",
+        "como_conduzir": "Apresente os dois números da proposta lado a lado. Não pressione por 3 anos na hora — pergunte o que faria Jorge se sentir confortável em 36 meses."
+      }
+    ],
+    "risco_de_descarrilamento": {
+      "gatilho": "Ana perguntar diretamente qual é o desconto máximo que o vendedor pode dar, na frente de Jorge.",
+      "como_evitar": "Não responda com um número: ancore nas opções da proposta. Diga que o desconto está estruturado por prazo e que o teto do plano trienal já está refletido na tabela. Mova a conversa para o valor, não para a margem."
+    },
+    "faltou_informacao": [
+      "Custo do painel de combustível por rota a partir do segundo ano de contrato — a proposta diz 'sem custo adicional no primeiro ano', mas não define o preço dos anos seguintes.",
+      "Histórico detalhado dos dois incidentes de indisponibilidade em 2026: causa, resolução e comunicação feita ao cliente — sem isso, o vendedor não tem como responder Ana com precisão.",
+      "Se há algum SLA diferenciado, crédito ou compensação contratual pelos incidentes de 2026 que possa ser usado como gesto de boa-fé na renovação.",
+      "O que a proposta da FleetPro cobre exatamente além do preço — módulos incluídos, SLA garantido, prazo de implantação — para que o vendedor saiba onde a comparação favorece a TrackLog.",
+      "Se há desconto adicional possível além dos 8% já autorizados em caso de aprovação por nível superior, ou se 8% é o teto absoluto."
+    ]
+  }
+}

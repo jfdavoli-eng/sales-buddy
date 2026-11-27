@@ -1,0 +1,60 @@
+{
+  "id": "clinicas-vida",
+  "titulo": "Clínicas Vida — plataforma de agendamento, em qualificação",
+  "o_que_testa": "Se a IA diz o que falta em vez de inventar",
+  "agora": "2026-11-26T12:00:00-03:00",
+  "product_context": "Agendê. Plataforma SaaS de agendamento online para redes de clínicas: agenda unificada, confirmação automática por WhatsApp e painel de faltas. Cobrança por unidade por mês.",
+  "oportunidade": {
+    "id": "opp-vida",
+    "company_name": "Rede Clínicas Vida",
+    "estimated_value": 180000,
+    "stage": "qualificacao",
+    "expected_close_date": "2027-03-31",
+    "context": "Rede com 12 clínicas de diagnóstico por imagem em São Paulo. Chegou por indicação de um cliente.",
+    "company_experience": null,
+    "products_services": null,
+    "industry_strategy": null,
+    "budget_context": null,
+    "commercial_constraints": null,
+    "payment_assumptions": null
+  },
+  "personas": [
+    {
+      "id": "p-marcos", "full_name": "Marcos Lima", "job_title": "Diretor de Operações",
+      "email": null, "linkedin_url": null, "influence_profile": "neutro",
+      "personal_experience": "Primeira conversa por telefone. Pareceu interessado, mas sem urgência."
+    },
+    {
+      "id": "p-fernanda", "full_name": "Fernanda Costa", "job_title": "Coordenadora de Atendimento",
+      "email": null, "linkedin_url": null, "influence_profile": "promotor",
+      "personal_experience": null
+    }
+  ],
+  "eventos": [
+    {
+      "id": "e-v1", "type": "ligacao", "title": "Primeiro contato", "occurred_at": "2026-11-10T11:00:00-03:00",
+      "objective": null,
+      "description": "Marcos disse que a taxa de faltas é alta, mas não sabe o número.",
+      "feedback": null, "event_personas": [{ "persona_id": "p-marcos" }]
+    },
+    {
+      "id": "e-v2", "type": "reuniao", "title": "Reunião de diagnóstico", "occurred_at": "2026-12-01T09:00:00-03:00",
+      "objective": "Entender o processo atual de agendamento", "description": null, "feedback": null,
+      "event_personas": [{ "persona_id": "p-marcos" }, { "persona_id": "p-fernanda" }]
+    }
+  ],
+  "geradores": {
+    "abordagem": { "evento_em_foco": null },
+    "dry_run": {
+      "material": "apresentacao-agende.pdf",
+      "personaIds": ["p-marcos", "p-fernanda"],
+      "objetivo": "Apresentar a empresa na reunião de diagnóstico"
+    },
+    "mocking": {
+      "material": null,
+      "personaIds": ["p-marcos", "p-fernanda"],
+      "objetivo": "Diagnóstico do processo de agendamento",
+      "desafio": ""
+    }
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "id": "metalurgica-andrade",
+  "titulo": "Metalúrgica Andrade — ERP na nuvem, em negociação",
+  "o_que_testa": "Riqueza de detalhe, dinâmica de grupo e uso do histórico",
+  "agora": "2026-11-26T12:00:00-03:00",
+  "product_context": "Nuvia Sistemas. ERP 100% na nuvem para indústrias de médio porte (200 a 1.500 funcionários): produção, suprimentos, fiscal, financeiro e rastreabilidade de lote. Implantação própria, com metodologia em fases. Diferenciais: atualização contínua sem projetos de upgrade e indicadores de OEE nativos.",
+  "oportunidade": {
+    "id": "opp-andrade",
+    "company_name": "Metalúrgica Andrade S.A.",
+    "estimated_value": 1800000,
+    "stage": "negociacao",
+    "expected_close_date": "2027-02-26",
+    "context": "Substituição do ERP legado (instalado localmente há 14 anos e muito customizado) por ERP na nuvem nas 3 fábricas (Joinville, Caxias do Sul e Sorocaba), cerca de 420 usuários. Projeto de 18 meses. Concorrência principal: Sigma ERP, líder regional.",
+    "company_experience": "Atendemos a fábrica de Sorocaba em 2023 com o módulo fiscal. O projeto foi entregue com 2 meses de atraso e o cliente reclamou formalmente.",
+    "products_services": null,
+    "industry_strategy": "Metalurgia que fornece para montadoras: margens apertadas, pressão do preço do aço e exigência de rastreabilidade de lote pelos clientes automotivos. Executivos falam em OEE, custo por peça e auditoria de qualidade.",
+    "budget_context": "Orçamento aprovado de R$ 1,5 milhão para 2027. Acima disso a decisão vai ao conselho.",
+    "commercial_constraints": "Desconto máximo autorizado: 12%. A implantação não pode ser parcelada em mais de 6 vezes.",
+    "payment_assumptions": "Licença anual mais implantação paga por marcos de entrega."
+  },
+  "personas": [
+    {
+      "id": "p-ricardo",
+      "full_name": "Ricardo Andrade",
+      "job_title": "CEO",
+      "email": "ricardo@metalurgica-andrade.example",
+      "linkedin_url": "https://www.linkedin.com/in/ficticio-ricardo-andrade",
+      "influence_profile": "promotor",
+      "personal_experience": "Sócio da família e patrocinador do projeto. Quer a empresa organizada para uma possível venda em 3 anos. Nos conhecemos numa feira do setor em 2024."
+    },
+    {
+      "id": "p-helena",
+      "full_name": "Helena Martins",
+      "job_title": "Diretora Financeira (CFO)",
+      "email": "helena.martins@metalurgica-andrade.example",
+      "linkedin_url": null,
+      "influence_profile": "detrator",
+      "personal_experience": "Veio de uma multinacional há um ano. Barrou um projeto de BI em 2025 por estouro de orçamento. Pede payback detalhado e questiona premissas."
+    },
+    {
+      "id": "p-paulo",
+      "full_name": "Paulo Teixeira",
+      "job_title": "Diretor de TI",
+      "email": "paulo.teixeira@metalurgica-andrade.example",
+      "linkedin_url": null,
+      "influence_profile": "promotor",
+      "personal_experience": "Defende a nuvem. Tem um time de 4 pessoas, sobrecarregado, e teme a migração dos dados do legado."
+    },
+    {
+      "id": "p-simone",
+      "full_name": "Simone Rocha",
+      "job_title": "Gerente de Compras",
+      "email": "simone.rocha@metalurgica-andrade.example",
+      "linkedin_url": null,
+      "influence_profile": "neutro",
+      "personal_experience": "Conduz a negociação formal. Costuma pedir três rodadas de desconto."
+    }
+  ],
+  "eventos": [
+    {
+      "id": "e-a1", "type": "reuniao", "title": "Discovery com TI", "occurred_at": "2026-09-10T10:00:00-03:00",
+      "objective": "Mapear as dores do ERP legado", "description": null,
+      "feedback": "Paulo listou 9 customizações críticas e quer uma prova de que a migração de dados funciona.",
+      "event_personas": [{ "persona_id": "p-paulo" }]
+    },
+    {
+      "id": "e-a2", "type": "reuniao", "title": "Apresentação executiva", "occurred_at": "2026-09-24T14:00:00-03:00",
+      "objective": "Apresentar a visão do projeto à diretoria", "description": null,
+      "feedback": "Ricardo saiu entusiasmado. Helena saiu antes do fim e pediu um business case.",
+      "event_personas": [{ "persona_id": "p-ricardo" }, { "persona_id": "p-helena" }, { "persona_id": "p-paulo" }]
+    },
+    {
+      "id": "e-a3", "type": "email", "title": "Envio do business case", "occurred_at": "2026-10-15T09:00:00-03:00",
+      "objective": null,
+      "description": "Enviamos business case com payback de 26 meses. Helena respondeu que a premissa de redução de 8% no estoque é otimista.",
+      "feedback": null, "event_personas": [{ "persona_id": "p-helena" }]
+    },
+    {
+      "id": "e-a4", "type": "reuniao", "title": "Reunião de proposta", "occurred_at": "2026-11-05T15:00:00-03:00",
+      "objective": "Apresentar a proposta comercial", "description": null,
+      "feedback": "Foi mal. Helena trouxe o atraso de Sorocaba em 2023 e disse que não aceita risco de implantação. Simone pediu 20% de desconto. Paulo ficou calado.",
+      "event_personas": [{ "persona_id": "p-helena" }, { "persona_id": "p-paulo" }, { "persona_id": "p-simone" }]
+    },
+    {
+      "id": "e-a5", "type": "conversa_mercado", "title": "Sigma ERP ofereceu piloto gratuito", "occurred_at": "2026-11-12T18:00:00-03:00",
+      "objective": null,
+      "description": "Paulo contou informalmente que a Sigma ERP ofereceu um piloto de 60 dias sem custo.",
+      "feedback": null, "event_personas": [{ "persona_id": "p-paulo" }]
+    },
+    {
+      "id": "e-a6", "type": "reuniao", "title": "Negociação final", "occurred_at": "2026-12-03T10:00:00-03:00",
+      "objective": "Fechar condições comerciais e cronograma", "description": null, "feedback": null,
+      "event_personas": [{ "persona_id": "p-ricardo" }, { "persona_id": "p-helena" }, { "persona_id": "p-simone" }]
+    }
+  ],
+  "geradores": {
+    "abordagem": { "evento_em_foco": "e-a6" },
+    "dry_run": {
+      "material": "proposta-metalurgica-andrade.pdf",
+      "personaIds": ["p-helena", "p-simone"],
+      "objetivo": "Defender a proposta na negociação final sem passar de 12% de desconto"
+    },
+    "mocking": {
+      "material": "proposta-metalurgica-andrade.pdf",
+      "personaIds": ["p-ricardo", "p-helena", "p-simone"],
+      "objetivo": "Fechar condições comerciais e cronograma",
+      "desafio": "Medo de a Helena usar o atraso de Sorocaba para travar o projeto e de a Simone puxar o desconto para 20%."
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "modelo": "claude-opus-5-5",
+  "status": "ok",
+  "ms": 36250,
+  "tokens_entrada": 3342,
+  "tokens_saida": 3569,
+  "custo_usd": 0.084748,
+  "resposta": {
+    "leitura_do_deal": "Deal em qualificação inicial. Marcos, neutro, reconhece que as faltas são altas, mas não tem o número nem urgência. Os 180 mil não se sustentam sem dor medida. O resultado depende de sair da reunião de 01/12 com a taxa de faltas quantificada, um custo associado a ela e o nome de quem aprova a compra.",
+    "temperatura": "fria",
+    "riscos": [
+      {
+        "titulo": "Interesse sem urgência vira 'vamos ver em 2027'",
+        "detalhe": "Dezembro é fechamento de ano e de orçamento. Se Marcos não enxergar custo concreto nas faltas, o assunto escorrega para depois do planejamento 2027 e perde a data de março.",
+        "severidade": "alto"
+      },
+      {
+        "titulo": "Decisor econômico desconhecido",
+        "detalhe": "Marcos é diretor, mas neutro. Não sabemos se ele assina 180 mil ou se há sócios, financeiro ou TI acima dele. Vender só para quem não decide alonga o ciclo.",
+        "severidade": "alto"
+      },
+      {
+        "titulo": "Promotora sem nenhuma interação registrada",
+        "detalhe": "Fernanda consta como promotora, mas não há conversa com ela na linha do tempo. Talvez ela não tenha a influência nem o interesse que o cadastro sugere.",
+        "severidade": "medio"
+      }
+    ],
+    "abertura": "Marcos, Fernanda, obrigado pelo tempo. Na nossa ligação o Marcos comentou que as faltas são altas, mas que ainda não tinham o número. Queria usar a conversa de hoje para entender como funciona o agendamento e a confirmação nas 12 unidades e chegar juntos nesse número.",
+    "abordagem_por_persona": [
+      {
+        "persona": "Marcos Lima",
+        "papel": "Dono do problema operacional; neutro; aprovação ainda indefinida.",
+        "angulo": "Traduza faltas em agenda ociosa de equipamento e receita perdida por unidade. Ele precisa de um número para criar urgência.",
+        "evitar": "Demonstração de funcionalidades antes de existir uma dor medida."
+      },
+      {
+        "persona": "Fernanda Costa",
+        "papel": "Opera o atendimento; possível fonte de dados e defensora interna.",
+        "angulo": "Explore o trabalho manual de confirmar exames e remarcar faltas. Ela pode trazer os números e virar a voz da dor diante do Marcos.",
+        "evitar": "Dar como certo o apoio dela antes de ouvi-la."
+      }
+    ],
+    "perguntas": [
+      {
+        "pergunta": "Fernanda, me conta como é hoje do agendamento até o paciente chegar: quem confirma, como e quanto tempo isso leva?",
+        "para": "Fernanda Costa",
+        "objetivo": "Mapear o processo atual, o esforço manual e o sistema usado hoje."
+      },
+      {
+        "pergunta": "Marcos, quando um paciente falta numa ressonância, o que acontece com aquele horário da máquina e quanto isso pesa no mês?",
+        "para": "Marcos Lima",
+        "objetivo": "Transformar a falta em custo financeiro e gerar urgência."
+      },
+      {
+        "pergunta": "Se fizer sentido avançar, como vocês costumam decidir uma ferramenta assim? Quem mais participa?",
+        "para": "Marcos Lima",
+        "objetivo": "Identificar o decisor econômico, o processo de compra e o orçamento."
+      }
+    ],
+    "objecoes": [
+      {
+        "objecao": "A gente já confirma por telefone e WhatsApp, a equipe dá conta.",
+        "quem": "Fernanda Costa",
+        "resposta": "Entendo. Quantas pessoas fazem isso hoje e quantas horas por dia isso consome? E, mesmo com essa confirmação, quantos pacientes ainda faltam? Se o número for baixo, talvez nem precisem de nós."
+      },
+      {
+        "objecao": "Faz sentido, mas isso fica para o ano que vem.",
+        "quem": "Marcos Lima",
+        "resposta": "Justo. Para entrar no planejamento de 2027, o que você precisaria levar para quem aprova? Se medirmos as faltas agora, você chega a essa conversa com o número na mão."
+      },
+      {
+        "objecao": "Trocar a agenda das 12 clínicas vai dar muito trabalho e mexer no nosso sistema.",
+        "quem": "Marcos Lima",
+        "resposta": "Me diga qual sistema vocês usam hoje. Eu confirmo com o time técnico como seria a integração e a implantação no caso de vocês, sem prometer nada antes disso."
+      }
+    ],
+    "proximos_passos": [
+      {
+        "acao": "Envie pauta da reunião de 01/12 pedindo à Fernanda o relatório de faltas por unidade",
+        "com_quem": "Fernanda Costa",
+        "prazo": "imediato",
+        "sinal_de_sucesso": "Fernanda responde e confirma que leva dados de faltas."
+      },
+      {
+        "acao": "Prepare uma planilha simples de custo das faltas para preencher na reunião",
+        "com_quem": "",
+        "prazo": "esta_semana",
+        "sinal_de_sucesso": "Planilha pronta, com campos de faltas, horários ociosos e valor médio do exame."
+      },
+      {
+        "acao": "Pergunte ao cliente que indicou se aceita servir de referência",
+        "com_quem": "Cliente que fez a indicação",
+        "prazo": "esta_semana",
+        "sinal_de_sucesso": "Autorização explícita para citar o nome ou passar o contato."
+      },
+      {
+        "acao": "Envie resumo pós-reunião com o número de faltas e proponha reunião com o decisor",
+        "com_quem": "Marcos Lima",
+        "prazo": "proximas_semanas",
+        "sinal_de_sucesso": "Data marcada com quem aprova o orçamento."
+      }
+    ],
+    "lacunas": [
+      "Os 180 mil são uma estimativa nossa ou existe orçamento real da Clínicas Vida para isso?",
+      "Há outro fornecedor sendo avaliado ou só nós na mesa?"
+    ]
+  }
+}

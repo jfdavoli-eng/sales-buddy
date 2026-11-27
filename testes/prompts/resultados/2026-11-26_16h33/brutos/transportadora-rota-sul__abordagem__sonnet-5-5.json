@@ -1,0 +1,121 @@
+{
+  "modelo": "claude-sonnet-5-5",
+  "status": "ok",
+  "ms": 60882,
+  "tokens_entrada": 4009,
+  "tokens_saida": 7885,
+  "custo_usd": 0.086868,
+  "resposta": {
+    "leitura_do_deal": "O estágio diz fechamento, mas na prática é uma disputa de preço aberta. Em 18/11, Ana pediu que igualássemos a FleetPro (20% abaixo) e não há resposta registrada. Nossa alçada não iguala. Jorge decide no fim e, segundo Gustavo, vai pelo preço se não houver argumento forte. Gustavo é aliado, mas está sem munição.",
+    "temperatura": "morna",
+    "riscos": [
+      {
+        "titulo": "Alçada de desconto não cobre a diferença da FleetPro",
+        "detalhe": "Mesmo com 8% (renovação de 3 anos), ficamos cerca de 15% acima da FleetPro. Igualar é impossível, então a defesa tem de ser custo total e valor, não preço.",
+        "severidade": "alto"
+      },
+      {
+        "titulo": "As duas quedas de 2026 dão munição à Ana",
+        "detalhe": "Foram 6h e 3h de indisponibilidade, e Gustavo já reclamou na revisão de 20/10. Não podemos oferecer SLA acima de 99,5%, então não dá para responder com uma garantia maior.",
+        "severidade": "alto"
+      },
+      {
+        "titulo": "Gustavo não tem números para sustentar a diferença",
+        "detalhe": "Ele defende o produto, mas precisa justificar o preço ao CEO. Sem evidência concreta do painel de diesel, a conversa com Jorge vira só preço.",
+        "severidade": "medio"
+      }
+    ],
+    "abertura": "Antes de falar de preço, quero tratar das duas quedas deste ano: o que aconteceu em cada uma. Depois mostro o que o painel representa no diesel de vocês e, só então, a proposta de renovação.",
+    "abordagem_por_persona": [
+      {
+        "persona": "Gustavo Pereira",
+        "papel": "Promotor e usuário diário; precisa de argumento para defender a diferença de preço.",
+        "angulo": "Alinhe antes os exemplos de uso do painel e do app. Na reunião, deixe-o falar do dia a dia da operação e do que a troca exigiria dos 380 caminhões.",
+        "evitar": "Surpreendê-lo com números ou desconto novos na sala, ou deixá-lo defender sozinho."
+      },
+      {
+        "persona": "Ana Beatriz Souza",
+        "papel": "Detratora que trouxe a FleetPro; influencia o CEO pelo custo.",
+        "angulo": "Reconheça o pedido dela e responda de frente. Leve a conversa do preço unitário para o custo total: escopo comparado, troca e resultado no diesel.",
+        "evitar": "Defender-se das quedas, prometer igualar o preço ou discutir só percentual de desconto."
+      },
+      {
+        "persona": "Jorge Almeida",
+        "papel": "Neutro que decide o empate; pouco envolvido no dia a dia.",
+        "angulo": "Fale em linguagem de margem: diesel é o maior custo variável e o painel é onde ele é medido. Apresente uma decisão simples, em uma página.",
+        "evitar": "Detalhe técnico do produto e disputa de preço com a Ana na frente dele."
+      }
+    ],
+    "perguntas": [
+      {
+        "pergunta": "Ana, para aprovar esta renovação, o financeiro olha só o preço por veículo ou o custo total do contrato?",
+        "para": "Ana Beatriz Souza",
+        "objetivo": "Definir o critério de comparação antes de apresentar números."
+      },
+      {
+        "pergunta": "Jorge, como o diesel e o prazo de entrega pesam hoje na margem, e quanto disso vocês acompanham por rota?",
+        "para": "Jorge Almeida",
+        "objetivo": "Ligar o painel ao que o CEO valoriza além do preço."
+      },
+      {
+        "pergunta": "Gustavo, na visão da operação, o que significaria trocar de plataforma nos 380 caminhões perto do vencimento?",
+        "para": "Gustavo Pereira",
+        "objetivo": "Fazer o custo e o risco da troca aparecerem na voz do promotor."
+      }
+    ],
+    "objecoes": [
+      {
+        "objecao": "A FleetPro faz os mesmos módulos por 20% menos. Igualem ou vamos trocar.",
+        "quem": "Ana Beatriz Souza",
+        "resposta": "Não vou prometer igualar 20% e fingir que dá. Posso comparar o custo total: o que a FleetPro inclui, o que a troca exige e o que o painel entrega no diesel de vocês."
+      },
+      {
+        "objecao": "Vocês caíram duas vezes este ano. Por que renovar por 3 anos?",
+        "quem": "Ana Beatriz Souza",
+        "resposta": "Foram 6 e 3 horas, e vocês têm razão em cobrar. Vou mostrar a causa de cada uma. O SLA que posso assinar vai até 99,5%; não vou prometer além disso."
+      },
+      {
+        "objecao": "Se é parecido, por que pagar mais caro?",
+        "quem": "Jorge Almeida",
+        "resposta": "Pergunto de volta: a proposta cobre o mesmo escopo, e o que custa trocar 380 caminhões perto do vencimento de 31/12? Diesel é seu maior custo variável, e o painel mede isso."
+      }
+    ],
+    "proximos_passos": [
+      {
+        "acao": "Responda o e-mail de 18/11 da Ana, se ainda não respondeu, e peça a proposta completa da FleetPro.",
+        "com_quem": "Ana Beatriz Souza",
+        "prazo": "imediato",
+        "sinal_de_sucesso": "Ana envia o documento e confirma que a resposta virá em 02/12."
+      },
+      {
+        "acao": "Peça ao time técnico o relatório de causa e correção das quedas de 6h e 3h.",
+        "com_quem": "Time técnico interno",
+        "prazo": "imediato",
+        "sinal_de_sucesso": "Relatório em mãos até 30/11, pronto para apresentar."
+      },
+      {
+        "acao": "Ligue para o Gustavo e monte com ele uma página para o Jorge: uso do painel, diesel e custo da troca.",
+        "com_quem": "Gustavo Pereira",
+        "prazo": "esta_semana",
+        "sinal_de_sucesso": "Gustavo valida os exemplos e números e aceita apresentá-los."
+      },
+      {
+        "acao": "Defina com sua gestão a ordem de concessão: 8% só em troca da renovação de 3 anos.",
+        "com_quem": "",
+        "prazo": "esta_semana",
+        "sinal_de_sucesso": "Posição de desconto e contrapartidas fechada por escrito antes de 02/12."
+      },
+      {
+        "acao": "Envie a proposta formal de renovação após a reunião, mirando fechamento até 20/12.",
+        "com_quem": "Jorge Almeida",
+        "prazo": "proximas_semanas",
+        "sinal_de_sucesso": "Proposta enviada em até 2 dias úteis após 02/12, com data de decisão."
+      }
+    ],
+    "lacunas": [
+      "Não sabemos se o valor de R$ 640 mil é anual ou do contrato de 3 anos, o que muda o tamanho real da diferença para a FleetPro.",
+      "Não há registro de aviso prévio, multa ou renovação automática no contrato atual, que mudam o poder de barganha antes de 31/12.",
+      "Não sabemos se o Jorge já viu a proposta da FleetPro nem o que ele valoriza além do preço."
+    ]
+  }
+}
