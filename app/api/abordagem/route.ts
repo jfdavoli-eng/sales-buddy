@@ -29,7 +29,12 @@ import {
   mensagemAbordagem,
 } from '@/lib/ai/prompts/abordagem'
 
-export const maxDuration = 60
+/**
+ * Tempo máximo desta rota na Vercel: 300 s, o máximo do plano Hobby com Fluid
+ * compute. No teste de 26/11 o Mocking chegou a 91 s; o limite antigo de 60 s
+ * interrompia gerações de deals com muito contexto. A meta de resposta segue 45 s.
+ */
+export const maxDuration = 300
 
 export const OUTPUT_TYPE = 'abordagem'
 

@@ -11,6 +11,10 @@ Cada entrega da V2 acrescenta uma linha em "Em desenvolvimento" no mesmo commit 
 
 - Escolha do modelo de IA: mantido o Sonnet 4.6, depois da comparação com Sonnet 5.5, Opus 5.5 e Haiku 5.5 (relatório em `testes/prompts/resultados/2026-11-26_16h33/`).
 
+### Segurança
+- O usuário só pode editar o nome e o idioma do próprio perfil; organização e papel ficaram travados. Saíram duas regras de cadastro que o app não usava (migração 001, 27/11).
+- As rotas de IA passaram a ter até 300 segundos para responder (eram 60). No teste de 26/11 o Mocking chegou a 91 segundos (27/11).
+
 ### Técnico
 - No computador do desenvolvedor, a tela de login mostra o motivo técnico do erro. Em produção, a mensagem continua genérica.
 - Os três prompts passaram para `lib/ai/prompts/`, usados pelo app e pelos testes. A montagem do texto enviado à IA virou a função `montarContexto`, separada da busca no banco. Nada mudou para o usuário.

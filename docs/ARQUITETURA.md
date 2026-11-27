@@ -42,7 +42,7 @@ Componente compartilhado: `NovaPersonaRapida.tsx`, o cadastro rápido de persona
 
 ## Rotas de IA
 
-Todas em `app/api/`, com limite de 60 segundos por chamada (meta de resposta: 45 s).
+Todas em `app/api/`, com limite de 300 segundos por chamada, o máximo do plano Hobby da Vercel com Fluid compute (meta de resposta: 45 s).
 
 | Rota | Gera | Tipo gravado em `ai_outputs` | Limite de resposta |
 | --- | --- | --- | --- |
@@ -80,7 +80,7 @@ Atenção: a busca lê todas as colunas de oportunidades e personas (`select('*'
 | `event_personas` | Quem participou de cada evento |
 | `ai_outputs` | Cada análise gerada pela IA, com histórico de versões |
 
-A estrutura completa, com colunas, regras e gatilhos, está em `supabase/schema_v1.sql`, exportada em 25/11/2026 com `sh supabase/exportar_schema.sh`.
+A estrutura completa, com colunas, regras e gatilhos, está em `supabase/schema_v1.sql`, exportada em 25/11/2026 com `sh supabase/exportar_schema.sh`. Cada mudança posterior fica em um arquivo numerado em `supabase/migrations/`.
 
 ### Como o acesso funciona
 
@@ -95,10 +95,10 @@ A estrutura completa, com colunas, regras e gatilhos, está em `supabase/schema_
 
 | Ponto | Risco | Quando tratar |
 | --- | --- | --- |
-| A regra "editar próprio perfil" permite ao usuário mudar a própria organização e o próprio papel | Quem souber o código de outra organização poderia se mover para ela e ver os dados; qualquer vendedor poderia se promover a gestor | Semana 1 da V2, junto com o MFA |
-| As regras "criar organização no cadastro" e "criar próprio perfil" não são usadas pelo app (o gatilho já faz isso) | Permitem criar organizações soltas | Mesma correção |
+| A regra "editar próprio perfil" permitia ao usuário mudar a própria organização e o próprio papel | Quem soubesse o código de outra organização poderia se mover para ela; qualquer vendedor poderia se promover a gestor | Resolvido em 27/11/2026 (migração 001) |
+| As regras "criar organização no cadastro" e "criar próprio perfil" não eram usadas pelo app (o gatilho já faz isso) | Permitiam criar organizações soltas | Resolvido em 27/11/2026 (migração 001) |
 | Arquivos ficam no armazenamento depois que a oportunidade é apagada | Dados sobram após a exclusão (LGPD) | Item de retenção, semana 3 |
-| O Mocking Meeting levou 71 e 91 segundos em dois dos três casos do teste de 26/11; as rotas de IA têm limite de 60 segundos | Em deals ricos, a geração pode ser interrompida antes de terminar | Semana 1 da V2 |
+| O Mocking Meeting levou 71 e 91 segundos em dois dos três casos do teste de 26/11; as rotas de IA têm limite de 60 segundos | Em deals ricos, a geração pode ser interrompida antes de terminar | Resolvido em 27/11/2026: limite subiu para 300 s |
 | O gestor vê todas as oportunidades da organização | Precisa ser compatível com a decisão de que cada vendedor vê só as suas | Ao desenhar o compartilhamento, semana 4 |
 
 ## Testes de regressão dos prompts
