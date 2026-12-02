@@ -27,7 +27,7 @@ Princípio que guia todas: **"Entrega valor no MVP, sofistica nas próximas vers
 | Tempo de resposta | Meta de 45 s (era 15 s) | Profundidade da resposta vale mais que velocidade |
 | Tamanho padrão da resposta | 4.000 tokens | Com 2.000, o Roteiro era cortado no meio |
 | Arquivos no armazenamento | Regras de acesso por organização | As regras abertas a qualquer usuário logado violavam o isolamento entre clientes |
-| Contexto da IA | Ler todas as colunas (`select('*')`) | Campo novo chega à IA sem mexer nas rotas. Revisto na V2 por causa da LGPD |
+| Contexto da IA | Ler todas as colunas (`select('*')`) | Campo novo chega à IA sem mexer nas rotas. Revisto em 02/12/2026: para pessoas, só uma lista fechada de campos do avatar |
 | Modelo de cobrança da IA | Custo embutido, não chave própria do cliente (BYOK) | Com poucos usuários, o BYOK não se paga |
 | Mocking Meeting | Estático no MVP; conversa na V2 | Valida o valor antes do custo maior |
 | Personas internas | Para a V2 | Escopo e questão de LGPD em aberto |
@@ -72,3 +72,6 @@ Princípio que guia todas: **"Entrega valor no MVP, sofistica nas próximas vers
 | Ressalva do teste de 26/11 | Refazer a comparação com os modelos 5.5 antes de aposentar o Sonnet 4.6 | Nos modelos 5.5, o raciocínio interno consumiu boa parte do limite de 8.000 tokens: 5 das 10 respostas do Sonnet 5.5 vieram cortadas. Com essa configuração ajustada, o resultado pode mudar |
 | MFA (27/11/2026) | Opcional, ativado pelo vendedor em Configurações; para quem ativou, o banco exige o código | Segurança sem atrito na entrada enquanto o app busca os primeiros usuários. Obrigatoriedade por empresa fica para depois |
 | Tempo máximo das rotas de IA (27/11/2026) | 300 segundos, o máximo do plano Hobby | O limite de 60 s cortava o Mocking em deals com muito contexto |
+| Nomes e IA (02/12/2026) | Rótulo fixo por pessoa; nomes trocados por rótulos em todo texto enviado à IA e trocados de volta na tela | O vendedor continua lendo os nomes; a IA nunca os recebe. Limite aceito: apelidos e pessoas não cadastradas passam como foram escritos |
+| Contato e avatar na mesma tabela (02/12/2026) | Uma linha por pessoa, com as duas partes | Mantém os vínculos existentes (eventos, documentos, histórico) sem migração de dados |
+| Posição no projeto (02/12/2026) | Promotor, neutro e detrator viram "apoia o projeto", "neutro" e "resiste ao projeto", só na tela e para a IA | Descreve o deal, não a pessoa; o dado gravado continua valendo |

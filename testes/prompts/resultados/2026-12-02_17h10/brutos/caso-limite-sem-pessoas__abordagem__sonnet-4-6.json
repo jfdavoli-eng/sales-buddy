@@ -1,0 +1,96 @@
+{
+  "modelo": "claude-sonnet-4-6",
+  "status": "ok",
+  "ms": 30831,
+  "tokens_entrada": 2525,
+  "tokens_saida": 1569,
+  "custo_usd": 0.03111,
+  "resposta": {
+    "leitura_do_deal": "Lead frio de formulário, sem contato estabelecido, sem persona mapeada. Não há qualquer sinal de dor, urgência ou decisor identificado. O maior risco é desperdiçar o contato inicial com pitch prematuro. O resultado depende de qualificação rápida: a Construtora Horizonte se encaixa no ICP da Nuvia ou não.",
+    "temperatura": "fria",
+    "riscos": [
+      {
+        "titulo": "Fit de segmento incerto: construtora pode não ser ICP",
+        "detalhe": "O ERP da Nuvia é desenhado para indústrias de médio porte com produção e rastreabilidade de lote. Construção civil tem processos distintos — pode não haver aderência real ao produto.",
+        "severidade": "alto"
+      },
+      {
+        "titulo": "Nenhum decisor ou influenciador identificado",
+        "detalhe": "Sem persona cadastrada, o primeiro contato pode cair em recepcionista, TI ou compras, atrasando meses o acesso a quem realmente decide.",
+        "severidade": "alto"
+      },
+      {
+        "titulo": "Interesse do lead desconhecido — pode ser pesquisa sem intenção de compra",
+        "detalhe": "Formulário preenchido não implica dor ativa. Sem qualificação, o vendedor pode investir tempo em um lead sem orçamento ou projeto real.",
+        "severidade": "medio"
+      }
+    ],
+    "abertura": "Não aplicável — nenhuma reunião agendada. A abertura relevante agora é a do primeiro contato por telefone ou e-mail, coberta nos próximos passos.",
+    "abordagem_por_persona": [],
+    "perguntas": [
+      {
+        "pergunta": "Vocês têm hoje algum sistema de gestão em uso — ERP, planilhas, algo assim — ou estão começando do zero?",
+        "para": "Qualquer participante",
+        "objetivo": "Entender maturidade tecnológica e existência de dor concreta."
+      },
+      {
+        "pergunta": "O que motivou a busca por um ERP agora? Tem algum prazo ou projeto específico por trás disso?",
+        "para": "Qualquer participante",
+        "objetivo": "Detectar urgência real e gatilho da decisão."
+      },
+      {
+        "pergunta": "Quem mais está envolvido nessa avaliação internamente — TI, financeiro, diretoria?",
+        "para": "Qualquer participante",
+        "objetivo": "Mapear o comitê de decisão antes de qualquer apresentação."
+      }
+    ],
+    "objecoes": [
+      {
+        "objecao": "Estamos só pesquisando, ainda não temos nada definido.",
+        "quem": "Qualquer participante",
+        "resposta": "Faz sentido. Minha única pergunta é: o que vocês precisam entender para saber se vale avançar? Posso ajudar com isso em 20 minutos, sem apresentação de produto."
+      },
+      {
+        "objecao": "Manda um material por e-mail que a gente analisa.",
+        "quem": "Qualquer participante",
+        "resposta": "Posso mandar, mas o material genérico vai parecer igual ao de qualquer concorrente. Prefiro entender duas coisas da operação de vocês primeiro para mandar algo que faça sentido — tem 10 minutos agora?"
+      },
+      {
+        "objecao": "Não sou eu que decido isso, precisa falar com outra pessoa.",
+        "quem": "Qualquer participante",
+        "resposta": "Sem problema. Você consegue me dizer quem é a pessoa certa e, se possível, me apresentar? Assim não perco o tempo de vocês com o contato errado."
+      }
+    ],
+    "proximos_passos": [
+      {
+        "acao": "Pesquisar porte, segmento exato e operação da Construtora Horizonte antes do primeiro contato.",
+        "com_quem": "",
+        "prazo": "imediato",
+        "sinal_de_sucesso": "Confirmar se a empresa tem entre 200 e 1.500 funcionários e se há operação com fit ao ERP da Nuvia."
+      },
+      {
+        "acao": "Ligar para a Construtora Horizonte para qualificar contato e identificar decisor.",
+        "com_quem": "",
+        "prazo": "imediato",
+        "sinal_de_sucesso": "Nome e cargo do responsável pela avaliação de ERP confirmados."
+      },
+      {
+        "acao": "Registrar decisor identificado como persona na oportunidade e atualizar estágio conforme qualificação.",
+        "com_quem": "",
+        "prazo": "esta_semana",
+        "sinal_de_sucesso": "Oportunidade com ao menos uma persona e nível de qualificação definido."
+      },
+      {
+        "acao": "Agendar reunião de descoberta com o decisor identificado, se o fit for confirmado.",
+        "com_quem": "Decisor a ser identificado na Construtora Horizonte",
+        "prazo": "esta_semana",
+        "sinal_de_sucesso": "Data e participantes confirmados para a primeira reunião estruturada."
+      }
+    ],
+    "lacunas": [
+      "Fit real de segmento: construtoras têm processos distintos de indústrias — não está claro se o ERP da Nuvia atende o core do negócio delas.",
+      "Porte da empresa: sem confirmar faixa de funcionários, não é possível saber se a Construtora Horizonte está no ICP.",
+      "Motivação do lead: o que levou ao preenchimento do formulário é desconhecido — sem isso, não há como calibrar urgência ou abordagem."
+    ]
+  }
+}

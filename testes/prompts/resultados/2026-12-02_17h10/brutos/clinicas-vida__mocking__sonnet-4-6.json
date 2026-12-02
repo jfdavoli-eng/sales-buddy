@@ -1,0 +1,85 @@
+{
+  "modelo": "claude-sonnet-4-6",
+  "status": "ok",
+  "ms": 53228,
+  "tokens_entrada": 2735,
+  "tokens_saida": 2307,
+  "custo_usd": 0.04281,
+  "resposta": {
+    "leitura_da_sala": "Pessoa A tem a caneta, mas chega sem urgência — o problema existe, mas ainda não dói o suficiente para ele priorizar. Pessoa B quer que o projeto ande e pode ser a maior aliada, desde que não fique na sombra de Pessoa A. O risco central é sair da reunião sem traduzir 'taxa de faltas alta' em número concreto — sem isso, não há caso de negócio para fechar.",
+    "abertura_sugerida": "Obrigado pelo tempo de vocês. Meu objetivo hoje é entender como o agendamento funciona aqui na rede — processo, volume, o que trava — antes de falar qualquer coisa sobre a Agendê. Pode ser, Pessoa B, você me contar como é o dia a dia da equipe de atendimento? Quero ouvir quem vive isso todos os dias.",
+    "personas": [
+      {
+        "nome": "Pessoa A",
+        "postura": "Chega cordial, mas distante — ouve antes de se comprometer com qualquer coisa.",
+        "voz": "Fala com pausas, usa linguagem de gestão ('eficiência', 'impacto', 'retorno'). Não interrompe, mas corta com uma pergunta quando acha que a conversa está indo longe demais. Reage mal a pressão; recua se sentir empurração.",
+        "o_que_busca": "Entender se o problema é grande o bastante para justificar uma mudança — e se a solução não vai criar mais trabalho para a área dele do que resolve.",
+        "objecoes": [
+          {
+            "fala": "A gente já tem um sistema. Funciona mal em algumas coisas, mas trocar tudo é um projeto grande. Não sei se é o momento.",
+            "por_tras": "Medo do custo de migração e de resistência interna — prefere não iniciar um projeto que pode emperrar no meio.",
+            "resposta": "Entendo. Por isso quero mapear o processo atual primeiro — se fizer sentido avançar, a gente define o que migra e o que fica. Sem isso, não tem como estimar esforço real."
+          },
+          {
+            "fala": "Qual é o investimento disso? Já quero saber a ordem de grandeza antes de continuar.",
+            "por_tras": "Quer filtrar rápido se vale o tempo dele. Não é rejeição — é checagem de viabilidade.",
+            "resposta": "O modelo é por unidade por mês — com 12 clínicas, o valor varia conforme o uso. Prefiro te dar um número preciso depois de entender o volume; assim você consegue comparar com o que a falta de paciente custa hoje."
+          }
+        ],
+        "sinais": "Se começar a fazer perguntas sobre volume e números, está engajado. Se olhar o celular ou cruzar os braços quando Pessoa B falar, está testando se ela tem autonomia real ou só está ali para validar o que ele decidir."
+      },
+      {
+        "nome": "Pessoa B",
+        "postura": "Chega querendo contar o problema — provavelmente tem exemplos prontos na cabeça e está esperando alguém perguntar.",
+        "voz": "Fala rápido, usa exemplos do dia a dia ('segunda-feira a agenda trava toda', 'a gente liga três vezes e o paciente não atende'). Pode se autocensurar se perceber que Pessoa A está desconfortável com o nível de detalhe.",
+        "o_que_busca": "Validar que o problema que ela vive é real e tem solução — e sair da reunião com algum passo concreto para mostrar para a equipe.",
+        "objecoes": [
+          {
+            "fala": "A confirmação por WhatsApp parece ótima, mas a gente já tentou uma coisa parecida e a equipe acabou ignorando o sistema. Como vocês garantem a adoção?",
+            "por_tras": "Já foi responsabilizada por uma implantação que não funcionou. Quer cobertura antes de apoiar publicamente.",
+            "resposta": "Boa pergunta — e honesta. O que costuma travar a adoção é quando o sistema cria mais passo, não menos. Quero entender o que falhou antes para não repetir o mesmo caminho."
+          },
+          {
+            "fala": "Consigo ver as faltas por clínica separado? Porque cada unidade tem um perfil diferente.",
+            "por_tras": "Precisa de dados segmentados para justificar ações diferentes por unidade — hoje provavelmente não tem visibilidade disso.",
+            "resposta": "O painel de faltas da Agendê exibe por unidade. Posso mostrar como fica na prática — mas primeiro me conta como você acompanha isso hoje."
+          }
+        ],
+        "sinais": "Se der exemplos espontâneos sem esperar pergunta, está à vontade e confiante. Se pausar e olhar para Pessoa A antes de responder, está medindo o quanto pode falar — ajuste o ritmo e dê espaço para ela sem expô-la."
+      }
+    ],
+    "dinamica": [
+      {
+        "momento": "Abertura — primeiros 5 minutos.",
+        "o_que_acontece": "Pessoa A assume a palavra naturalmente por hierarquia e faz um resumo breve do contexto. Pessoa B espera.",
+        "como_conduzir": "Agradeça o resumo e redirecione para Pessoa B com uma pergunta direta sobre o dia a dia operacional. Isso sinaliza que você quer ouvir quem opera, não só quem decide."
+      },
+      {
+        "momento": "Quando Pessoa B começar a dar exemplos concretos de faltas ou problemas.",
+        "o_que_acontece": "Pessoa A pode cortar com 'não precisa entrar em tanto detalhe' ou fazer uma ressalva que esvazia o relato dela — especialmente se o problema expõe alguma falha de gestão da área.",
+        "como_conduzir": "Anote o exemplo de Pessoa B em voz alta ('importante, vou registrar isso') antes que Pessoa A corte. Isso dá peso ao relato sem confrontar a hierarquia."
+      },
+      {
+        "momento": "Quando o assunto de custo ou investimento aparecer — provavelmente puxado por Pessoa A.",
+        "o_que_acontece": "Pessoa B pode ficar em silêncio ou sair do papel de apoiadora para não parecer que está forçando uma compra. Pessoa A testa se o vendedor vai ceder ou travar.",
+        "como_conduzir": "Reconheça a pergunta, dê a lógica do modelo (por unidade/mês) sem número fechado, e devolva com uma pergunta sobre custo atual — 'quanto uma agenda vazia por dia representa pra rede?'"
+      },
+      {
+        "momento": "Final da reunião, definição de próximos passos.",
+        "o_que_acontece": "Pessoa A tende a fechar com 'vou pensar e te retorno'. Pessoa B pode querer um próximo passo concreto mas não vai propor se ele não propuser.",
+        "como_conduzir": "Proponha você o próximo passo antes de Pessoa A fechar com vagueza: 'Posso voltar com uma proposta de diagnóstico baseada no que vocês me contaram hoje — faz sentido marcar já?'"
+      }
+    ],
+    "risco_de_descarrilamento": {
+      "gatilho": "Pessoa A pede número de investimento cedo e, sem ele, decide que não vale continuar a reunião.",
+      "como_evitar": "Dê a lógica do modelo (por unidade/mês) sem fechar valor, e ancore imediatamente no custo do problema — 'antes do número, preciso entender o que a falta de paciente custa hoje'. Mantém a conversa no diagnóstico."
+    },
+    "faltou_informacao": [
+      "Volume de agendamentos por mês na rede — sem isso, não há como estimar impacto financeiro das faltas durante a reunião.",
+      "Sistema atual de agendamento usado pela rede — saber o que existe hoje ajudaria a antecipar objeções de migração.",
+      "Histórico da tentativa anterior de ferramenta citada por Pessoa B — o contexto sugere que houve uma falha de adoção, mas não há detalhes.",
+      "Autonomia de Pessoa B para recomendar ou bloquear fornecedores — saber se ela influencia a decisão além de apoiar mudaria o peso dado a ela na simulação.",
+      "Quem mais pode aparecer ou ser consultado após a reunião (TI, financeiro, CEO) — em redes de 12 unidades, é comum que a decisão final passe por mais de dois papéis."
+    ]
+  }
+}

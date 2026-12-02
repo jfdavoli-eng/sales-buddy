@@ -1,0 +1,109 @@
+{
+  "modelo": "claude-sonnet-4-6",
+  "status": "ok",
+  "ms": 77475,
+  "tokens_entrada": 5787,
+  "tokens_saida": 3368,
+  "custo_usd": 0.067881,
+  "resposta": {
+    "leitura_da_sala": "Pessoa A quer fechar e tem pressa estratégica — a venda da empresa em 3 anos depende de uma operação organizada. Pessoa B chega para barrar ou condicionar: tem munição real (atraso de Sorocaba, premissa de estoque contestada) e histórico de derrubar projetos. Pessoa D vai usar a tensão entre os dois para extrair desconto. O risco central é Pessoa B transformar a reunião num julgamento do passado antes que Pessoa A consiga fechar.",
+    "abertura_sugerida": "Obrigado por reunirem os três aqui — isso mostra que o projeto é sério para a Andrade. Eu quero chegar nas condições comerciais hoje, mas antes quero garantir que estamos respondendo ao que ficou em aberto. Pessoa B, você levantou pontos importantes na última reunião e eu trouxe respostas objetivas para eles.",
+    "personas": [
+      {
+        "nome": "Pessoa A",
+        "postura": "Chega querendo fechar — mas vai medir as palavras enquanto Pessoa B estiver no modo de resistência.",
+        "voz": "Fala pouco no começo, observa o clima entre Pessoa B e o vendedor. Quando decide se posicionar, é direto e usa o argumento estratégico — a empresa, o futuro, a competitividade. Pode perder a paciência se a reunião empantanar em detalhes.",
+        "o_que_busca": "Sair da reunião com uma decisão tomada. O projeto de ERP é parte da tese de valorização da empresa para uma possível venda; arrastar mais meses de indefinição é custo real para ele.",
+        "objecoes": [
+          {
+            "fala": "Eu preciso saber se a gente consegue fechar isso hoje ou se vamos ficar mais três meses discutindo premissa de estoque.",
+            "por_tras": "Frustração com o ritmo e sinalização velada para Pessoa B de que o projeto precisa andar.",
+            "resposta": "Reconheça a urgência em voz alta: 'Concordo, e é por isso que vim com as condições finais hoje.' Isso dá cobertura para Pessoa A pressionar internamente sem que pareça pressão sua."
+          },
+          {
+            "fala": "O que eu preciso saber é: se fecharmos agora, quando Joinville entra em produção?",
+            "por_tras": "Quer uma âncora de prazo que ele possa usar internamente como meta.",
+            "resposta": "Confirme as datas do cronograma da proposta — Joinville entra em produção nos meses 4 a 9. Dê a data estimada a partir do fechamento; não improvise datas que não estão na proposta."
+          }
+        ],
+        "sinais": "Se Pessoa A começar a fazer perguntas de implementação (quem lidera o projeto, quando começa o diagnóstico), está comprando. Se silenciar e deixar Pessoa B conduzir, está esperando para ver se o vendedor sobrevive à pressão."
+      },
+      {
+        "nome": "Pessoa B",
+        "postura": "Chega com a agenda de quem foi ignorada: o business case foi contestado em outubro e a resposta não a convenceu. Vem mais fria, mais preparada e com o atraso de Sorocaba como carta na manga.",
+        "voz": "Vocabulário de controladoria — fala em premissa, exposição, risco de execução, fluxo de caixa. Ritmo controlado, perguntas curtas que parecem técnicas mas têm carga política. Sob pressão, fica mais formal, não mais emocional.",
+        "o_que_busca": "Ou reverter a decisão, ou garantir que, se o projeto andar, ela não carregue o risco sozinha — quer cláusulas, garantias ou marcos que a protejam se a implantação atrasar de novo.",
+        "objecoes": [
+          {
+            "fala": "Vocês atrasaram dois meses em Sorocaba em 2023. Por que desta vez seria diferente? Qual a garantia que eu tenho?",
+            "por_tras": "Não é uma pergunta técnica — é uma tentativa de colocar o ônus da prova no vendedor e, se ele gaguejar, usar isso para recomendar ao CEO que esperem mais.",
+            "resposta": "Não minimize o atraso. Reconheça, explique o que mudou na metodologia desde então, e proponha que o cronograma em fases com pagamento por marcos já é a proteção: nenhum marco, nenhum pagamento. Não prometa o que não pode garantir."
+          },
+          {
+            "fala": "A premissa de 8% de redução de estoque — de onde veio esse número? Porque com as variações que a gente tem no preço do aço, eu não consigo replicar esse resultado internamente.",
+            "por_tras": "Quer enfraquecer o business case para tornar o payback de 26 meses indefensável perante o conselho.",
+            "resposta": "Ofereça trabalhar com a premissa dela, não com a sua. Pergunte qual percentual ela considera defensável e recalcule o payback na hora ou proponha revisitar juntos. Não defenda o número — defenda o método."
+          },
+          {
+            "fala": "O orçamento aprovado é de R$ 1,5 milhão. A proposta está em R$ 1,8 milhão. Isso vai ao conselho. Você tem consciência do que isso significa em prazo?",
+            "por_tras": "Está colocando o custo de aprovação do conselho na conta do vendedor — se o projeto atrasar por causa disso, não é culpa dela.",
+            "resposta": "Este é o ponto mais sensível. Não conceda desconto acima do autorizado. Se a conversa chegar aqui, diga que pode analisar alternativas de escopo ou faseamento antes de confirmar qualquer número — e defina o teto máximo antes de entrar na sala."
+          }
+        ],
+        "sinais": "Se Pessoa B começar a fazer perguntas sobre SLA de suporte e penalidades contratuais, mudou de postura — está tentando negociar proteções, não matar o projeto. Se cruzar os braços e parar de perguntar, perdeu o interesse ou já decidiu internamente."
+      },
+      {
+        "nome": "Pessoa D",
+        "postura": "Chega com o pedido de 20% de desconto da última reunião ainda na mesa — vai testar se o silêncio do vendedor desde então foi fraqueza ou estratégia.",
+        "voz": "Tom processual, neutro. Fala em 'nossa posição', 'o que levamos para aprovação', 'condição mínima para avançar'. Não é emocional, mas cronometra cada concessão. Vai fazer a primeira oferta e esperar.",
+        "o_que_busca": "Mostrar resultado interno — conseguiu desconto, conseguiu condição melhor. A agenda dele é o próprio desempenho como negociador, não o projeto em si.",
+        "objecoes": [
+          {
+            "fala": "Na última reunião eu coloquei 20% de desconto na mesa. Qual é a posição de vocês?",
+            "por_tras": "Está testando o teto real antes de qualquer negociação. Vai ancorar alto e recuar devagar.",
+            "resposta": "Não responda ao número diretamente de cara. Pergunte o que precisa estar incluído para que a condição seja aceita — isso desloca a conversa de percentual para escopo e abre espaço para negociar sem comprometer o teto de 12%."
+          },
+          {
+            "fala": "Se a Sigma está oferecendo piloto gratuito, o que vocês estão oferecendo de diferente para justificar o investimento?",
+            "por_tras": "Pode estar usando a Sigma como alavanca de pressão, mesmo sem intenção real de trocar. Quer ver se o vendedor pisca.",
+            "resposta": "Não entre na comparação de preço com o piloto da Sigma. Ancore no risco de um piloto de 60 dias para um ambiente com 14 anos de customização e 420 usuários — e no que está em jogo para a operação se der errado."
+          }
+        ],
+        "sinais": "Se Pessoa D começar a perguntar sobre condições de contrato e prazos de assinatura, está fechando. Se pedir 'mais uma rodada para apresentar internamente', é protocolo — mas pode ser usado para arrastar se Pessoa B ainda não comprou."
+      }
+    ],
+    "dinamica": [
+      {
+        "momento": "Primeiros 10 minutos — logo após a abertura.",
+        "o_que_acontece": "Pessoa B vai trazer o atraso de Sorocaba antes do vendedor ter terminado de contextualizar. Pessoa A vai observar sem intervir. Pessoa D vai ficar quieto — essa briga não é dele.",
+        "como_conduzir": "Não desvie, não minimize. Reconheça o atraso em uma frase, apresente a mudança de metodologia em outra, e mova para o mecanismo de proteção que já está na proposta: pagamento por marcos."
+      },
+      {
+        "momento": "Quando o business case entrar em pauta — provavelmente puxado por Pessoa B.",
+        "o_que_acontece": "Pessoa B vai questionar a premissa de 8% de estoque. Pessoa A pode tentar intervir para acelerar, e Pessoa B vai interpretar isso como pressão — o que a deixa mais resistente.",
+        "como_conduzir": "Antes que Pessoa A intervenha, tome o controle: ofereça trabalhar com a premissa de Pessoa B. Isso neutraliza a tensão entre os dois e mantém você como condutor da conversa."
+      },
+      {
+        "momento": "Quando o orçamento de R$ 1,5 milhão versus R$ 1,8 milhão aparecer — Pessoa B ou Pessoa D vão colocar.",
+        "o_que_acontece": "Pessoa D vai usar o teto orçamentário para justificar o pedido de desconto. Pessoa B vai reforçar com o risco de ir ao conselho. Pessoa A vai olhar para o vendedor esperando uma saída.",
+        "como_conduzir": "Não conceda acima do teto de 12% autorizado. Proponha analisar alternativas de escopo ou faseamento antes de responder ao número — e sinalize que está disposto a construir uma solução, não apenas ceder."
+      },
+      {
+        "momento": "Final da reunião — se Pessoa A sentir que houve progresso.",
+        "o_que_acontece": "Pessoa A pode tentar forçar um fechamento verbal. Pessoa B vai resistir pedindo mais tempo ou mais dados. Pessoa D vai usar o impasse para pedir mais uma concessão como condição para avançar.",
+        "como_conduzir": "Proponha um próximo passo concreto com prazo — não 'vamos pensar' mas 'posso trazer a simulação revisada até sexta'. Isso mantém o momentum sem colocar Pessoa B contra a parede."
+      }
+    ],
+    "risco_de_descarrilamento": {
+      "gatilho": "Pessoa B trazer o atraso de Sorocaba nos primeiros minutos e o vendedor tentar se defender com argumentos genéricos — isso transforma a reunião num julgamento e Pessoa A não vai conseguir reverter o clima.",
+      "como_evitar": "Prepare uma resposta de duas frases para Sorocaba antes de entrar na sala: o que aconteceu, o que mudou. Diga antes que ela pergunte — isso retira a arma dela sem parecer defensivo."
+    },
+    "faltou_informacao": [
+      "O que mudou na metodologia de implantação da Nuvia desde o atraso de Sorocaba em 2023 — sem isso, a resposta ao questionamento de Pessoa B será vaga.",
+      "Se há possibilidade de faseamento de escopo (por exemplo, iniciar com menos módulos ou com menos fábricas) para caber em R$ 1,5 milhão sem desconto acima de 12% — isso é a única saída estruturada para o gap orçamentário.",
+      "Qual é a premissa revisada de redução de estoque que a Nuvia considera defensável para este cliente — sem isso, o vendedor não tem como negociar o business case com Pessoa B.",
+      "Se a Nuvia tem alguma garantia contratual de prazo ou mecanismo de penalidade por atraso que possa ser oferecida — Pessoa B vai pedir proteção, não só promessa.",
+      "Posição do vendedor sobre o piloto gratuito da Sigma: há algum argumento documentado sobre risco ou limitação do modelo de piloto para ambientes com alto nível de customização legada?"
+    ]
+  }
+}

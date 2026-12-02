@@ -37,7 +37,7 @@ Os filtros podem ser combinados. Os nomes dos modelos estão em `modelos.ts`; os
 3. **Sua avaliação:** uma tabela para você dar nota de 1 a 5 a cada resposta. A qualidade é julgada por você, não por outra IA.
 4. **Respostas:** as respostas de cada modelo, uma depois da outra, para cada caso e gerador.
 
-O executor confere sozinho três coisas: se a resposta veio em JSON válido, se não foi cortada e se trouxe todos os campos que o prompt pede. Qualquer falha aparece na coluna Status.
+O executor confere sozinho quatro coisas: se a resposta veio em JSON válido, se não foi cortada, se trouxe todos os campos que o prompt pede e se algum nome real de pessoa voltou na resposta (status "nome vazado"). No relatório, as respostas aparecem como o vendedor vê, com os rótulos trocados pelos nomes. Qualquer falha aparece na coluna Status.
 
 ## Regras
 

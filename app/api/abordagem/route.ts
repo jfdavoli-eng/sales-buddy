@@ -75,14 +75,15 @@ export async function POST(req: NextRequest) {
 
       if (evento) {
         tituloReuniao = evento.title
+        // Participantes pelo rótulo: o nome nunca vai à IA (LGPD).
         const nomes = ((evento.event_personas as { persona_id: string }[] | null) ?? [])
-          .map((ep) => contexto.personas.find((p) => p.id === ep.persona_id)?.full_name)
+          .map((ep) => contexto.rotuloPorPersonaId.get(ep.persona_id))
           .filter(Boolean)
 
         blocoReuniao = blocoReuniaoEmFoco({
-          titulo: evento.title,
+          titulo: contexto.pseudonimizar(evento.title),
           occurredAt: evento.occurred_at,
-          objetivo: evento.objective,
+          objetivo: evento.objective ? contexto.pseudonimizar(evento.objective) : null,
           participantes: nomes as string[],
         })
       }

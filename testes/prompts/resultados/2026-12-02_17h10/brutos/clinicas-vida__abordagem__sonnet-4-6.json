@@ -1,0 +1,109 @@
+{
+  "modelo": "claude-sonnet-4-6",
+  "status": "ok",
+  "ms": 33966,
+  "tokens_entrada": 2784,
+  "tokens_saida": 1734,
+  "custo_usd": 0.034362,
+  "resposta": {
+    "leitura_do_deal": "Deal em qualificação inicial, ainda sem diagnóstico real. A Pessoa A reconhece problema (taxa de faltas alta) mas sem urgência nem dado concreto. A Pessoa B apoia. O resultado depende de transformar a reunião de 01/12 num diagnóstico que gere urgência e números. Sem isso, o ciclo vai se arrastar.",
+    "temperatura": "fria",
+    "riscos": [
+      {
+        "titulo": "Urgência inexistente na pessoa que decide",
+        "detalhe": "A Pessoa A está neutra e sem dados sobre faltas. Sem um número que doa — perda de receita ou capacidade ociosa — não há pressão interna para mover o projeto.",
+        "severidade": "alto"
+      },
+      {
+        "titulo": "Diagnóstico raso na primeira reunião",
+        "detalhe": "Se a reunião de 01/12 virar apresentação de produto em vez de levantamento, o vendedor sai sem insumo para proposta e sem compromisso da Pessoa A.",
+        "severidade": "medio"
+      },
+      {
+        "titulo": "Pessoa B sem alçada para avançar sozinha",
+        "detalhe": "A Coordenadora apoia, mas não decide orçamento. Apoio dela não substitui adesão da Pessoa A.",
+        "severidade": "medio"
+      }
+    ],
+    "abertura": "Antes de falar de plataforma, quero entender o processo de vocês. Posso fazer algumas perguntas sobre como a agenda funciona hoje e o que acontece quando um paciente falta?",
+    "abordagem_por_persona": [
+      {
+        "persona": "Pessoa A",
+        "papel": "Decisor operacional; neutro, sem urgência declarada.",
+        "angulo": "Ajudá-lo a quantificar o problema de faltas em receita ou capacidade ociosa — transformar percepção em custo visível.",
+        "evitar": "Falar de funcionalidades antes de ele reconhecer o custo do problema atual."
+      },
+      {
+        "persona": "Pessoa B",
+        "papel": "Influenciadora técnica e operacional; apoia o projeto.",
+        "angulo": "Levantar detalhes do processo atual, dores do dia a dia e o que ela já tentou resolver — usá-la como fonte de diagnóstico.",
+        "evitar": "Tratá-la como decisora ou prometer funcionalidades específicas que ainda não foram validadas com a Pessoa A."
+      }
+    ],
+    "perguntas": [
+      {
+        "pergunta": "Quando um paciente falta sem avisar, o que acontece com aquele horário — ele fica vazio ou vocês conseguem realocar?",
+        "para": "Pessoa A",
+        "objetivo": "Revelar o custo real de cada falta em capacidade perdida."
+      },
+      {
+        "pergunta": "Hoje quem confirma as consultas e por qual canal? Isso é feito em todas as 12 unidades da mesma forma?",
+        "para": "Pessoa B",
+        "objetivo": "Mapear fragmentação do processo atual e esforço manual envolvido."
+      },
+      {
+        "pergunta": "Se vocês reduzissem a taxa de faltas pela metade, o que mudaria na operação de vocês?",
+        "para": "Qualquer participante",
+        "objetivo": "Criar visão de valor concreto e revelar o que a Pessoa A priorizaria."
+      }
+    ],
+    "objecoes": [
+      {
+        "objecao": "A gente já tem um sistema de agendamento, não sei se precisamos de outra ferramenta.",
+        "quem": "Pessoa A",
+        "resposta": "Faz sentido. A pergunta que quero entender com vocês é se o sistema atual já resolve a confirmação automática e o controle de faltas nas 12 unidades, ou se isso ainda depende de processo manual."
+      },
+      {
+        "objecao": "Não temos orçamento previsto para isso agora.",
+        "quem": "Pessoa A",
+        "resposta": "Entendo. Antes de falar de custo, vale a gente entender o quanto as faltas estão custando hoje — se o número justificar, o orçamento costuma aparecer."
+      },
+      {
+        "objecao": "Minha equipe já está sobrecarregada, não temos capacidade de implantar nada novo.",
+        "quem": "Pessoa A",
+        "resposta": "É exatamente por isso que vale conversar — a implantação é desenhada para não exigir operação manual da equipe. Mas quero entender primeiro onde está a maior carga hoje."
+      }
+    ],
+    "proximos_passos": [
+      {
+        "acao": "Preparar roteiro de diagnóstico com perguntas quantitativas sobre faltas e processo atual.",
+        "com_quem": "",
+        "prazo": "imediato",
+        "sinal_de_sucesso": "Roteiro pronto antes de 01/12 com perguntas específicas para cada participante."
+      },
+      {
+        "acao": "Confirmar presença da Pessoa A e da Pessoa B na reunião de 01/12.",
+        "com_quem": "Pessoa A",
+        "prazo": "imediato",
+        "sinal_de_sucesso": "Confirmação recebida de ambos."
+      },
+      {
+        "acao": "Conduzir reunião de 01/12 como diagnóstico, não como demo — sair com número de faltas e próximo passo acordado.",
+        "com_quem": "Pessoa A, Pessoa B",
+        "prazo": "esta_semana",
+        "sinal_de_sucesso": "Pessoa A concorda em receber proposta ou define critério claro para decisão."
+      },
+      {
+        "acao": "Registrar dados levantados e montar proposta comercial com ROI baseado nos números da reunião.",
+        "com_quem": "",
+        "prazo": "proximas_semanas",
+        "sinal_de_sucesso": "Proposta enviada com estimativa de redução de faltas validada pelo cliente."
+      }
+    ],
+    "lacunas": [
+      "Taxa real de faltas e impacto em receita: sem esse número, qualquer proposta de ROI é frágil.",
+      "Sistema de agendamento atual: não se sabe o que já existe, o que limita a comparação e o argumento de troca.",
+      "Quem aprova orçamento: não está claro se a Pessoa A tem alçada para fechar sozinha ou se há um decisor financeiro acima."
+    ]
+  }
+}

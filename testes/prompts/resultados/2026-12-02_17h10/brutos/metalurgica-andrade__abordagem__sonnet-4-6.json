@@ -1,0 +1,121 @@
+{
+  "modelo": "claude-sonnet-4-6",
+  "status": "ok",
+  "ms": 47483,
+  "tokens_entrada": 3769,
+  "tokens_saida": 2313,
+  "custo_usd": 0.046002,
+  "resposta": {
+    "leitura_do_deal": "Deal em risco real. A proposta foi mal recebida: Pessoa B usou o histórico de Sorocaba para questionar o risco de implantação, Pessoa D pediu desconto incompatível com o teto autorizado e a Sigma ofereceu piloto gratuito que pressiona a percepção de risco. Pessoa A segue como âncora. O que decide: se a Nuvia consegue neutralizar o risco de implantação na visão de Pessoa B antes de 03/12.",
+    "temperatura": "fria",
+    "riscos": [
+      {
+        "titulo": "Histórico de Sorocaba como veto de Pessoa B",
+        "detalhe": "Pessoa B já usou o atraso de 2023 em reunião formal. Sem resposta estruturada antes de 03/12 — plano de mitigação, marcos contratuais, garantias — ela tem argumento suficiente para bloquear.",
+        "severidade": "alto"
+      },
+      {
+        "titulo": "Proposta acima do orçamento aprovado sem conselho",
+        "detalhe": "R$ 1,8 mi supera o teto de R$ 1,5 mi aprovado para 2027. A decisão vai ao conselho. Com Pessoa B resistente, qualquer escalada interna favorece o 'não' ou o adiamento.",
+        "severidade": "alto"
+      },
+      {
+        "titulo": "Piloto gratuito da Sigma cria ancoragem de risco zero",
+        "detalhe": "Pessoa C, que teme a migração, pode usar o piloto da Sigma como argumento interno. Sem participar da reunião de 03/12, ele não estará lá para defender a Nuvia.",
+        "severidade": "medio"
+      }
+    ],
+    "abertura": "Trouxemos ajustes diretos nos dois pontos que ficaram em aberto na reunião passada: o risco de implantação e as condições comerciais. Quero que a Pessoa B e a Pessoa D saiam daqui hoje com respostas concretas para os dois.",
+    "abordagem_por_persona": [
+      {
+        "persona": "Pessoa A",
+        "papel": "Patrocinador com alçada final e motivação estratégica de venda da empresa.",
+        "angulo": "Reforçar que atraso na decisão atrasa a organização que ele quer exibir em 3 anos. Pedir que ele sinalize apoio explícito quando Pessoa B levantar o risco.",
+        "evitar": "Não peça que ele atropele Pessoa B — isso cria conflito interno que prejudica a implantação."
+      },
+      {
+        "persona": "Pessoa B",
+        "papel": "Bloqueadora com poder real sobre orçamento e histórico de barrar projetos.",
+        "angulo": "Apresentar garantias contratuais ligadas a marcos: pagamento só liberado por entrega validada. Reconhecer Sorocaba sem defensividade e mostrar o que mudou no processo desde 2023.",
+        "evitar": "Não minimize a crítica a Sorocaba nem use percentuais de melhoria que não estejam documentados."
+      },
+      {
+        "persona": "Pessoa D",
+        "papel": "Condutor da negociação formal; pressionará por desconto além do teto.",
+        "angulo": "Ancorar cedo no teto de 12% e oferecer contrapartida não-financeira: cronograma preferencial, treinamento incluído ou marco de entrada em produção garantido contratualmente.",
+        "evitar": "Não abra rodada de desconto antes de Pessoa B sinalizar que o risco de implantação está endereçado."
+      }
+    ],
+    "perguntas": [
+      {
+        "pergunta": "Pessoa B, se a gente travar em contrato que cada pagamento de implantação só é liberado após validação formal da fase — isso endereça a preocupação com risco de execução?",
+        "para": "Pessoa B",
+        "objetivo": "Descobrir se garantia contratual por marcos desbloquearia a resistência dela."
+      },
+      {
+        "pergunta": "Pessoa A, considerando o prazo que você tem em mente para organizar a empresa, qual seria o impacto de adiar essa decisão em mais um trimestre?",
+        "para": "Pessoa A",
+        "objetivo": "Fazer o custo do atraso vir da voz do CEO, não do vendedor."
+      },
+      {
+        "pergunta": "Pessoa D, além do desconto, tem alguma condição de prazo ou de escopo que, se a gente resolver, facilitaria fechar hoje?",
+        "para": "Pessoa D",
+        "objetivo": "Identificar moeda de troca não-financeira antes de entrar em desconto."
+      }
+    ],
+    "objecoes": [
+      {
+        "objecao": "Vocês atrasaram em Sorocaba. Por que desta vez seria diferente?",
+        "quem": "Pessoa B",
+        "resposta": "Foi real e custou tempo a vocês. Desde 2023 mudamos o modelo: implantação por fases com aceite formal do cliente antes de qualquer pagamento da fase seguinte. Se quiser, posso trazer o contrato com esses marcos antes de assinar."
+      },
+      {
+        "objecao": "O desconto que vocês oferecem está longe do que precisamos. A Sigma está mais competitiva.",
+        "quem": "Pessoa D",
+        "resposta": "Nosso teto é 12% — não tenho como ir além disso. O que posso fazer é incluir treinamento da equipe e garantir data de entrada em produção em contrato, o que a Sigma com piloto gratuito não oferece."
+      },
+      {
+        "objecao": "O valor está acima do nosso orçamento aprovado. Isso vai ter que ir ao conselho.",
+        "quem": "Pessoa B",
+        "resposta": "Entendo. Podemos estruturar o contrato com a licença de 2027 dentro do teto aprovado e a segunda fase iniciando em 2028 — isso mantém a decisão na alçada de vocês e o projeto começa no prazo que o Pessoa A precisa."
+      }
+    ],
+    "proximos_passos": [
+      {
+        "acao": "Prepare proposta de estrutura de pagamento por marcos com linguagem contratual pronta para mostrar em 03/12.",
+        "com_quem": "",
+        "prazo": "imediato",
+        "sinal_de_sucesso": "Documento de uma página com marcos, critérios de aceite e liberação de pagamento."
+      },
+      {
+        "acao": "Alinhe com Pessoa A, antes de 03/12, o argumento de custo do atraso para ele usar em reunião.",
+        "com_quem": "Pessoa A",
+        "prazo": "imediato",
+        "sinal_de_sucesso": "Pessoa A confirma que vai reforçar urgência do projeto se Pessoa B travar."
+      },
+      {
+        "acao": "Prepare cenário alternativo de escopo que caiba em R$ 1,5 mi para apresentar se orçamento for bloqueio em 03/12.",
+        "com_quem": "",
+        "prazo": "imediato",
+        "sinal_de_sucesso": "Cenário reduzido documentado, com escopo e prazo, pronto para ser mostrado."
+      },
+      {
+        "acao": "Confirme internamente o que mudou no processo de implantação desde Sorocaba para usar como fato em 03/12.",
+        "com_quem": "",
+        "prazo": "imediato",
+        "sinal_de_sucesso": "Lista de mudanças reais de processo que você pode afirmar sem inventar."
+      },
+      {
+        "acao": "Após 03/12, envie ata com condições acordadas para Pessoa B e Pessoa D em até 24 horas.",
+        "com_quem": "Pessoa B, Pessoa D",
+        "prazo": "esta_semana",
+        "sinal_de_sucesso": "Confirmação de recebimento e sem contestação das condições registradas."
+      }
+    ],
+    "lacunas": [
+      "O que mudou concretamente no processo de implantação da Nuvia desde o atraso de Sorocaba em 2023 — sem isso, a resposta a Pessoa B fica fraca.",
+      "Se é possível estruturar contrato com licença 2027 dentro de R$ 1,5 mi e segunda fase em 2028 — depende de validação interna antes de oferecer em reunião.",
+      "Qual é a posição real de Pessoa C sobre a Sigma após o piloto ser oferecido — ele pode estar influenciando Pessoa B internamente sem aparecer em 03/12."
+    ]
+  }
+}

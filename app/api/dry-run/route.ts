@@ -83,7 +83,7 @@ export async function POST(req: NextRequest) {
         text: mensagemDryRun({
           nomeMaterial: documento.registro.file_name,
           contextoTexto: contexto.texto,
-          objetivo,
+          objetivo: contexto.pseudonimizar(objetivo),
         }),
       },
     ]
@@ -101,7 +101,7 @@ export async function POST(req: NextRequest) {
       _meta: {
         documento_id: documentId,
         documento_nome: documento.registro.file_name,
-        personas: contexto.personas.map((p: any) => p.name ?? p.nome ?? null),
+        personas: contexto.personas.map((p: any) => p.rotulo ?? null),
         objetivo: objetivo || null,
         event_id: eventId,
       },

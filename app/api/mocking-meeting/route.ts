@@ -100,8 +100,8 @@ export async function POST(req: NextRequest) {
       text: mensagemMocking({
         nomeDocumento,
         contextoTexto: contexto.texto,
-        objetivo,
-        desafio,
+        objetivo: contexto.pseudonimizar(objetivo),
+        desafio: contexto.pseudonimizar(desafio),
       }),
     })
 
@@ -112,7 +112,7 @@ export async function POST(req: NextRequest) {
       _meta: {
         documento_id: documentId,
         documento_nome: nomeDocumento,
-        personas: contexto.personas.map((p: any) => p.name ?? p.nome ?? null),
+        personas: contexto.personas.map((p: any) => p.rotulo ?? null),
         objetivo: objetivo || null,
         desafio: desafio || null,
         event_id: eventId,

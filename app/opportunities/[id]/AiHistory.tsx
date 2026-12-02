@@ -17,6 +17,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { createClient } from '@/lib/supabase-client'
+import { restaurarNomes } from '@/lib/ai/pseudonimo'
 
 export type VersaoIA = {
   id: string
@@ -51,6 +52,17 @@ export function useHistoricoIA(
   const [versoes, setVersoes] = useState<VersaoIA[]>([])
   const [indice, setIndice] = useState(0)
   const [carregando, setCarregando] = useState(true)
+  // Nome e rótulo de cada pessoa: a IA responde com "Pessoa A" e a tela
+  // mostra o nome cadastrado (LGPD, decisão de 02/12/2026).
+  const [pessoas, setPessoas] = useState<{ full_name: string | null; rotulo: string | null }[]>([])
+
+  const carregarPessoas = useCallback(async () => {
+    const { data } = await supabase
+      .from('personas')
+      .select('full_name, rotulo')
+      .eq('opportunity_id', opportunityId)
+    setPessoas(data ?? [])
+  }, [supabase, opportunityId])
 
   const carregar = useCallback(async () => {
     setCarregando(true)
@@ -76,7 +88,8 @@ export function useHistoricoIA(
 
   useEffect(() => {
     carregar()
-  }, [carregar])
+    carregarPessoas()
+  }, [carregar, carregarPessoas])
 
   /** Chamado quando uma geração termina: a nova versão entra no topo. */
   const adicionarVersao = useCallback(
@@ -91,13 +104,20 @@ export function useHistoricoIA(
         ...anteriores,
       ])
       setIndice(0)
+      // Uma pessoa criada agora há pouco (cadastro rápido) precisa do nome na tela.
+      carregarPessoas()
     },
-    []
+    [carregarPessoas]
   )
+
+  const versaoAtual = useMemo(() => {
+    const v = versoes[indice]
+    return v ? { ...v, content: restaurarNomes(v.content, pessoas) } : null
+  }, [versoes, indice, pessoas])
 
   return {
     versoes,
-    versaoAtual: versoes[indice] ?? null,
+    versaoAtual,
     indice,
     setIndice,
     carregando,
@@ -193,8 +213,9 @@ export function TituloSecao({ children }: { children: React.ReactNode }) {
 export function AvisoIA() {
   return (
     <p className="text-xs text-gray-400">
-      Conteúdo gerado por IA a partir dos dados que você cadastrou. Revise antes
-      de usar em campo.
+      Simulação fictícia para treino, gerada por IA a partir dos dados que você
+      cadastrou. Não representa opiniões ou comportamentos reais de nenhuma
+      pessoa. Revise antes de usar em campo.
     </p>
   )
 }

@@ -33,7 +33,8 @@ Sales Buddy é o "segundo cérebro do vendedor B2B": o vendedor registra oportun
 
 ## Proteção de dados (LGPD)
 
-- Nunca acrescentar ao contexto da IA nome, e-mail, telefone ou LinkedIn de pessoas. A partir da V2 a IA vê só o avatar.
+- Nunca acrescentar ao contexto da IA nome, e-mail, telefone ou LinkedIn de pessoas. A IA vê só o avatar (`avatarParaTexto` em `lib/ai/server.ts`), e todo texto passa por `pseudonimizar`. Texto novo digitado pelo vendedor e enviado à IA também precisa passar por `contexto.pseudonimizar`.
+- Toda resposta de IA mostrada na tela passa por `restaurarNomes` (`lib/ai/pseudonimo.ts`).
 - Os prompts não fazem inferências sobre personalidade, saúde, crenças ou vulnerabilidades de pessoas reais.
 - Ao mexer em `carregarContexto`, lembrar que ele lê todas as colunas: coluna nova vai para a IA, a menos que seja excluída.
 

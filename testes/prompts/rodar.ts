@@ -26,6 +26,7 @@ import {
 } from '@/lib/ai/prompts/abordagem'
 import { SYSTEM_DRY_RUN, mensagemDryRun } from '@/lib/ai/prompts/dry-run'
 import { SYSTEM_MOCKING, mensagemMocking } from '@/lib/ai/prompts/mocking-meeting'
+import { restaurarNomes } from '@/lib/ai/pseudonimo'
 import { MODELOS, type Modelo } from './modelos'
 
 /* -------------------------------------------------------------------------- */
@@ -110,11 +111,17 @@ function montar(caso: Caso, gerador: Gerador): Montagem {
     if (cfg.evento_em_foco) {
       const ev = caso.eventos.find((e) => e.id === cfg.evento_em_foco)
       if (!ev) throw new Error(`Evento ${cfg.evento_em_foco} não existe no caso ${caso.id}`)
+      // Igual à rota: participantes pelo rótulo, textos sem nomes.
       const nomes = (ev.event_personas ?? [])
-        .map((ep: any) => caso.personas.find((p) => p.id === ep.persona_id)?.full_name)
+        .map((ep: any) => ctx.rotuloPorPersonaId.get(ep.persona_id))
         .filter(Boolean) as string[]
       bloco = blocoReuniaoEmFoco(
-        { titulo: ev.title, occurredAt: ev.occurred_at, objetivo: ev.objective, participantes: nomes },
+        {
+          titulo: ctx.pseudonimizar(ev.title),
+          occurredAt: ev.occurred_at,
+          objetivo: ev.objective ? ctx.pseudonimizar(ev.objective) : null,
+          participantes: nomes,
+        },
         new Date(caso.agora)
       )
     }
@@ -134,7 +141,7 @@ function montar(caso: Caso, gerador: Gerador): Montagem {
         pdf(cfg.material),
         {
           type: 'text',
-          text: mensagemDryRun({ nomeMaterial: cfg.material, contextoTexto: ctx.texto, objetivo: cfg.objetivo }),
+          text: mensagemDryRun({ nomeMaterial: cfg.material, contextoTexto: ctx.texto, objetivo: ctx.pseudonimizar(cfg.objetivo) }),
         },
       ],
       maxTokens: 8000,
@@ -150,11 +157,29 @@ function montar(caso: Caso, gerador: Gerador): Montagem {
     text: mensagemMocking({
       nomeDocumento: cfg.material,
       contextoTexto: ctx.texto,
-      objetivo: cfg.objetivo,
-      desafio: cfg.desafio,
+      objetivo: ctx.pseudonimizar(cfg.objetivo),
+      desafio: ctx.pseudonimizar(cfg.desafio),
     }),
   })
   return { system: SYSTEM_MOCKING, blocos, maxTokens: 8000 }
+}
+
+/**
+ * Nomes cadastrados que aparecem na resposta da IA (LGPD). A IA só recebe
+ * rótulos; se um nome voltar, algo vazou no caminho.
+ */
+function nomesVazados(caso: Caso, resposta: string): string[] {
+  const nomes = new Set<string>()
+  for (const p of caso.personas) {
+    const nome = String(p.full_name ?? '').trim()
+    if (!nome) continue
+    nomes.add(nome)
+    const primeiro = nome.split(/\s+/)[0]
+    if (primeiro.length >= 3) nomes.add(primeiro)
+  }
+  return [...nomes].filter((n) =>
+    new RegExp(`(?<![\\p{L}\\p{N}])${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}])`, 'u').test(resposta)
+  )
 }
 
 /** Campos de primeiro nível que o próprio prompt pede no JSON de resposta. */
@@ -191,6 +216,8 @@ async function executar(caso: Caso, gerador: Gerador, modelo: Modelo): Promise<R
     }
     const faltando = json ? camposEsperados(m.system).filter((k) => !(k in json)) : []
     if (status === 'ok' && faltando.length > 0) status = 'campos faltando'
+    const vazados = nomesVazados(caso, r.texto)
+    if (vazados.length > 0) status = `nome vazado: ${vazados.join(', ')}`
 
     return { ...base, status, ms, entrada, saida, custo, faltando, json, texto: r.texto }
   } catch (erro: any) {
@@ -309,7 +336,8 @@ function escreverRelatorio(pasta: string, resultados: Resultado[], modelos: Mode
     for (const r of resultados.filter((x) => x.caso.id === casoId && x.gerador === g)) {
       l.push(`#### ${r.modelo.apelido} · ${r.status} · ${seg(r.ms)} s · US$ ${us(r.custo)}`, '')
       if (r.faltando.length) l.push(`> Campos que o prompt pede e não vieram: ${r.faltando.join(', ')}`, '')
-      if (r.json) l.push(emTopicos(r.json), '')
+      // Como o vendedor vê: rótulos trocados de volta pelos nomes.
+      if (r.json) l.push(emTopicos(restaurarNomes(r.json, r.caso.personas)), '')
       else if (r.texto) l.push('```', r.texto.slice(0, 4000), '```', '')
       else l.push('_Sem resposta._', '')
     }

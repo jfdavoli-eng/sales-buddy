@@ -11,6 +11,13 @@
 
 import { createClient, SupabaseClient } from '@supabase/supabase-js'
 import Anthropic from '@anthropic-ai/sdk'
+import {
+  ROTULO_PAPEL,
+  ROTULO_POSICAO,
+  rotuloDe,
+  trocasDeNomes,
+  pseudonimizar,
+} from '@/lib/ai/pseudonimo'
 
 /** Modelo usado por todas as gerações. Trocar aqui muda em todas as features. */
 export const MODEL = 'claude-sonnet-4-6'
@@ -94,14 +101,23 @@ function linhaParaTexto(linha: Record<string, any>): string {
     .join('\n')
 }
 
-function nomeDaPersona(persona: Record<string, any>, indice: number): string {
-  return (
-    persona.name ??
-    persona.nome ??
-    persona.full_name ??
-    persona.contact_name ??
-    `Persona ${indice + 1}`
-  )
+/**
+ * O avatar da pessoa, que é o que a IA vê (LGPD, decisões de 19/11 e
+ * 02/12/2026). Lista fechada de campos profissionais: nome, e-mail e LinkedIn
+ * ficam de fora de propósito. Ao contrário da oportunidade, aqui NÃO se usa
+ * select('*'): uma coluna nova de pessoa só chega à IA se for incluída abaixo.
+ */
+function avatarParaTexto(p: Record<string, any>, rotulo: string): string {
+  const linhas = [`### ${rotulo}${p.job_title ? ` (${p.job_title})` : ''}`]
+  if (p.job_title) linhas.push(`- Cargo: ${p.job_title}`)
+  if (p.decision_role) linhas.push(`- Papel na decisão: ${ROTULO_PAPEL[p.decision_role] ?? p.decision_role}`)
+  if (p.influence_profile) {
+    linhas.push(`- Posição em relação ao projeto: ${ROTULO_POSICAO[p.influence_profile] ?? p.influence_profile}`)
+  }
+  if (p.role_priorities) linhas.push(`- Prioridades do cargo: ${p.role_priorities}`)
+  if (p.raised_objections) linhas.push(`- Objeções já levantadas sobre o projeto: ${p.raised_objections}`)
+  if (p.personal_experience) linhas.push(`- Notas do vendedor: ${p.personal_experience}`)
+  return linhas.join('\n')
 }
 
 /* -------------------------------------------------------------------------- */
@@ -156,7 +172,7 @@ export function ehFuturo(iso: string, agora: Date = new Date()): boolean {
  */
 function eventoParaTexto(
   evento: Record<string, any>,
-  nomePorPersonaId: Map<string, string>,
+  rotuloPorPersonaId: Map<string, string>,
   agora: Date = new Date()
 ): string {
   const agendado = ehFuturo(evento.occurred_at, agora)
@@ -164,7 +180,7 @@ function eventoParaTexto(
   const linhas: string[] = []
 
   const participantes = (evento.event_personas ?? [])
-    .map((ep: any) => nomePorPersonaId.get(ep.persona_id))
+    .map((ep: any) => rotuloPorPersonaId.get(ep.persona_id))
     .filter(Boolean)
 
   if (participantes.length > 0) {
@@ -190,7 +206,12 @@ export type ContextoOportunidade = {
   oportunidade: Record<string, any>
   personas: Record<string, any>[]
   eventos: Record<string, any>[]
+  /** O texto para a IA, já com os nomes trocados pelos rótulos. */
   texto: string
+  /** Rótulo de cada pessoa da oportunidade, pelo id. */
+  rotuloPorPersonaId: Map<string, string>
+  /** Troca nomes por rótulos em textos digitados na hora (objetivo, preocupação). */
+  pseudonimizar: (texto: string) => string
 }
 
 /**
@@ -270,11 +291,12 @@ export function montarContexto(dados: {
     .sort((a, b) => new Date(b.occurred_at).getTime() - new Date(a.occurred_at).getTime())
     .slice(0, LIMITE_EVENTOS)
 
-  // Mapa completo de nomes: os participantes de um evento podem incluir
-  // personas que não foram selecionadas para a reunião atual.
-  const nomePorPersonaId = new Map<string, string>(
-    listaPersonas.map((p, i) => [p.id, nomeDaPersona(p, i)])
+  // Rótulos de todas as pessoas: os participantes de um evento podem incluir
+  // quem não foi selecionado para a reunião atual.
+  const rotuloPorPersonaId = new Map<string, string>(
+    listaPersonas.map((p, i) => [p.id, rotuloDe(p, i)])
   )
+  const trocas = trocasDeNomes(listaPersonas)
 
   let personas = listaPersonas
   if (personaIdsSelecionadas && personaIdsSelecionadas.length > 0) {
@@ -285,10 +307,7 @@ export function montarContexto(dados: {
     personas.length === 0
       ? 'Nenhuma persona cadastrada para esta oportunidade.'
       : personas
-          .map(
-            (p, i) =>
-              `### ${nomeDaPersona(p, i)}\n${linhaParaTexto(p)}`
-          )
+          .map((p) => avatarParaTexto(p, rotuloPorPersonaId.get(p.id) ?? rotuloDe(p, 0)))
           .join('\n\n')
 
   // Ordem cronológica na leitura: a narrativa do deal fica clara do começo para
@@ -298,7 +317,7 @@ export function montarContexto(dados: {
       ? 'Nenhum evento registrado. Não presuma histórico de relacionamento.'
       : [...eventos]
           .reverse()
-          .map((e) => eventoParaTexto(e, nomePorPersonaId, agora))
+          .map((e) => eventoParaTexto(e, rotuloPorPersonaId, agora))
           .join('\n\n')
 
   const tituloEventos =
@@ -314,7 +333,7 @@ export function montarContexto(dados: {
     ? `## O QUE O VENDEDOR VENDE\n${contextoProduto}`
     : '## O QUE O VENDEDOR VENDE\nNão informado. Infira a partir do material anexado e não afirme capacidades que o material não sustenta.'
 
-  const texto = [
+  const textoComNomes = [
     `## DATA DE HOJE\n${hojeExtenso(agora)}. Eventos com data posterior estão agendados e ainda não aconteceram.`,
     '',
     blocoProduto,
@@ -329,7 +348,18 @@ export function montarContexto(dados: {
     blocoEventos,
   ].join('\n')
 
-  return { oportunidade, personas, eventos, texto }
+  // Última etapa: nenhum nome cadastrado sai daqui. Vale para as anotações
+  // livres (contexto do deal, eventos, notas), onde o vendedor escreve nomes.
+  const texto = pseudonimizar(textoComNomes, trocas)
+
+  return {
+    oportunidade,
+    personas,
+    eventos,
+    texto,
+    rotuloPorPersonaId,
+    pseudonimizar: (t: string) => pseudonimizar(t, trocas),
+  }
 }
 
 /* -------------------------------------------------------------------------- */

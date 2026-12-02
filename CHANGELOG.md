@@ -11,6 +11,13 @@ Cada entrega da V2 acrescenta uma linha em "Em desenvolvimento" no mesmo commit 
 
 - Escolha do modelo de IA: mantido o Sonnet 4.6, depois da comparação com Sonnet 5.5, Opus 5.5 e Haiku 5.5 (relatório em `testes/prompts/resultados/2026-11-26_16h33/`).
 
+### Proteção de dados (LGPD)
+- A IA deixou de receber nome, e-mail e LinkedIn das pessoas do cliente. Cada pessoa tem um rótulo fixo ("Pessoa A"); os nomes escritos nas anotações são trocados pelos rótulos antes do envio, e a tela troca de volta para o vendedor ler os nomes (02/12).
+- Os três prompts deixaram de "ler pessoas": simulam o papel e a posição no projeto e não fazem inferências sobre personalidade, saúde, crenças ou vida pessoal (02/12).
+- Toda análise exibe o aviso "Simulação fictícia para treino" (02/12).
+- Banco preparado para o avatar: rótulo fixo, papel na decisão, prioridades do cargo e objeções levantadas; o nome passou a ser opcional (migração 003, 02/12).
+- Os testes de regressão passaram a acusar qualquer nome real que volte na resposta da IA (02/12).
+
 ### Segurança
 - Verificação em duas etapas (MFA) opcional, com aplicativo autenticador: o vendedor ativa em Configurações e passa a digitar um código de 6 números no login. Para quem ativou, o banco só entrega dados depois do código (migração 002, 27/11).
 - O usuário só pode editar o nome e o idioma do próprio perfil; organização e papel ficaram travados. Saíram duas regras de cadastro que o app não usava (migração 001, 27/11).

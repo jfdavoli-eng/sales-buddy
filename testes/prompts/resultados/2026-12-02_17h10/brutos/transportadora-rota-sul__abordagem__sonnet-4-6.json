@@ -1,0 +1,115 @@
+{
+  "modelo": "claude-sonnet-4-6",
+  "status": "ok",
+  "ms": 44472,
+  "tokens_entrada": 3257,
+  "tokens_saida": 2155,
+  "custo_usd": 0.042096,
+  "resposta": {
+    "leitura_do_deal": "Deal em risco real: a FleetPro criou ancoragem de preço com a Pessoa B, e o CEO entrou sem histórico com o produto — decide pelo número. A Pessoa A apoia mas não tem alçada. O resultado depende de transformar valor operacional em argumento financeiro antes de 02/12, e de chegar na reunião com o CEO minimamente alinhado.",
+    "temperatura": "morna",
+    "riscos": [
+      {
+        "titulo": "CEO decide por preço sem exposição ao produto",
+        "detalhe": "Pessoa C está neutro, pouco envolvido e, segundo Pessoa A, decide só por preço se não houver argumento forte. Sem contato prévio, a reunião de 02/12 começa com âncora de -20% da FleetPro.",
+        "severidade": "alto"
+      },
+      {
+        "titulo": "Diferença de preço é 2,5x maior que desconto máximo permitido",
+        "detalhe": "FleetPro está 20% abaixo. Desconto máximo é 8%. A diferença residual de ~12% precisa ser justificada em valor — não pode ser fechada comercialmente.",
+        "severidade": "alto"
+      },
+      {
+        "titulo": "Incidentes de indisponibilidade reduzem poder de argumento de confiabilidade",
+        "detalhe": "Duas quedas em 2026 enfraquecem qualquer discurso de SLA e dão munição à Pessoa B para justificar a troca.",
+        "severidade": "medio"
+      }
+    ],
+    "abertura": "Pessoa A, antes da reunião de quarta, quero chegar com os números certos na mão. Consegue me passar quanto custou em combustível ou prazo os dois meses em que o sistema ficou fora — e o que o painel economizou no ano?",
+    "abordagem_por_persona": [
+      {
+        "persona": "Pessoa A",
+        "papel": "Apoiador interno com uso diário; precisa de argumento para justificar preço.",
+        "angulo": "Transforme o uso cotidiano em número: economia de combustível por rota, horas de painel, ocorrências evitadas. Ele precisa de slides ou dados para defender internamente antes do dia 02.",
+        "evitar": "Não peça que ele 'convença' o CEO sozinho — ele já deixou claro que não tem alçada."
+      },
+      {
+        "persona": "Pessoa B",
+        "papel": "Resistência ativa; trouxe a proposta concorrente e controla o argumento de custo.",
+        "angulo": "Reconheça o papel dela sem atacar a FleetPro. Ofereça o desconto máximo de 8% em renovação de 3 anos como gesto concreto e mostre o custo oculto de migração — dados históricos, retraining, integração.",
+        "evitar": "Não prometa igualar o preço da FleetPro nem sugira SLA além de 99,5%."
+      },
+      {
+        "persona": "Pessoa C",
+        "papel": "Decisor final; neutro, pouco envolvido, sensível a preço.",
+        "angulo": "Fale em linguagem de margem e risco de negócio, não de funcionalidade. O argumento central: troca de sistema a 30 dias do vencimento do contrato é risco operacional mensurável em receita.",
+        "evitar": "Não entre em detalhe técnico do produto — ele não usa o sistema e vai desligar."
+      }
+    ],
+    "perguntas": [
+      {
+        "pergunta": "Qual foi a economia de combustível que vocês conseguiram rastrear com o painel neste ano — tem esse número consolidado?",
+        "para": "Pessoa A",
+        "objetivo": "Quantificar valor entregue para montar argumento financeiro na reunião."
+      },
+      {
+        "pergunta": "Se migrar para um novo sistema agora, em quanto tempo a operação estaria rodando normalmente — e quem absorve esse período?",
+        "para": "Pessoa C",
+        "objetivo": "Revelar custo e risco oculto da troca para o decisor final."
+      },
+      {
+        "pergunta": "A proposta da FleetPro inclui migração dos dados históricos e treinamento dos motoristas, ou só a licença?",
+        "para": "Pessoa B",
+        "objetivo": "Expor lacunas de comparação para tornar o preço da FleetPro menos direto."
+      }
+    ],
+    "objecoes": [
+      {
+        "objecao": "O preço de vocês é 20% acima — a FleetPro entrega os mesmos módulos.",
+        "quem": "Pessoa B",
+        "resposta": "Entendo, e por isso trouxe o desconto máximo que consigo aprovar para 3 anos: 8%. O que a comparação não está mostrando é o custo de migrar 380 caminhões a 30 dias do vencimento — dados históricos, integração, curva dos motoristas. Isso tem valor real."
+      },
+      {
+        "objecao": "Tivemos dois problemas de queda em 2026 — como garante que não vai repetir?",
+        "quem": "Pessoa A",
+        "resposta": "As duas ocorrências são reais e já registradas. O que posso confirmar é o nosso compromisso de SLA de 99,5%. Se quiser, posso trazer o histórico completo de disponibilidade do ano para colocar em perspectiva."
+      },
+      {
+        "objecao": "Se não igualarem o preço, vamos levar para o board aprovar a troca.",
+        "quem": "Pessoa B",
+        "resposta": "Compreendo a pressão. O que posso oferecer é 8% de desconto na renovação de 3 anos — é o teto que tenho aprovado. Fora isso, o argumento que vale levar ao board é o risco operacional de uma migração agora, não só a linha de preço."
+      }
+    ],
+    "proximos_passos": [
+      {
+        "acao": "Solicitar a Pessoa A os dados de economia de combustível e uso do painel em 2026.",
+        "com_quem": "Pessoa A",
+        "prazo": "imediato",
+        "sinal_de_sucesso": "Receber números concretos de economia ou uso antes de 01/12."
+      },
+      {
+        "acao": "Preparar comparativo financeiro: TCO TrackLog com 8% de desconto vs FleetPro com custo de migração estimado.",
+        "com_quem": "",
+        "prazo": "imediato",
+        "sinal_de_sucesso": "Documento de uma página pronto para apresentar na reunião de 02/12."
+      },
+      {
+        "acao": "Enviar a Pessoa A o material de suporte antes da reunião para que ele revise e valide os números.",
+        "com_quem": "Pessoa A",
+        "prazo": "esta_semana",
+        "sinal_de_sucesso": "Pessoa A confirma que o argumento está sólido e concorda em defendê-lo na reunião."
+      },
+      {
+        "acao": "Apresentar na reunião de 02/12 o desconto de 8% formalmente, vinculado à renovação de 3 anos.",
+        "com_quem": "Pessoa A, Pessoa B, Pessoa C",
+        "prazo": "proximas_semanas",
+        "sinal_de_sucesso": "Pessoa C solicita minuta contratual ou indica próximo passo para fechamento."
+      }
+    ],
+    "lacunas": [
+      "Custo estimado de migração da FleetPro (integração, treinamento, histórico de dados) — sem isso, o argumento de TCO fica fraco diante da Pessoa B e do CEO.",
+      "Histórico de disponibilidade consolidado de 2026 — necessário para contextualizar os dois incidentes e sustentar o argumento de confiabilidade.",
+      "Se a FleetPro já tem contrato assinado ou só proposta — muda a urgência e o tom da negociação."
+    ]
+  }
+}

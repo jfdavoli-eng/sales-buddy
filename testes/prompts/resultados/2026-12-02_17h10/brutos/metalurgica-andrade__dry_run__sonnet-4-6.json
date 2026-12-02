@@ -1,0 +1,79 @@
+{
+  "modelo": "claude-sonnet-4-6",
+  "status": "ok",
+  "ms": 50325,
+  "tokens_entrada": 5780,
+  "tokens_saida": 2380,
+  "custo_usd": 0.05304,
+  "resposta": {
+    "resumo": "A proposta entra na negociação final com dois ferimentos abertos: o atraso de Sorocaba (2023) foi levantado pela Pessoa B na reunião anterior e o material ignora completamente o episódio; e o valor de R$ 1,8 milhão supera o orçamento aprovado de R$ 1,5 milhão, obrigando aprovação do conselho. Sem tratar esses dois pontos, a reunião começa na defensiva.",
+    "ajustes_prioritarios": [
+      "Seção 1: substituir '200 indústrias' por referência nomeada do setor metalúrgico-automotivo com resultado auditável.",
+      "Seção 4: criar cenário alternativo de R$ 1,5 mi dentro do orçamento aprovado, antes que a Pessoa B force a discussão.",
+      "Seção 4 (payback): trocar premissa de 8% de redução de estoque por intervalo conservador com fonte, pois a Pessoa B já contestou esse número por e-mail.",
+      "Incluir slide ou seção dedicada ao episódio de Sorocaba 2023: o que falhou, o que mudou na metodologia e quais salvaguardas contratuais existem hoje.",
+      "Seção 2: documentar como as 9 customizações críticas listadas pela Pessoa C serão tratadas — ausência vira munição técnica e política."
+    ],
+    "pontos_fracos": [
+      {
+        "ponto": "Atraso de Sorocaba 2023 ignorado — o elefante na sala que a proposta não menciona.",
+        "por_que": "A Pessoa B já usou o episódio na reunião de 05/11 para declarar intolerância ao risco de implantação. Chegar à negociação final sem resposta estruturada entrega a ela o argumento mais forte para barrar ou escalar ao conselho.",
+        "como_reforcar": "Incluir uma seção curta com: o que causou o atraso em 2023, a mudança de processo adotada desde então e, se existirem, cláusulas contratuais de SLA de implantação com penalidade. Não invente salvaguardas que não existam — confirme internamente antes."
+      },
+      {
+        "ponto": "Proposta de R$ 1,8 mi supera o orçamento aprovado de R$ 1,5 mi em R$ 300 mil.",
+        "por_que": "Qualquer valor acima de R$ 1,5 mi vai ao conselho, segundo o contexto orçamentário. A Pessoa B, que já resiste ao projeto, tem incentivo político para usar essa trava e atrasar ou matar a decisão.",
+        "como_reforcar": "Prepare um cenário alternativo que caiba em R$ 1,5 mi — por exemplo, implantação em Joinville e Caxias do Sul no primeiro ano, Sorocaba no segundo contrato. Apresente como opção, não como concessão forçada. Confirme com sua liderança se esse escalonamento é viável antes da reunião."
+      },
+      {
+        "ponto": "Payback de 26 meses apoiado em premissa de 8% de redução de estoque já contestada pela Pessoa B.",
+        "por_que": "A Pessoa B respondeu por e-mail em 15/10 que a premissa é otimista. O material repete o mesmo número sem revisão ou contra-argumento. Para uma CFO que veio de multinacional e barrou um projeto de BI por estouro, isso é sinal de que o vendedor não ouviu.",
+        "como_reforcar": "Traga dois cenários de payback: conservador (ex.: 4–5% de redução de estoque) e base. Se houver caso de cliente metalúrgico com resultado auditado, cite-o com o número real. Se não houver, não invente — apresente o modelo aberto e convide a Pessoa B a ajustar as premissas junto."
+      },
+      {
+        "ponto": "As 9 customizações críticas do ERP legado listadas pela Pessoa C em setembro não aparecem no escopo.",
+        "por_que": "Pessoa C ficou em silêncio na reunião de 05/11. Silêncio de quem levantou 9 pontos e não viu resposta é um risco técnico latente: pode virar objeção de última hora na reunião final ou sabotar a adoção pós-assinatura.",
+        "como_reforcar": "Inclua no escopo (Seção 2) uma linha explícita sobre como cada customização será resolvida — nativo, configuração ou entregue fora do escopo. Se não couber na proposta, prepare um anexo de uma página para apresentar ao vivo."
+      }
+    ],
+    "questionamentos_esperados": [
+      {
+        "pergunta": "Vocês atrasaram dois meses em Sorocaba em 2023. Por que desta vez seria diferente?",
+        "quem": "Pessoa B",
+        "resposta_sugerida": "O atraso ocorreu por [causa específica que você deve confirmar internamente antes]. Desde então adotamos [mudança concreta]. Nesta proposta os marcos de pagamento estão atrelados à entrega — se não entregamos, não recebemos. Posso detalhar as cláusulas de SLA."
+      },
+      {
+        "pergunta": "O orçamento aprovado é de R$ 1,5 milhão. R$ 1,8 milhão precisa ir ao conselho. Vocês têm uma alternativa dentro do limite?",
+        "quem": "Pessoa B",
+        "resposta_sugerida": "Sim, e viemos preparados para isso. Podemos estruturar o primeiro contrato cobrindo Joinville e Caxias do Sul, dentro de R$ 1,5 mi, com Sorocaba em um segundo ciclo. Quer que eu mostre esse cenário agora?"
+      },
+      {
+        "pergunta": "A Sigma está oferecendo um piloto de 60 dias sem custo. Por que eu deveria comprometer orçamento agora?",
+        "quem": "Pessoa D",
+        "resposta_sugerida": "Piloto isolado não migra dado real nem valida integração com seu sistema de qualidade. Pergunte à Sigma o que acontece com customizações e dados ao fim dos 60 dias. Nosso cronograma de 18 meses começa com um diagnóstico — que é o equivalente funcional de um piloto, mas dentro do projeto real."
+      },
+      {
+        "pergunta": "Vocês podem fazer 20% de desconto?",
+        "quem": "Pessoa D",
+        "resposta_sugerida": "O desconto máximo que consigo autorizar aqui é 12%. Mais do que isso precisaria de aprovação que não temos para hoje. O que posso oferecer no lugar é [condição de pagamento mais flexível ou escopo faseado] — qual dos dois resolve melhor para vocês?"
+      }
+    ],
+    "risco_desconto": {
+      "probabilidade": "alta",
+      "justificativa": "A Pessoa D já pediu 20% na reunião anterior e costuma fazer três rodadas. A Pessoa B tem pressão orçamentária real de R$ 300 mil acima do limite aprovado, o que cria justificativa legítima para pressionar preço.",
+      "como_defender": "Ancore o desconto no teto de 12% desde o início e enquadre qualquer concessão adicional como mudança de escopo, não de preço. Use o cenário faseado de R$ 1,5 mi como alternativa ao desconto — ele resolve o problema orçamentário da Pessoa B sem cortar margem."
+    },
+    "pontos_fortes": [
+      "Pagamento atrelado a 6 marcos de entrega reduz o risco financeiro percebido e é argumento direto contra a objeção de risco da Pessoa B.",
+      "Rastreabilidade de lote nativa é diferencial concreto para fornecedores automotivos — conecta diretamente à pressão de auditoria de qualidade que o setor enfrenta.",
+      "Histórico real com a Andrade (módulo fiscal em Sorocaba) comprova conhecimento do ambiente — se o atraso for endereçado, isso vira familiaridade, não risco."
+    ],
+    "faltou_informacao": [
+      "Qual foi a causa documentada do atraso de Sorocaba em 2023 e quais mudanças de processo foram adotadas desde então — essencial para a resposta à Pessoa B.",
+      "Se existe cláusula de SLA de implantação com penalidade contratual disponível para oferecer.",
+      "Se o escalonamento de escopo (Joinville + Caxias do Sul no primeiro contrato, Sorocaba depois) é comercial e operacionalmente viável para a Nuvia.",
+      "Como as 9 customizações críticas listadas pela Pessoa C serão resolvidas — nativo, configuração ou fora do escopo.",
+      "Se existe caso de cliente metalúrgico-automotivo com resultado de redução de estoque auditado para substituir a premissa de 8% contestada."
+    ]
+  }
+}

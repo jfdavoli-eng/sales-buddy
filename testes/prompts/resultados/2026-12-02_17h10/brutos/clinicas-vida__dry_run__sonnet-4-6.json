@@ -1,0 +1,73 @@
+{
+  "modelo": "claude-sonnet-4-6",
+  "status": "ok",
+  "ms": 41309,
+  "tokens_entrada": 4690,
+  "tokens_saida": 1866,
+  "custo_usd": 0.04206,
+  "resposta": {
+    "resumo": "O material é uma apresentação institucional genérica entregue numa reunião de diagnóstico — momento errado para pitch de produto e preço. O risco central é a Pessoa A, ainda sem urgência definida, ver o custo antes de enxergar valor, e a reunião virar negociação antes do problema estar mapeado.",
+    "ajustes_prioritarios": [
+      "Retirar a tabela de preços do material antes da reunião: diagnóstico não é fechamento.",
+      "Substituir 'plataforma que mais cresce no Brasil' por evidência concreta que sustente a afirmação.",
+      "Trocar '40% de redução de faltas' por caso nomeado com clínica de diagnóstico por imagem, se existir.",
+      "Adicionar perguntas de diagnóstico ao roteiro: o objetivo da reunião é entender, não apresentar."
+    ],
+    "pontos_fracos": [
+      {
+        "ponto": "Preço exposto antes de qualquer diagnóstico — seção 'Preço' do material.",
+        "por_que": "A Pessoa A ainda não sabe sua taxa de faltas e não tem urgência. Ver R$ 1.250/mês × 12 unidades + R$ 3.000 de implantação por unidade antes de entender o problema direciona a conversa para custo, não para dor.",
+        "como_reforcar": "Remover a tabela de preços deste deck. Preço entra só quando o problema tiver dimensão — e esse mapeamento é exatamente o objetivo desta reunião."
+      },
+      {
+        "ponto": "'Reduzem as faltas em até 40% já no primeiro mês' — seção 'Resultados' — afirmado sem prova.",
+        "por_que": "A Pessoa A é Diretor de Operações: vai pedir a fonte. 'Até 40%' é teto, não média, e 'já no primeiro mês' parece promessa agressiva. Sem caso nomeado ou metodologia, a afirmação enfraquece a credibilidade em vez de construí-la.",
+        "como_reforcar": "Substituir pelo resultado de um cliente real com perfil similar — clínica de diagnóstico por imagem, se houver — com número auditável e prazo real. Se o caso não existir, trocar por faixa média com tamanho de rede comparable."
+      },
+      {
+        "ponto": "'Plataforma que mais cresce no Brasil' — seção 'Quem somos' — sem base apresentada.",
+        "por_que": "Afirmação de liderança sem fonte é ruído em reunião com Diretor de Operações. Se ele perguntar 'com base em quê?', não há resposta no material.",
+        "como_reforcar": "Remover a superlativa ou ancorar em dado verificável: número de clínicas ativas, volume de agendamentos processados, período de crescimento. O que o contexto não informa, não inclua."
+      },
+      {
+        "ponto": "Material ignora o objetivo da reunião: diagnóstico, não apresentação de produto.",
+        "por_que": "A Pessoa A já disse que não sabe a taxa de faltas. A Pessoa B apoia, mas ainda não tem dados para defender o projeto internamente. Chegar só com pitch institucional desperdiça a reunião e deixa ambos sem munição para próximo passo.",
+        "como_reforcar": "Preparar 3 a 4 perguntas de diagnóstico para conduzir a reunião: volume de agendamentos por unidade, taxa de falta estimada, processo atual de confirmação, quem sofre mais com a falta — médico, paciente ou recepção."
+      }
+    ],
+    "questionamentos_esperados": [
+      {
+        "pergunta": "Vocês têm clientes que são redes de diagnóstico por imagem, como a gente?",
+        "quem": "Pessoa A",
+        "resposta_sugerida": "Confirme internamente antes da reunião se há um cliente nomeado nesse segmento que você possa citar. Se houver, leve o caso. Se não houver, responda com o que tem: 'Atendemos redes multiclínicas com perfil parecido — posso detalhar um caso após hoje, quando entender melhor o seu processo.'"
+      },
+      {
+        "pergunta": "Esse valor é por unidade mesmo? Então pra nós seriam R$ 15.000 por mês fora a implantação?",
+        "quem": "Pessoa A",
+        "resposta_sugerida": "Não entre na matemática agora. Responda: 'O modelo é por unidade, sim. O que faz sentido calcular juntos hoje é quanto custa uma falta pra vocês — aí a conta fica mais clara.' Redirecione para diagnóstico."
+      },
+      {
+        "pergunta": "O que vocês precisam da gente nessa reunião hoje?",
+        "quem": "Qualquer participante",
+        "resposta_sugerida": "Seja direto: 'Queremos entender o processo de vocês antes de qualquer proposta. Como funciona o agendamento hoje nas 12 unidades? Quem confirma a consulta e quando?' Conduza, não apresente."
+      }
+    ],
+    "risco_desconto": {
+      "probabilidade": "alta",
+      "justificativa": "O preço está visível antes do valor ser estabelecido. Com 12 unidades, o cliente já pode calcular R$ 180.000/ano em mensalidades mais R$ 36.000 de implantação — e negociar de entrada sem ter entendido o retorno.",
+      "como_defender": "Não discuta preço nesta reunião. Se pressionado, diga que a proposta comercial vem depois do diagnóstico. O argumento de valor só funciona quando a taxa de faltas estiver dimensionada — sem esse número, qualquer desconto concedido agora é gratuito."
+    },
+    "pontos_fortes": [
+      "Proposta de valor simples e direta: 'acabar com as faltas' é uma dor real que a Pessoa A já confirmou por telefone.",
+      "Confirmação por WhatsApp é funcionalidade concreta, não abstrata — fácil de demonstrar e de a Pessoa B visualizar no dia a dia.",
+      "Painel de faltas por médico é diferencial operacional relevante para Diretor de Operações que ainda não tem visibilidade do problema."
+    ],
+    "faltou_informacao": [
+      "Existência de cliente nomeado no segmento de diagnóstico por imagem para usar como referência na reunião.",
+      "Base do dado '40% de redução de faltas': metodologia, percentual médio real e prazo típico observado.",
+      "Base da afirmação 'plataforma que mais cresce no Brasil': métrica, fonte e período.",
+      "Condições comerciais disponíveis para redes: desconto por volume de unidades, isenção ou desconto de implantação, flexibilidade no prazo mínimo de contrato.",
+      "Quem, além da Pessoa A e Pessoa B, participa da decisão de aprovação orçamentária na Rede Clínicas Vida."
+    ]
+  }
+}

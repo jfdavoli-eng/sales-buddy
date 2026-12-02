@@ -1,0 +1,72 @@
+{
+  "modelo": "claude-sonnet-4-6",
+  "status": "ok",
+  "ms": 46211,
+  "tokens_entrada": 5129,
+  "tokens_saida": 2087,
+  "custo_usd": 0.046692,
+  "resposta": {
+    "resumo": "A proposta chega a uma reunião de fechamento com concorrente 20% mais barata na mesa e dois incidentes documentados em 2026. O material não responde a nenhuma das duas ameaças: não justifica o preço premium nem endereça as quedas. A Pessoa B vai usar isso para forçar paridade com a FleetPro. O CEO, neutro e orientado a preço, não tem razão clara para resistir.",
+    "ajustes_prioritarios": [
+      "Seção 3: acrescente linha comparando custo total TrackLog vs. FleetPro já considerando o painel de combustível como economia mensurável.",
+      "Seção 4: inclua resposta direta aos dois incidentes de 2026 — plano de ação já executado ou garantia contratual de crédito em caso de recorrência.",
+      "Seção 2: quantifique o valor do painel de combustível em reais por mês ou por rota, não deixe como feature genérica.",
+      "Adicione uma seção de 'por que renovar agora': argumento de continuidade operacional e custo de migração, direcionado ao CEO."
+    ],
+    "pontos_fracos": [
+      {
+        "ponto": "A proposta ignora completamente a oferta da FleetPro 20% abaixo — seção 3.",
+        "por_que": "A Pessoa B já encaminhou a proposta concorrente por e-mail em 18/11 e pediu explicitamente paridade de preço. Chegar sem responder a isso sinaliza que o vendedor não tem argumento — e dá à Pessoa B autoridade de pautar toda a reunião com o diferencial de preço.",
+        "como_reforcar": "Na seção 3, construa um comparativo explícito: preço FleetPro vs. TrackLog incluindo o valor estimado da economia de combustível gerada pelo painel, tornando o custo líquido efetivo próximo ou inferior ao concorrente."
+      },
+      {
+        "ponto": "Os dois incidentes de indisponibilidade em 2026 não são mencionados — seção 4.",
+        "por_que": "A Pessoa A já reclamou das quedas na revisão de outubro. A Pessoa B, resistente e focada em custo, vai usá-las para desqualificar o SLA de 99,5% prometido — especialmente porque dois incidentes somando 9 horas já violam esse SLA em termos perceptivos.",
+        "como_reforcar": "Na seção 4, reconheça os incidentes, descreva o que foi corrigido e proponha uma garantia contratual concreta — crédito em fatura ou extensão de vigência — em caso de recorrência."
+      },
+      {
+        "ponto": "O painel de combustível é apresentado como feature, não como valor financeiro — seção 2.",
+        "por_que": "Para o CEO, que decidirá por preço segundo a Pessoa A, e para a Pessoa B, gerente financeira, 'novidade sem custo adicional' não move agulha. Diesel é o maior custo variável do setor. Sem número, é folclore.",
+        "como_reforcar": "Estime a economia mensal por veículo com base em benchmarks do setor ou dados reais da Rota Sul, se disponíveis. Transforme o painel em argumento de ROI com cálculo visível na proposta."
+      },
+      {
+        "ponto": "Não há argumento sobre custo e risco de migração — ausente no material.",
+        "por_que": "O CEO está neutro e orientado a preço. Sem um argumento de continuidade — retraining de motoristas, integração de sistemas, risco operacional na transição — a decisão vira puramente matemática, terreno favorável à FleetPro.",
+        "como_reforcar": "Adicione uma seção curta estimando o custo de migração para o cliente: tempo de integração, retreinamento dos motoristas no novo app, risco de indisponibilidade na transição. Isso reequilibra a comparação de preço."
+      }
+    ],
+    "questionamentos_esperados": [
+      {
+        "pergunta": "A FleetPro oferece os mesmos módulos por 20% menos. Por que eu pagaria mais?",
+        "quem": "Pessoa B",
+        "resposta_sugerida": "O preço por veículo é diferente, mas o custo total não é. O painel de combustível pode gerar economia de X reais por veículo por mês — isso reduz o custo líquido do contrato. Além disso, migração tem custo operacional real: retreinamento, integração, risco de downtime na transição."
+      },
+      {
+        "pergunta": "Vocês tiveram duas quedas esse ano. Por que eu deveria confiar no SLA de 99,5%?",
+        "quem": "Pessoa B",
+        "resposta_sugerida": "É uma pergunta justa. Posso detalhar o que foi corrigido após cada incidente e, se necessário, incluir uma cláusula de crédito em fatura caso o SLA não seja atingido em qualquer mês. Isso coloca o risco do nosso lado, não do seu."
+      },
+      {
+        "pergunta": "E se a gente renovar por 1 ano enquanto avalia as duas opções com calma?",
+        "quem": "Pessoa C",
+        "resposta_sugerida": "Renovação de 1 ano sai a R$ 140 por veículo. O contrato de 3 anos trava R$ 133 e protege contra reajuste IPCA por todo o período. A diferença acumulada em 3 anos é R$ 95.760 — vale comparar com o que a FleetPro cobraria após o primeiro ano de preço promocional."
+      }
+    ],
+    "risco_desconto": {
+      "probabilidade": "alta",
+      "justificativa": "A Pessoa B já pediu paridade com a FleetPro formalmente por e-mail. O CEO decide por preço se não houver argumento forte. O vendedor chega sem ROI quantificado e com dois incidentes não endereçados.",
+      "como_defender": "Não conceda em preço antes de apresentar o custo líquido com economia de combustível. Se pressionado, o desconto máximo autorizado é 8% na opção de 3 anos — chegaria a R$ 122,36 por veículo. Ofereça primeiro a cláusula de SLA com crédito em fatura como concessão de valor, antes de qualquer redução de preço."
+    },
+    "pontos_fortes": [
+      "Três anos de relação estabelecida com a operação e elogio documentado ao aplicativo do motorista pela Pessoa A — reduz risco percebido de continuidade.",
+      "O painel de combustível é diferencial real em um setor onde diesel é o maior custo variável — potencial de ROI alto, se quantificado.",
+      "A opção de 3 anos com trava de IPCA protege o cliente de reajustes futuros — argumento financeiro concreto para o CEO se apresentado com comparativo de inflação projetada."
+    ],
+    "faltou_informacao": [
+      "Quem é a Pessoa A — cargo, posição em relação ao projeto e se estará na reunião de 02/12. Aparece na linha do tempo mas não está cadastrada como participante da oportunidade.",
+      "Dados reais de economia gerada pelo painel de combustível na frota da Rota Sul ou benchmark auditado do setor para quantificar o ROI.",
+      "Escopo exato da proposta FleetPro: módulos incluídos, SLA, condições de reajuste após o primeiro ano e custo de implantação — sem isso, qualquer comparativo de preço pode ser derrubado pela Pessoa B.",
+      "O que foi corrigido após os dois incidentes de 2026 — sem essa informação, não é possível construir resposta crível sobre confiabilidade do SLA."
+    ]
+  }
+}

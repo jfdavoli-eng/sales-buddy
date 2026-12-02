@@ -1,0 +1,109 @@
+{
+  "modelo": "claude-sonnet-4-6",
+  "status": "ok",
+  "ms": 69069,
+  "tokens_entrada": 5128,
+  "tokens_saida": 3109,
+  "custo_usd": 0.062019,
+  "resposta": {
+    "leitura_da_sala": "Pessoa C decide, mas chega sem base técnica — vai pesar o que ouvir na sala. Pessoa B já fez o trabalho sujo: trouxe a FleetPro e está pedindo igualdade de preço. Pessoa A apoia, mas precisa de munição para defender internamente sem parecer que ignorou o custo. O risco central é o CEO encerrar a reunião pedindo uma contraproposta de preço que a TrackLog não pode dar.",
+    "abertura_sugerida": "Obrigado pela disponibilidade. Três anos é tempo suficiente para a gente falar com números, não com promessas — então quero começar mostrando o que a plataforma gerou para a operação de vocês em 2026, antes de entrarmos na proposta.",
+    "personas": [
+      {
+        "nome": "Pessoa A",
+        "postura": "Chega querendo que a renovação aconteça, mas pressionado — sabe que o CEO está aberto ao preço da concorrente e precisa provar que o custo maior tem retorno.",
+        "voz": "Fala com propriedade operacional, usa exemplos do dia a dia da frota, tende a completar a fala do vendedor quando está confortável. Sob pressão, fica mais comedido, não confronta o CEO diretamente.",
+        "o_que_busca": "Validação pública de que o TrackLog entrega resultado — para sair da reunião com o CEO convencido, não só para renovar o contrato.",
+        "objecoes": [
+          {
+            "fala": "Eu defenderei a ferramenta, mas preciso de algo concreto para levar. Que número eu uso quando me perguntarem quanto economizamos de combustível?",
+            "por_tras": "Precisa de um argumento defensável para o CEO, não de uma promessa do vendedor.",
+            "resposta": "Abra o painel de custo por rota ao vivo e mostre o dado real da frota deles. Se não tiver o número consolidado preparado, assuma isso na sala e agende envio em 24h — não invente."
+          },
+          {
+            "fala": "As duas quedas do ano passado vão aparecer nessa conversa. Como vocês garantem que não repete?",
+            "por_tras": "Precisa de uma resposta que ele possa repetir para o CEO sem parecer ingênuo.",
+            "resposta": "Reconheça os dois incidentes, informe o tempo total (9h em 12 meses) e o que foi corrigido. Não prometa SLA acima de 99,5% — isso está fora das restrições comerciais."
+          }
+        ],
+        "sinais": "Se Pessoa A começar a concordar com as objeções de Pessoa B em vez de contra-argumentar, perdeu a confiança de que a renovação vai passar. Se fizer perguntas abertas para o CEO, ainda está construindo o caso."
+      },
+      {
+        "nome": "Pessoa B",
+        "postura": "Chega com a proposta da FleetPro na manga e com a sensação de que fez o dever de casa — trouxe alternativa, pediu igualdade de preço e não foi atendida. Está impaciente.",
+        "voz": "Direta, usa números, corta argumento qualitativo com 'mas quanto isso representa em reais'. Não é hostil com o vendedor, é hostil com o custo. Tom de quem já esperou resposta e não recebeu.",
+        "o_que_busca": "Redução de custo que ela possa documentar. Se não conseguir o preço, quer pelo menos uma concessão visível para justificar a renovação internamente.",
+        "objecoes": [
+          {
+            "fala": "A FleetPro oferece os mesmos módulos por 20% a menos. Por que eu aprovaria renovar pagando mais?",
+            "por_tras": "Precisa de uma justificativa para o custo diferencial que proteja a decisão dela — não quer ser responsabilizada por ter pago mais sem motivo.",
+            "resposta": "Não desconte além do autorizado. Mostre o diferencial concreto (3 anos de dados da frota, painel de combustível já configurado, curva de aprendizado já vencida) e quantifique o custo de migração se possível."
+          },
+          {
+            "fala": "Vocês tiveram duas quedas esse ano. Isso não entra no cálculo?",
+            "por_tras": "Quer usar os incidentes como argumento de risco para pressionar concessão de preço ou SLA.",
+            "resposta": "Reconheça sem minimizar. Informe a disponibilidade real no período e o SLA contratual (99,5%). Não ofereça SLA maior — isso viola as restrições comerciais."
+          },
+          {
+            "fala": "Qual o desconto máximo que vocês conseguem dar? Preciso de um número para fechar.",
+            "por_tras": "Quer ancorar a negociação em preço puro antes de qualquer argumento de valor.",
+            "resposta": "Responda com a opção de 3 anos: 5% de desconto já aplicado na proposta, chegando a R$ 133/veículo/mês. Não antecipe o teto de 8% — use-o só se a reunião travar."
+          }
+        ],
+        "sinais": "Se Pessoa B anotar algo durante a apresentação de valor, está processando. Se ficar com os braços cruzados e olhar para o CEO a cada argumento, está tentando usar o CEO como árbitro — não responda a ela, responda ao CEO."
+      },
+      {
+        "nome": "Pessoa C",
+        "postura": "Chega neutro e com pouco contexto operacional — vai observar a dinâmica entre Pessoa A e Pessoa B antes de posicionar.",
+        "voz": "Fala pouco no início, faz perguntas curtas e diretas quando decide se engajar. Não tolera impasse — se a reunião travar, vai pedir que mandem proposta por e-mail e encerrar.",
+        "o_que_busca": "Uma decisão limpa: renovar com argumento defensável ou abrir concorrência sem conflito interno. Não quer ser o vilão nem o ingênuo.",
+        "objecoes": [
+          {
+            "fala": "Se a diferença de preço é de 20%, o que exatamente eu estaria perdendo ao trocar?",
+            "por_tras": "Quer que alguém coloque o risco de migração em termos que ele entenda — não técnicos, mas de continuidade operacional e custo real.",
+            "resposta": "Responda em risco operacional: histórico de 3 anos na plataforma, motoristas já treinados, dados de rota acumulados. Se tiver estimativa de custo de migração, use — se não tiver, não invente."
+          },
+          {
+            "fala": "Qual a garantia de que as quedas não voltam a acontecer?",
+            "por_tras": "Quer uma resposta que minimize o risco político de assinar a renovação depois de dois incidentes.",
+            "resposta": "Apresente o SLA contratual de 99,5% e o que foi feito após os incidentes. Não prometa disponibilidade maior — mantenha o teto do contrato."
+          }
+        ],
+        "sinais": "Se Pessoa C começar a fazer perguntas técnicas ou operacionais, está considerando seriamente a renovação. Se pedir comparativo escrito com a FleetPro para decidir depois, a reunião terminou sem decisão — risco alto de perder para concorrência."
+      }
+    ],
+    "dinamica": [
+      {
+        "momento": "Abertura — primeiros 5 minutos.",
+        "o_que_acontece": "Pessoa B vai tentar pautar a reunião em preço antes de qualquer apresentação. Pode dizer algo como 'antes de começar, já sabemos qual é a proposta — a questão é o valor'.",
+        "como_conduzir": "Não recue. Responda com calma: 'Exatamente por isso quero começar pelos números da operação — assim a comparação fica mais justa'. Mantenha o controle da pauta."
+      },
+      {
+        "momento": "Durante a apresentação de valor — quando o vendedor citar resultados da plataforma.",
+        "o_que_acontece": "Pessoa A vai confirmar e complementar com exemplos próprios. Pessoa B vai aguardar e logo converter para custo ('mas quanto isso representa versus o que pagamos?'). Pessoa C vai observar quem tem razão.",
+        "como_conduzir": "Deixe Pessoa A falar — é o depoimento mais valioso da sala. Quando Pessoa B converter para custo, tenha o dado de custo por rota pronto para responder com número, não com argumento."
+      },
+      {
+        "momento": "Momento de pressão — quando Pessoa B apresentar ou referenciar a proposta da FleetPro.",
+        "o_que_acontece": "Pessoa B vai olhar para Pessoa C ao mencionar o preço da concorrente. Pessoa A pode ficar em silêncio esperando o vendedor responder. O CEO vai esperar a resposta do vendedor antes de reagir.",
+        "como_conduzir": "Responda diretamente ao CEO, não a Pessoa B. Reconheça a diferença de preço sem minimizar e apresente o diferencial de continuidade. Não ofereça desconto espontaneamente neste momento."
+      },
+      {
+        "momento": "Final da reunião — quando Pessoa C for posicionar.",
+        "o_que_acontece": "Se a reunião foi equilibrada, Pessoa C vai pedir uma concessão simbólica para fechar. Se Pessoa B dominou, vai pedir para mandar comparativo por e-mail — sinal de saída sem decisão.",
+        "como_conduzir": "Se Pessoa C pedir o comparativo, proponha fechar o contrato de 3 anos na reunião com o desconto já apresentado e ofereça o comparativo como suporte — não como pré-condição."
+      }
+    ],
+    "risco_de_descarrilamento": {
+      "gatilho": "Pessoa C perguntar diretamente se a TrackLog consegue igualar o preço da FleetPro.",
+      "como_evitar": "Prepare a resposta antes da reunião: o desconto máximo para 3 anos é definido internamente — confirme o teto exato com sua liderança antes de entrar na sala. Nunca diga que não pode dar desconto; diga qual desconto está autorizado a oferecer e por quê o contrato de 3 anos é a condição."
+    },
+    "faltou_informacao": [
+      "Dados quantificados de economia de combustível ou resultado operacional gerado para a Rota Sul — sem isso, o argumento de valor fica qualitativo demais para o CEO e para a Gerente Financeira.",
+      "Estimativa do custo de migração para a FleetPro (treinamento, reconfiguração, perda de histórico) — seria o argumento mais forte contra a troca por preço.",
+      "O que foi feito tecnicamente após os dois incidentes de indisponibilidade em 2026 — sem isso, não há resposta defensável à pergunta sobre garantia de continuidade.",
+      "Confirmação do teto exato de desconto autorizado para esta renovação: o contexto informa 8% para 3 anos, mas a proposta já apresenta 5% (R$ 133/veículo). Confirme com a liderança se os 8% (chegando a R$ 128,80/veículo) estão disponíveis como carta na manga antes da reunião.",
+      "Painel de custo de combustível por rota: o módulo é listado como novidade sem custo adicional no primeiro ano — confirme o que acontece no segundo e terceiro anos do contrato de 3 anos antes de ser perguntado na sala."
+    ]
+  }
+}

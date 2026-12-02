@@ -59,14 +59,15 @@ O texto de cada prompt e a montagem da mensagem ficam em `lib/ai/prompts/` (`abo
 | --- | --- |
 | `MODEL` | Modelo usado por todas as rotas. Na V1.0: `claude-sonnet-4-6` |
 | `supabaseFromRequest` | Cria o acesso ao banco com o login do vendedor, para o RLS valer |
-| `carregarContexto` | Busca no banco a oportunidade, as personas, os 15 eventos mais recentes (D10) e o contexto global de produto |
-| `montarContexto` | Transforma esses dados no texto enviado à IA. Separada da busca para os testes usarem a mesma formatação com dados fictícios |
+| `carregarContexto` | Busca no banco a oportunidade, as pessoas, os 15 eventos mais recentes (D10) e o contexto global de produto |
+| `montarContexto` | Transforma esses dados no texto enviado à IA, com cada pessoa como avatar (lista fechada de campos) e todos os nomes trocados pelos rótulos. Separada da busca para os testes usarem a mesma formatação |
+| `lib/ai/pseudonimo.ts` | Troca nomes por rótulos antes da IA e rótulos por nomes na tela (usado também pelo histórico em `AiHistory.tsx`) |
 | `carregarPdf` | Baixa o PDF do armazenamento (limite de 10 MB) |
 | `chamarModelo` | Chama a Anthropic com o modelo escolhido e devolve texto, motivo de parada e tokens usados |
 | `gerarJson` | Usa `chamarModelo` com o modelo do app e devolve a resposta em JSON |
 | `salvarOutput` | Grava o resultado em `ai_outputs`, ligado ou não a um evento |
 
-Atenção: a busca lê todas as colunas de oportunidades e personas (`select('*')`). Uma coluna nova passa a ir para a IA automaticamente. Isso inclui hoje nome, e-mail e LinkedIn das personas, e muda na semana 2 da V2 (LGPD).
+Atenção: a oportunidade é lida com todas as colunas (`select('*')`), então uma coluna nova de oportunidade vai para a IA automaticamente. As pessoas, não: só os campos do avatar listados em `avatarParaTexto` chegam à IA. Nome, e-mail e LinkedIn nunca vão. Os prompts usam regras comuns sobre pessoas em `lib/ai/prompts/pessoas.ts`.
 
 ## Banco de dados (Supabase)
 
@@ -75,7 +76,7 @@ Atenção: a busca lê todas as colunas de oportunidades e personas (`select('*'
 | `organizations` | A empresa do usuário e o contexto global de produto (`product_context`) |
 | `profiles` | O usuário, sua organização e papel (vendedor ou gestor) |
 | `opportunities` | Os deals |
-| `personas` | As pessoas de cada deal |
+| `personas` | As pessoas de cada deal: contato (nome, cargo, e-mail, LinkedIn) e avatar (rótulo fixo, papel na decisão, posição no projeto, prioridades, objeções, notas) |
 | `documents` | Os arquivos enviados (o arquivo em si fica no armazenamento `documents`) |
 | `events` | A linha do tempo de cada deal |
 | `event_personas` | Quem participou de cada evento |
