@@ -297,8 +297,8 @@ export default function MockingMeetingPanel({
       <section className="rounded-xl border border-gray-200 bg-white p-5">
         <h3 className="text-base font-semibold text-gray-900">Mocking Meeting</h3>
         <p className="mt-1 text-sm text-gray-500">
-          A IA simula como cada pessoa vai se comportar na reunião e como a sala
-          funciona quando elas estão juntas.
+          A IA simula como cada participante tende a reagir, pelo papel e pela posição
+          no projeto, e como a sala funciona com todos juntos.
         </p>
 
         {personas.length === 0 ? (
