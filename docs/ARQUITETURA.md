@@ -35,11 +35,11 @@ A chave da Anthropic existe só no servidor. O navegador nunca a vê.
 | Aba | Componentes |
 | --- | --- |
 | Contexto | `ContextoTab.tsx` — campos do deal, financeiros, experiência pessoal, estratégia por indústria |
-| Cadastros | `CadastrosTab.tsx`, que reúne `PersonasTab.tsx` e `DocumentosTab.tsx` |
+| Cadastros | `CadastrosTab.tsx`, que reúne `PersonasTab.tsx` (pessoas: avatar e contato, criadas e editadas em `FormularioPessoa.tsx`) e `DocumentosTab.tsx` |
 | Eventos | `EventosTab.tsx` — linha do tempo do deal |
 | Inteligência | `InteligenciaHub.tsx`, com `AbordagemPanel.tsx`, `DryRunPanel.tsx`, `MockingMeetingPanel.tsx` e o histórico `AiHistory.tsx` |
 
-Componente compartilhado: `NovaPersonaRapida.tsx`, o cadastro rápido de persona usado em Eventos, Mocking e Dry Run (D8).
+Componentes compartilhados: `FormularioPessoa.tsx`, o formulário de pessoa (avatar, contato, sugestão pela IA e papéis prontos), e `NovaPersonaRapida.tsx`, que o usa em versão compacta em Eventos, Mocking e Dry Run (D8). Papéis prontos, posições e o nome de exibição ficam em `lib/pessoas.ts`.
 
 ## Rotas de IA
 
@@ -50,6 +50,7 @@ Todas em `app/api/`, com limite de 300 segundos por chamada, o máximo do plano 
 | `/api/abordagem` | Abordagem e Próximos Passos (D3) | `abordagem` | padrão de 4.000 tokens |
 | `/api/dry-run` | Dry Run de um material em PDF | `dryrun` | 8.000 tokens |
 | `/api/mocking-meeting` | Mocking Meeting | `mocking` | 8.000 tokens |
+| `/api/sugerir-avatar` | Sugestão dos campos do avatar a partir de uma frase ou de um perfil colado. Não grava nada | — | 1.000 tokens |
 
 O texto de cada prompt e a montagem da mensagem ficam em `lib/ai/prompts/` (`abordagem.ts`, `dry-run.ts` e `mocking-meeting.ts`). As rotas e os testes de regressão usam os mesmos arquivos.
 

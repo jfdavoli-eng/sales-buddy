@@ -15,6 +15,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { createClient } from '@/lib/supabase-client'
 import NovaPersonaRapida from './NovaPersonaRapida'
+import { nomeExibicao } from '@/lib/pessoas'
 import {
   useHistoricoIA,
   NavegacaoVersoes,
@@ -36,7 +37,9 @@ type Reuniao = {
 }
 
 function rotularPersona(p: any, i: number): string {
-  return p.name ?? p.nome ?? p.full_name ?? p.contact_name ?? `Persona ${i + 1}`
+  // Nome do contato, ou rótulo e cargo quando a pessoa não tem nome (avatar).
+  void i
+  return nomeExibicao(p)
 }
 
 /**
@@ -45,10 +48,10 @@ function rotularPersona(p: any, i: number): string {
  * caricatura, não simulação.
  */
 function temPerfil(p: any): boolean {
-  // Só cargo e experiência pessoal contam. O perfil de influência sempre vem
-  // preenchido (padrão "neutro"), então contá-lo tornava o alerta inútil.
-  return Boolean(
-    String(p.job_title ?? '').trim() || String(p.personal_experience ?? '').trim()
+  // Contam os campos do avatar que o vendedor preenche. A posição no projeto
+  // sempre vem preenchida (padrão "neutro"), então contá-la tornaria o alerta inútil.
+  return ['job_title', 'decision_role', 'role_priorities', 'raised_objections', 'personal_experience'].some(
+    (c) => String(p[c] ?? '').trim()
   )
 }
 
@@ -186,8 +189,8 @@ export default function MockingMeetingPanel({
     },
     {
       ok: semPerfil.length === 0,
-      bom: 'Todas as personas têm perfil registrado',
-      falta: `Sem perfil: ${semPerfil.map((p) => p.rotulo).join(', ')} — simular quem só tem nome vira caricatura`,
+      bom: 'Todas as pessoas têm avatar preenchido',
+      falta: `Sem avatar: ${semPerfil.map((p) => p.rotulo).join(', ')} — simular quem só tem nome vira caricatura`,
     },
     {
       ok: totalEventos > 0,

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createClient } from '@/lib/supabase-client'
+import { nomeExibicao } from '@/lib/pessoas'
 
 type Persona = {
   id: string
@@ -127,15 +128,15 @@ export default function DocumentosTab({ opportunityId }: Props) {
       // seletor "Associar a" ficava sempre vazio.
       const { data: personaRows } = await supabase
         .from('personas')
-        .select('id, full_name')
+        .select('id, full_name, rotulo, job_title')
         .eq('opportunity_id', opportunityId)
-        .order('full_name')
+        .order('rotulo')
 
       if (active) {
         setPersonas(
-          (personaRows ?? []).map((p: { id: string; full_name: string }) => ({
+          (personaRows ?? []).map((p: { id: string; full_name: string | null; rotulo: string; job_title: string | null }) => ({
             id: p.id,
-            name: p.full_name,
+            name: nomeExibicao(p),
           }))
         )
       }

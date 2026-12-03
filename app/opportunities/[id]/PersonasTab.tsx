@@ -1,184 +1,94 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+/**
+ * app/opportunities/[id]/PersonasTab.tsx
+ *
+ * As pessoas do deal. Cada uma tem duas partes (LGPD, decisões de 19/11 e
+ * 02/12/2026): o avatar, que a IA usa, e o contato, que fica só com o vendedor.
+ * Criar e editar usam o mesmo formulário (FormularioPessoa).
+ */
+
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { createClient } from '@/lib/supabase-client'
-
-export type Persona = {
-  id: string
-  opportunity_id: string
-  full_name: string
-  job_title: string | null
-  email: string | null
-  linkedin_url: string | null
-  influence_profile: string
-  personal_experience: string | null
-  created_at: string
-}
-
-const PROFILES = [
-  { key: 'promotor', label: 'Promotor', badge: 'bg-[#EAF3DE] text-[#27500A]', active: 'bg-[#EAF3DE] text-[#27500A] border-[#C0DD97]', avatar: 'bg-[#EAF3DE] text-[#27500A]' },
-  { key: 'neutro', label: 'Neutro', badge: 'bg-[#F1EFE8] text-[#444441]', active: 'bg-[#F1EFE8] text-[#444441] border-[#B4B2A9]', avatar: 'bg-[#F1EFE8] text-[#444441]' },
-  { key: 'detrator', label: 'Detrator', badge: 'bg-[#FCEBEB] text-[#791F1F]', active: 'bg-[#FCEBEB] text-[#791F1F] border-[#F7C1C1]', avatar: 'bg-[#FCEBEB] text-[#791F1F]' },
-]
-
-function profileOf(key: string) {
-  return PROFILES.find(p => p.key === key) || PROFILES[1]
-}
-
-function initialsOf(name: string) {
-  return name.split(' ').filter(Boolean).map(n => n[0]).slice(0, 2).join('').toUpperCase()
-}
+import { iniciais, nomeExibicao, posicaoDe, ROTULO_PAPEL } from '@/lib/pessoas'
+import FormularioPessoa, { type Pessoa } from './FormularioPessoa'
 
 export default function PersonasTab({ opportunityId }: { opportunityId: string }) {
-  const supabase = createClient()
+  const supabase = useMemo(() => createClient(), [])
 
-  const [personas, setPersonas] = useState<Persona[]>([])
-  const [loading, setLoading] = useState(true)
-  const [selected, setSelected] = useState<Persona | null>(null)
-  const [showForm, setShowForm] = useState(false)
-  const [toast, setToast] = useState('')
+  const [pessoas, setPessoas] = useState<Pessoa[]>([])
+  const [carregando, setCarregando] = useState(true)
+  const [criando, setCriando] = useState(false)
+  const [selecionada, setSelecionada] = useState<Pessoa | null>(null)
+  const [aviso, setAviso] = useState('')
 
-  const [fName, setFName] = useState('')
-  const [fTitle, setFTitle] = useState('')
-  const [fEmail, setFEmail] = useState('')
-  const [fLinkedin, setFLinkedin] = useState('')
-  const [fProfile, setFProfile] = useState('neutro')
-  const [fExperience, setFExperience] = useState('')
-  const [saving, setSaving] = useState(false)
-  const [formError, setFormError] = useState('')
-
-  const [editExperience, setEditExperience] = useState('')
-  const [editingExp, setEditingExp] = useState(false)
-
-  useEffect(() => { loadPersonas() }, [opportunityId])
-
-  async function loadPersonas() {
+  const carregar = useCallback(async () => {
     const { data } = await supabase
       .from('personas')
       .select('*')
       .eq('opportunity_id', opportunityId)
       .order('created_at', { ascending: true })
-    setPersonas(data || [])
-    setLoading(false)
+    setPessoas((data as Pessoa[]) ?? [])
+    setCarregando(false)
+  }, [supabase, opportunityId])
+
+  useEffect(() => {
+    carregar()
+  }, [carregar])
+
+  function avisar(msg: string) {
+    setAviso(msg)
+    setTimeout(() => setAviso(''), 2000)
   }
 
-  function flash(msg: string) {
-    setToast(msg)
-    setTimeout(() => setToast(''), 2000)
-  }
-
-  function resetForm() {
-    setFName(''); setFTitle(''); setFEmail(''); setFLinkedin('')
-    setFProfile('neutro'); setFExperience(''); setFormError('')
-  }
-
-  async function handleCreate() {
-    if (!fName.trim()) { setFormError('O nome é obrigatório.'); return }
-    setSaving(true); setFormError('')
-
-    const { error } = await supabase.from('personas').insert({
-      opportunity_id: opportunityId,
-      full_name: fName.trim(),
-      job_title: fTitle.trim() || null,
-      email: fEmail.trim() || null,
-      linkedin_url: fLinkedin.trim() || null,
-      influence_profile: fProfile,
-      personal_experience: fExperience.trim() || null,
-    })
-
-    if (error) { setFormError('Erro ao salvar: ' + error.message); setSaving(false); return }
-
-    await loadPersonas()
-    resetForm()
-    setShowForm(false)
-    setSaving(false)
-    flash('Persona adicionada')
-  }
-
-  async function changeProfile(persona: Persona, newProfile: string) {
-    const { error } = await supabase
-      .from('personas')
-      .update({ influence_profile: newProfile, updated_at: new Date().toISOString() })
-      .eq('id', persona.id)
-
+  async function remover(p: Pessoa) {
+    if (!confirm(`Remover ${nomeExibicao(p)} desta oportunidade?`)) return
+    const { error } = await supabase.from('personas').delete().eq('id', p.id)
     if (!error) {
-      const updated = { ...persona, influence_profile: newProfile }
-      setSelected(updated)
-      setPersonas(personas.map(p => p.id === persona.id ? updated : p))
-      flash('Perfil atualizado para ' + profileOf(newProfile).label)
+      setPessoas((lista) => lista.filter((x) => x.id !== p.id))
+      setSelecionada(null)
+      avisar('Pessoa removida')
     }
   }
 
-  async function saveExperience(persona: Persona) {
-    const { error } = await supabase
-      .from('personas')
-      .update({ personal_experience: editExperience.trim() || null, updated_at: new Date().toISOString() })
-      .eq('id', persona.id)
-
-    if (!error) {
-      const updated = { ...persona, personal_experience: editExperience.trim() || null }
-      setSelected(updated)
-      setPersonas(personas.map(p => p.id === persona.id ? updated : p))
-      setEditingExp(false)
-      flash('Experiência salva')
-    }
-  }
-
-  async function deletePersona(persona: Persona) {
-    if (!confirm(`Remover ${persona.full_name} desta oportunidade?`)) return
-    const { error } = await supabase.from('personas').delete().eq('id', persona.id)
-    if (!error) {
-      setPersonas(personas.filter(p => p.id !== persona.id))
-      setSelected(null)
-      flash('Persona removida')
-    }
-  }
-
-  function openPersona(p: Persona) {
-    setSelected(p)
-    setEditExperience(p.personal_experience || '')
-    setEditingExp(false)
-  }
-
-  if (loading) {
-    return <p className="text-sm text-gray-400 text-center py-8">Carregando personas...</p>
+  if (carregando) {
+    return <p className="py-8 text-center text-sm text-gray-400">Carregando pessoas…</p>
   }
 
   return (
     <div>
-      <p className="text-[11px] font-semibold text-gray-400 uppercase tracking-wide mb-2">
-        Personas desta oportunidade
+      <p className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-gray-400">
+        Pessoas desta oportunidade
       </p>
 
-      {personas.length === 0 && !showForm && (
-        <div className="bg-white border border-gray-200 rounded-xl p-8 text-center mb-2">
-          <p className="text-sm text-gray-400 mb-1">Nenhuma persona cadastrada</p>
-          <p className="text-xs text-gray-400">
-            Adicione as pessoas envolvidas na decisão de compra
-          </p>
+      {pessoas.length === 0 && !criando && (
+        <div className="mb-2 rounded-xl border border-gray-200 bg-white p-8 text-center">
+          <p className="mb-1 text-sm text-gray-400">Nenhuma pessoa cadastrada</p>
+          <p className="text-xs text-gray-400">Adicione quem participa da decisão de compra</p>
         </div>
       )}
 
-      <div className="space-y-2 mb-2">
-        {personas.map(p => {
-          const prof = profileOf(p.influence_profile)
+      <div className="mb-2 space-y-2">
+        {pessoas.map((p) => {
+          const pos = posicaoDe(p.influence_profile)
+          const detalhe = [p.full_name ? p.job_title : null, p.decision_role ? ROTULO_PAPEL[p.decision_role] : null]
+            .filter(Boolean)
+            .join(' · ')
           return (
             <button
               key={p.id}
-              onClick={() => openPersona(p)}
-              className="w-full bg-white border border-gray-200 rounded-xl p-3 flex items-center gap-2.5 hover:border-gray-300 transition-colors text-left"
+              onClick={() => setSelecionada(p)}
+              className="flex w-full items-center gap-2.5 rounded-xl border border-gray-200 bg-white p-3 text-left transition-colors hover:border-gray-300"
             >
-              <div className={`w-9 h-9 rounded-full flex items-center justify-center text-[13px] font-semibold shrink-0 ${prof.avatar}`}>
-                {initialsOf(p.full_name)}
+              <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[13px] font-semibold ${pos.selo}`}>
+                {iniciais(p)}
               </div>
-              <div className="flex-1 min-w-0">
-                <p className="text-sm font-semibold text-gray-900 truncate">{p.full_name}</p>
-                <p className="text-xs text-gray-500 truncate">{p.job_title || 'Cargo não informado'}</p>
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-sm font-semibold text-gray-900">{nomeExibicao(p)}</p>
+                <p className="truncate text-xs text-gray-500">{detalhe || 'Complete o avatar para melhorar as análises'}</p>
               </div>
-              <span className={`text-[11px] font-medium px-2 py-0.5 rounded-full shrink-0 ${prof.badge}`}>
-                {prof.label}
-              </span>
-              <svg className="w-4 h-4 text-gray-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <span className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-medium ${pos.selo}`}>{pos.rotulo}</span>
+              <svg className="h-4 w-4 shrink-0 text-gray-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M9 18l6-6-6-6" />
               </svg>
             </button>
@@ -186,220 +96,72 @@ export default function PersonasTab({ opportunityId }: { opportunityId: string }
         })}
       </div>
 
-      {!showForm ? (
+      {!criando ? (
         <button
-          onClick={() => setShowForm(true)}
-          className="w-full py-2.5 border border-dashed border-gray-300 rounded-xl text-[#185FA5] text-[13px] font-medium hover:bg-blue-50 transition-colors flex items-center justify-center gap-1.5"
+          onClick={() => setCriando(true)}
+          className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-gray-300 py-2.5 text-[13px] font-medium text-[#185FA5] transition-colors hover:bg-blue-50"
         >
-          <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+          <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
             <path d="M12 5v14M5 12h14" />
           </svg>
-          Adicionar persona
+          Adicionar pessoa
         </button>
       ) : (
-        <div className="bg-white border border-gray-200 rounded-xl p-4">
-          <p className="text-sm font-semibold text-gray-900 mb-3">Nova persona</p>
-
-          <label className="block text-xs font-medium text-gray-600 mb-1.5">
-            Nome <span className="text-red-500">*</span>
-          </label>
-          <input
-            value={fName}
-            onChange={e => setFName(e.target.value)}
-            placeholder="Nome completo"
-            className="w-full h-9 px-3 mb-3 border border-gray-200 rounded-lg text-sm outline-none focus:border-[#185FA5] focus:ring-4 focus:ring-blue-50"
+        <div className="rounded-xl border border-gray-200 bg-white p-4">
+          <p className="mb-3 text-sm font-semibold text-gray-900">Nova pessoa</p>
+          <FormularioPessoa
+            opportunityId={opportunityId}
+            onSalva={(p) => {
+              setPessoas((lista) => [...lista, p])
+              setCriando(false)
+              avisar('Pessoa adicionada')
+            }}
+            onCancelar={() => setCriando(false)}
           />
-
-          <label className="block text-xs font-medium text-gray-600 mb-1.5">Cargo</label>
-          <input
-            value={fTitle}
-            onChange={e => setFTitle(e.target.value)}
-            placeholder="CFO, Diretor de TI, Gerente..."
-            className="w-full h-9 px-3 mb-3 border border-gray-200 rounded-lg text-sm outline-none focus:border-[#185FA5] focus:ring-4 focus:ring-blue-50"
-          />
-
-          <div className="grid grid-cols-2 gap-3 mb-3">
-            <div>
-              <label className="block text-xs font-medium text-gray-600 mb-1.5">E-mail</label>
-              <input
-                value={fEmail}
-                onChange={e => setFEmail(e.target.value)}
-                placeholder="nome@empresa.com"
-                className="w-full h-9 px-3 border border-gray-200 rounded-lg text-sm outline-none focus:border-[#185FA5] focus:ring-4 focus:ring-blue-50"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-medium text-gray-600 mb-1.5">LinkedIn</label>
-              <input
-                value={fLinkedin}
-                onChange={e => setFLinkedin(e.target.value)}
-                placeholder="linkedin.com/in/..."
-                className="w-full h-9 px-3 border border-gray-200 rounded-lg text-sm outline-none focus:border-[#185FA5] focus:ring-4 focus:ring-blue-50"
-              />
-            </div>
-          </div>
-
-          <label className="block text-xs font-medium text-gray-600 mb-1.5">Perfil de influência</label>
-          <div className="flex gap-1.5 mb-3">
-            {PROFILES.map(p => (
-              <button
-                key={p.key}
-                onClick={() => setFProfile(p.key)}
-                className={`flex-1 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
-                  fProfile === p.key ? p.active : 'border-gray-200 text-gray-500 hover:border-gray-300'
-                }`}
-              >
-                {p.label}
-              </button>
-            ))}
-          </div>
-
-          <label className="block text-xs font-medium text-gray-600 mb-1.5">
-            Experiência pessoal com esta persona
-          </label>
-          <textarea
-            value={fExperience}
-            onChange={e => setFExperience(e.target.value)}
-            placeholder="Como essa pessoa se comporta, o que valoriza, como decide, histórico de interações..."
-            rows={4}
-            className="w-full px-3 py-2.5 mb-3 border border-gray-200 rounded-lg text-sm outline-none focus:border-[#185FA5] focus:ring-4 focus:ring-blue-50 resize-none leading-relaxed"
-          />
-
-          {formError && <p className="text-xs text-red-600 mb-2">{formError}</p>}
-
-          <div className="flex gap-2">
-            <button
-              onClick={() => { setShowForm(false); resetForm() }}
-              className="flex-1 h-9 border border-gray-200 rounded-lg text-sm text-gray-600 hover:bg-gray-50"
-            >
-              Cancelar
-            </button>
-            <button
-              onClick={handleCreate}
-              disabled={saving}
-              className="flex-[2] h-9 bg-[#1B3A6B] hover:bg-[#152d54] text-white rounded-lg text-sm font-medium disabled:opacity-60"
-            >
-              {saving ? 'Salvando...' : 'Adicionar persona'}
-            </button>
-          </div>
         </div>
       )}
 
-      {selected && (
+      {selecionada && (
         <div className="fixed inset-0 z-40 flex justify-end">
-          <div className="absolute inset-0 bg-black/30" onClick={() => setSelected(null)} />
-          <div className="relative bg-white w-full max-w-md h-full overflow-y-auto shadow-xl">
-
-            <div className="flex items-center gap-3 px-4 py-3.5 border-b border-gray-200 sticky top-0 bg-white">
+          <div className="absolute inset-0 bg-black/30" onClick={() => setSelecionada(null)} />
+          <div className="relative h-full w-full max-w-md overflow-y-auto bg-white shadow-xl">
+            <div className="sticky top-0 z-10 flex items-center gap-3 border-b border-gray-200 bg-white px-4 py-3.5">
               <button
-                onClick={() => setSelected(null)}
-                className="w-8 h-8 rounded-lg border border-gray-200 flex items-center justify-center hover:bg-gray-50"
+                onClick={() => setSelecionada(null)}
+                className="flex h-8 w-8 items-center justify-center rounded-lg border border-gray-200 hover:bg-gray-50"
               >
-                <svg className="w-4 h-4 text-gray-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg className="h-4 w-4 text-gray-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M15 18l-6-6 6-6" />
                 </svg>
               </button>
-              <span className="text-[15px] font-semibold text-gray-900 flex-1">Perfil da persona</span>
-              <button
-                onClick={() => deletePersona(selected)}
-                className="text-xs text-red-600 hover:underline"
-              >
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-[15px] font-semibold text-gray-900">{nomeExibicao(selecionada)}</p>
+                <p className="text-[11px] text-gray-400">Para a IA: {selecionada.rotulo}</p>
+              </div>
+              <button onClick={() => remover(selecionada)} className="text-xs text-red-600 hover:underline">
                 Remover
               </button>
             </div>
-
             <div className="p-4">
-              <div className="flex items-center gap-3.5 pb-4 mb-4 border-b border-gray-200">
-                <div className={`w-13 h-13 rounded-full flex items-center justify-center text-[17px] font-bold shrink-0 ${profileOf(selected.influence_profile).avatar}`} style={{ width: 52, height: 52 }}>
-                  {initialsOf(selected.full_name)}
-                </div>
-                <div className="min-w-0">
-                  <p className="text-[15px] font-bold text-gray-900">{selected.full_name}</p>
-                  <p className="text-xs text-gray-500 mb-1.5">{selected.job_title || 'Cargo não informado'}</p>
-                  <div className="flex gap-1.5 flex-wrap">
-                    {selected.email && (
-                      <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#F1EFE8] text-[#444441]">
-                        {selected.email}
-                      </span>
-                    )}
-                  </div>
-                </div>
-              </div>
-
-              <p className="text-[11px] font-semibold text-gray-400 uppercase tracking-wide mb-2">
-                Perfil de influência
-              </p>
-              <div className="flex gap-1.5 mb-5">
-                {PROFILES.map(p => (
-                  <button
-                    key={p.key}
-                    onClick={() => changeProfile(selected, p.key)}
-                    className={`flex-1 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
-                      selected.influence_profile === p.key ? p.active : 'border-gray-200 text-gray-500 hover:border-gray-300'
-                    }`}
-                  >
-                    {p.label}
-                  </button>
-                ))}
-              </div>
-
-              <div className="flex items-center justify-between mb-2">
-                <p className="text-[11px] font-semibold text-gray-400 uppercase tracking-wide">
-                  Experiência pessoal
-                </p>
-                {!editingExp && (
-                  <button
-                    onClick={() => setEditingExp(true)}
-                    className="text-[11px] text-[#185FA5] hover:underline"
-                  >
-                    Editar
-                  </button>
-                )}
-              </div>
-
-              {editingExp ? (
-                <div>
-                  <textarea
-                    value={editExperience}
-                    onChange={e => setEditExperience(e.target.value)}
-                    rows={7}
-                    placeholder="Como essa pessoa se comporta, o que valoriza, como decide..."
-                    className="w-full px-3 py-2.5 mb-2 border border-gray-200 rounded-lg text-[13px] outline-none focus:border-[#185FA5] focus:ring-4 focus:ring-blue-50 resize-none leading-relaxed"
-                  />
-                  <div className="flex gap-2">
-                    <button
-                      onClick={() => { setEditingExp(false); setEditExperience(selected.personal_experience || '') }}
-                      className="flex-1 h-9 border border-gray-200 rounded-lg text-sm text-gray-600 hover:bg-gray-50"
-                    >
-                      Cancelar
-                    </button>
-                    <button
-                      onClick={() => saveExperience(selected)}
-                      className="flex-1 h-9 bg-[#1B3A6B] hover:bg-[#152d54] text-white rounded-lg text-sm font-medium"
-                    >
-                      Salvar
-                    </button>
-                  </div>
-                </div>
-              ) : (
-                <div className="bg-gray-50 border border-gray-200 rounded-xl p-3">
-                  <p className="text-[13px] text-gray-600 leading-relaxed whitespace-pre-wrap">
-                    {selected.personal_experience || (
-                      <span className="text-gray-300">
-                        Nenhuma experiência registrada. Esse campo alimenta a IA — quanto mais detalhe, melhor a simulação.
-                      </span>
-                    )}
-                  </p>
-                </div>
-              )}
+              <FormularioPessoa
+                key={selecionada.id}
+                opportunityId={opportunityId}
+                inicial={selecionada}
+                onSalva={(p) => {
+                  setPessoas((lista) => lista.map((x) => (x.id === p.id ? p : x)))
+                  setSelecionada(null)
+                  avisar('Alterações salvas')
+                }}
+                onCancelar={() => setSelecionada(null)}
+              />
             </div>
           </div>
         </div>
       )}
 
-      {toast && (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 bg-gray-900 text-white text-[13px] px-4 py-2 rounded-full shadow-lg z-50">
-          {toast}
+      {aviso && (
+        <div className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-full bg-gray-900 px-4 py-2 text-[13px] text-white shadow-lg">
+          {aviso}
         </div>
       )}
     </div>

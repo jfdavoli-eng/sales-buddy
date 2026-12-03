@@ -15,6 +15,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { createClient } from '@/lib/supabase-client'
 import NovaPersonaRapida from './NovaPersonaRapida'
+import { nomeExibicao } from '@/lib/pessoas'
 import {
   useHistoricoIA,
   NavegacaoVersoes,
@@ -43,7 +44,9 @@ type Reuniao = {
 }
 
 function rotularPersona(p: any, i: number): string {
-  return p.name ?? p.nome ?? p.full_name ?? p.contact_name ?? `Persona ${i + 1}`
+  // Nome do contato, ou rótulo e cargo quando a pessoa não tem nome (avatar).
+  void i
+  return nomeExibicao(p)
 }
 
 function dataCurta(iso: string): string {

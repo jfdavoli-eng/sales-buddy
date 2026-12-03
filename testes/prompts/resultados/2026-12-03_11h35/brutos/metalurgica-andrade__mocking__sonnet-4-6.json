@@ -1,0 +1,109 @@
+{
+  "modelo": "claude-sonnet-4-6",
+  "status": "ok",
+  "ms": 80244,
+  "tokens_entrada": 5980,
+  "tokens_saida": 3496,
+  "custo_usd": 0.07038,
+  "resposta": {
+    "leitura_da_sala": "Pessoa A quer fechar e tem pressa estratégica — venda em 3 anos exige empresa organizada já. Pessoa B entrou na reunião como freio oficial: tem munição real (atraso de Sorocaba) e orçamento como limite formal (R$ 1,5 mi vs R$ 1,8 mi propostos). Pessoa D opera o desconto como função. O risco central é Pessoa B usar o orçamento como veto técnico antes que Pessoa A imponha o avanço.",
+    "abertura_sugerida": "Obrigado pela agenda, Pessoa A. Viemos hoje para fechar — cronograma e condições. Antes de entrar nos números, quero endereçar diretamente o ponto que ficou em aberto na última reunião, porque ele é justo e vocês merecem uma resposta clara sobre Sorocaba.",
+    "personas": [
+      {
+        "nome": "Pessoa A",
+        "postura": "Chega querendo encerrar o assunto e assinar — mas vai segurar o impulso se Pessoa B levantar o veto de orçamento na frente dele.",
+        "voz": "Fala pouco, usa frases curtas, interrompe quando a conversa enrola. Quando quer encerrar uma objeção, olha para o outro lado da mesa. Pressão vira impaciência visível, não agressividade.",
+        "o_que_busca": "Garantia de que o projeto entrega antes do horizonte de venda da empresa — e que ele não vai ter que defender um estouro de orçamento para o conselho.",
+        "objecoes": [
+          {
+            "fala": "Dezoito meses é muito. Se começarmos em janeiro, isso me leva a julho de 2028 — eu preciso que a empresa esteja arrumada antes disso.",
+            "por_tras": "Ele tem uma janela de saída e 18 meses comprime o tempo útil para mostrar resultado a um comprador potencial.",
+            "resposta": "Reconheça a pressão de prazo e mostre que Joinville entra em produção no mês 9 — resultado visível antes de um ano. Não prometa encurtar o cronograma total sem validar internamente."
+          },
+          {
+            "fala": "Se a Sigma tem piloto gratuito, por que a gente está aqui pagando R$ 1,8 milhão sem ver nada funcionando?",
+            "por_tras": "Ele ouviu do mercado sobre o piloto da Sigma e quer saber se está pagando por segurança ou por nome.",
+            "resposta": "Diferencie: piloto de 60 dias não migra dado real nem valida processo produtivo. A fase de diagnóstico da Nuvia é o equivalente — com entrega comprometida em contrato."
+          }
+        ],
+        "sinais": "Se Pessoa A começar a checar o relógio ou redirecionar a palavra para ele mesmo, está perdendo a paciência com a obstrução de Pessoa B. Aproveite — ele vai querer fechar. Se ficar em silêncio prolongado, está esperando Pessoa B dar o veredito antes de se expor."
+      },
+      {
+        "nome": "Pessoa B",
+        "postura": "Chega preparada para usar dois vetos concretos: o atraso de Sorocaba como risco de execução e o teto de R$ 1,5 mi como limite formal — sem precisar parecer difícil, só técnica.",
+        "voz": "Vocabulário de controladoria: 'premissa', 'exposição', 'baseline', 'contigência'. Faz perguntas que já têm resposta embutida. Não eleva o tom — o silêncio dela depois de uma resposta ruim é mais perigoso que qualquer objeção direta.",
+        "o_que_busca": "Não quer barrar o projeto — quer não ser responsabilizada se der errado. Precisa de um mecanismo contratual que transfira risco de prazo para a Nuvia antes de dizer sim.",
+        "objecoes": [
+          {
+            "fala": "Em 2023 vocês atrasaram dois meses em Sorocaba. Agora estamos falando de três fábricas e 18 meses. Como eu justifico para o conselho que desta vez é diferente?",
+            "por_tras": "Ela quer cobertura — um argumento que ela possa levar para cima caso o projeto atrase de novo. Não é sobre o passado, é sobre o futuro dela.",
+            "resposta": "Reconheça o atraso sem minimizar. Ofereça um mecanismo concreto — por exemplo, marcos contratuais com cláusula de desempenho — mas só confirme o que sua empresa já autorizou. Não invente garantia."
+          },
+          {
+            "fala": "O orçamento aprovado é R$ 1,5 milhão. R$ 1,8 milhão vai ao conselho. Isso muda o processo de aprovação inteiro — e o prazo junto.",
+            "por_tras": "O veto de orçamento é o instrumento mais limpo que ela tem. Se funcionar, o projeto para sem que ela precise dizer não ao CEO.",
+            "resposta": "Antes da reunião: defina se há estrutura para caber em R$ 1,5 mi no primeiro ano (ex.: licença fracionada, implantação iniciando em 2027). Sem isso definido, não entre nesse ponto sem saída na sala."
+          },
+          {
+            "fala": "A premissa de 8% de redução de estoque — de onde vem esse número? Porque aqui a gente nunca viu isso acontecer dentro do prazo previsto.",
+            "por_tras": "Ela já registrou por e-mail que considera a premissa otimista. Está construindo um histórico de questionamentos para usar se precisar travar formalmente.",
+            "resposta": "Não defenda o número como absoluto. Ofereça rever a premissa com os dados de estoque dela — o payback sobe, mas a credibilidade também. Proposta honesta vale mais que payback bonito aqui."
+          }
+        ],
+        "sinais": "Se Pessoa B começar a tomar notas, está construindo registro — cuidado com o que é dito como informal. Se ela parar de fazer perguntas, interpretação ambígua: ou aceitou ou desistiu de vez. Olhe para Pessoa A — se ela olhar para ele antes de responder algo, está checando se ele vai impor o avanço."
+      },
+      {
+        "nome": "Pessoa D",
+        "postura": "Chega com o pedido de 20% já na cabeça — sabe que não vai conseguir, mas vai fazer três rodadas antes de aceitar qualquer número.",
+        "voz": "Linguagem de processo: 'minha alçada', 'o que consigo levar', 'a Sigma veio com outra proposta'. Não é hostil — é funcional. O desconto não é pessoal, é a métrica pela qual ele é avaliado internamente.",
+        "o_que_busca": "Conseguir uma concessão documentada que ele possa registrar como resultado da negociação. Não precisa ser 20% — precisa ser algo que justifique sua função na reunião.",
+        "objecoes": [
+          {
+            "fala": "A Sigma veio com piloto gratuito e proposta abaixo da de vocês. Pra eu fechar com a Nuvia, preciso de pelo menos 20% de desconto pra justificar a escolha aqui dentro.",
+            "por_tras": "Está usando a Sigma como alavanca. O que ele realmente precisa é de um argumento para registrar que fez seu trabalho de negociação.",
+            "resposta": "Não reaja ao número 20%. Pergunte o que a proposta da Sigma cobre — escopo, fábricas, usuários, integração de qualidade. Redirecione para valor total, não percentual. O desconto máximo autorizado é 12% — não ultrapasse."
+          },
+          {
+            "fala": "E o parcelamento da implantação — dá pra fazer em mais parcelas? Seis vezes concentra muito caixa no primeiro semestre.",
+            "por_tras": "Pode estar tentando abrir uma segunda frente de concessão caso o desconto não avance. Ou genuinamente tem problema de fluxo de caixa no primeiro semestre.",
+            "resposta": "A implantação não pode ser parcelada em mais de 6 vezes — restrição registrada. Não negocie isso. Explore se o início do cronograma pode ser ajustado para aliviar o fluxo sem mudar as parcelas."
+          }
+        ],
+        "sinais": "Se Pessoa D parar de mencionar a Sigma, o argumento de alavanca esgotou — ele está pronto para fechar em algum número. Se ele pedir para sair da sala para 'verificar algo', provavelmente está escalando internamente — boa notícia."
+      }
+    ],
+    "dinamica": [
+      {
+        "momento": "Primeiros 10 minutos — logo após a abertura.",
+        "o_que_acontece": "Pessoa B entra com o ponto de Sorocaba antes que o vendedor termine o contexto. Pessoa A vai deixar ela falar — não vai interromper a CFO em público.",
+        "como_conduzir": "Não tente desviar. Enfrente diretamente: reconheça o atraso, explique o que mudou na metodologia, e proponha um mecanismo contratual. Feito isso, devolva a palavra para Pessoa A."
+      },
+      {
+        "momento": "Meados da reunião — quando o orçamento de R$ 1,5 mi for citado por Pessoa B.",
+        "o_que_acontece": "Pessoa D vai aproveitar o teto de orçamento de Pessoa B para reforçar o pedido de desconto — as agendas se alinham momentaneamente contra o vendedor.",
+        "como_conduzir": "Separe os temas. Responda o orçamento para Pessoa B (estrutura de pagamento entre anos, se viável) e o desconto para Pessoa D separadamente. Não deixe os dois se fundirem num único bloqueio."
+      },
+      {
+        "momento": "Quando Pessoa D mencionar a Sigma e o piloto gratuito.",
+        "o_que_acontece": "Pessoa A vai reagir — internamente ele quer fechar com a Nuvia, mas não pode ignorar um argumento de preço na frente da CFO. Pode pedir que o vendedor 'justifique a diferença'.",
+        "como_conduzir": "Dirija a resposta para Pessoa A, não para Pessoa D. Mostre o que o escopo da Nuvia cobre que um piloto de 60 dias não valida — especialmente integração com sistema de qualidade e migração de dados reais."
+      },
+      {
+        "momento": "Final da reunião — se chegar sem decisão clara.",
+        "o_que_acontece": "Pessoa B vai propor 'levar para análise' — frase que, nesse contexto, significa que ela vai controlar o próximo passo. Pessoa A vai aceitar para não forçar conflito com a CFO na sala.",
+        "como_conduzir": "Antes que isso aconteça, peça a Pessoa A que defina o critério de decisão em voz alta: 'o que precisaria estar resolvido para vocês fecharem ainda em dezembro?' Coloca o critério na mesa antes do impasse."
+      }
+    ],
+    "risco_de_descarrilamento": {
+      "gatilho": "Pessoa B citar o teto de R$ 1,5 mi como bloqueio formal antes que Pessoa A se comprometa publicamente com o projeto — se isso acontecer sem resposta preparada, o CEO não vai contrariar a CFO na sala.",
+      "como_evitar": "Antes da reunião, defina se há uma estrutura de pagamento que caiba em R$ 1,5 mi no primeiro ano fiscal. Se houver, apresente como opção — não como concessão. Se não houver, prepare Pessoa A antes da reunião para que ele entre alinhado sobre como tratar o veto de orçamento."
+    },
+    "faltou_informacao": [
+      "Se existe estrutura de pagamento que permita caber em R$ 1,5 mi no primeiro ano (ex.: licença iniciando apenas no segundo semestre de 2027 ou implantação com cronograma deslocado) — sem isso, o veto de orçamento de Pessoa B não tem resposta na sala.",
+      "O que mudou na metodologia de implantação desde o atraso de Sorocaba em 2023 — sem um argumento concreto e autorizado, a resposta sobre risco de execução fica vaga.",
+      "Se há algum mecanismo contratual de garantia de prazo (cláusula de desempenho, SLA de marcos, multa por atraso) que a Nuvia pode oferecer — Pessoa B vai pedir cobertura formal.",
+      "O escopo real da proposta da Sigma ERP: o vendedor sabe do piloto gratuito, mas não tem informação sobre preço, escopo ou prazo da concorrente — comparar sem isso é arriscado.",
+      "O desconto máximo é 12%, mas não está claro se ele se aplica sobre implantação, licença ou ambos — definir isso antes evita imprecisão na hora de responder Pessoa D."
+    ]
+  }
+}

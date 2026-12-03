@@ -1,0 +1,121 @@
+{
+  "modelo": "claude-sonnet-4-6",
+  "status": "ok",
+  "ms": 49055,
+  "tokens_entrada": 4031,
+  "tokens_saida": 2362,
+  "custo_usd": 0.047523,
+  "resposta": {
+    "leitura_do_deal": "Deal em risco real. A proposta foi mal recebida: Pessoa B entrou na reunião com o caso Sorocaba como bloqueio e saiu sem ceder; Pessoa D abriu com 20% de desconto, fora do limite autorizado. Pessoa C, o único aliado técnico, ficou fora da reunião de fechamento. O que decide: se Pessoa B entrar no dia 03/12 ainda sem resposta satisfatória ao risco de implantação, ela pode barrar ou congelar.",
+    "temperatura": "fria",
+    "riscos": [
+      {
+        "titulo": "Pessoa B pode vetar na reunião de fechamento",
+        "detalhe": "Ela saiu da proposta sem sinalizar abertura. O caso Sorocaba e o payback questionado seguem sem resposta formal. Se entrar no dia 03/12 nessa posição, o deal congela.",
+        "severidade": "alto"
+      },
+      {
+        "titulo": "Sigma ERP com piloto gratuito de 60 dias na mesa",
+        "detalhe": "Pessoa C, aliado técnico, recebeu oferta de piloto sem custo. Sem contrapartida, a Sigma cria vantagem de experiência concreta antes da decisão.",
+        "severidade": "alto"
+      },
+      {
+        "titulo": "Proposta acima do orçamento aprovado sem alçada resolvida",
+        "detalhe": "Orçamento é R$ 1,5 milhão; proposta é R$ 1,8 milhão. Acima disso vai ao conselho. Esse caminho não foi acordado com ninguém e pode travar o cronograma.",
+        "severidade": "medio"
+      }
+    ],
+    "abertura": "Pessoa A, antes de entrar nas condições, quero retomar dois pontos que ficaram abertos na última reunião — o risco de implantação que a Pessoa B levantou e o cronograma de aprovação, dado que o valor está acima do orçamento de 2027. Faz sentido resolver isso hoje?",
+    "abordagem_por_persona": [
+      {
+        "persona": "Pessoa A",
+        "papel": "Patrocinador com poder de desempate e visão estratégica de longo prazo.",
+        "angulo": "Conectar o ERP à organização da empresa para a possível venda em 3 anos: rastreabilidade, auditoria, dados limpos. Pedir que ele declare o cronograma esperado para fechar — isso pressiona Pessoa B e Pessoa D.",
+        "evitar": "Entrar em tecnicismo de migração ou desconto antes de ele reafirmar o compromisso estratégico."
+      },
+      {
+        "persona": "Pessoa B",
+        "papel": "Decisora financeira com poder de veto; principal bloqueio ativo.",
+        "angulo": "Endereçar Sorocaba com fatos concretos antes de qualquer negociação de preço: o que mudou na metodologia, quais marcos contratuais protegem o cliente. Propor SLA de implantação com penalidade como garantia — só se a Nuvia puder assumir esse compromisso.",
+        "evitar": "Defender a premissa de 8% de redução de estoque sem dados revisados; pressionar com prazo antes de ela se sentir ouvida."
+      },
+      {
+        "persona": "Pessoa D",
+        "papel": "Conduz a negociação formal; proxy de preço, não de valor.",
+        "angulo": "Ancorar o desconto no limite real (12%) como posição final documentada. Oferecer contrapartida não-financeira se possível — prazo de pagamento, marco de onboarding — para fechar a rodada sem nova concessão.",
+        "evitar": "Abrir espaço para uma terceira rodada de desconto; negociar preço antes de Pessoa B liberar o risco de implantação."
+      }
+    ],
+    "perguntas": [
+      {
+        "pergunta": "Pessoa A, pensando na organização da empresa para os próximos anos, qual é o prazo mínimo para você começar a ver resultado visível desse projeto?",
+        "para": "Pessoa A",
+        "objetivo": "Criar urgência legítima e pressão de cronograma pelo patrocinador."
+      },
+      {
+        "pergunta": "Pessoa B, o que precisaria ser diferente na proposta de implantação para que o risco de atraso deixasse de ser um bloqueio para você?",
+        "para": "Pessoa B",
+        "objetivo": "Descobrir qual garantia concreta desbloquearia o veto dela."
+      },
+      {
+        "pergunta": "Pessoa D, além do percentual de desconto, tem alguma condição de pagamento ou de cronograma que tornaria o fechamento mais simples hoje?",
+        "para": "Pessoa D",
+        "objetivo": "Identificar se há margem de manobra além do desconto."
+      }
+    ],
+    "objecoes": [
+      {
+        "objecao": "O projeto de Sorocaba atrasou dois meses. Como eu sei que desta vez vai ser diferente?",
+        "quem": "Pessoa B",
+        "resposta": "O atraso em Sorocaba aconteceu por X — e mudamos Y desde então. Estou propondo incluir no contrato marcos com penalidade se não cumprirmos. Se quiser, posso trazer essa redação antes de assinar. O que você precisaria ver para considerar esse risco endereçado?"
+      },
+      {
+        "objecao": "O desconto de 12% está longe do que a gente precisa. A Sigma está sendo mais competitiva.",
+        "quem": "Pessoa D",
+        "resposta": "12% é o limite que consigo aprovar sem escalar. Acima disso o negócio muda de estrutura para os dois lados. O que posso explorar é condição de pagamento ou escopo de onboarding — me diga o que pesa mais para fechar hoje."
+      },
+      {
+        "objecao": "O valor está acima do orçamento aprovado. Vamos ter que levar ao conselho.",
+        "quem": "Pessoa B",
+        "resposta": "Entendo. Duas saídas possíveis: estruturamos o contrato com pagamento que respeite o limite de 2027 e dilui o restante, ou a Pessoa A endossa a pauta pro conselho agora, com cronograma. Qual dos dois caminhos faz mais sentido para vocês?"
+      }
+    ],
+    "proximos_passos": [
+      {
+        "acao": "Confirmar internamente se a Nuvia pode oferecer cláusula de penalidade por atraso de implantação.",
+        "com_quem": "",
+        "prazo": "imediato",
+        "sinal_de_sucesso": "Ter resposta clara de sim ou não antes do dia 03/12."
+      },
+      {
+        "acao": "Ligar para Pessoa A antes da reunião e pedir que ele reafirme prioridade do projeto para Pessoa B.",
+        "com_quem": "Pessoa A",
+        "prazo": "imediato",
+        "sinal_de_sucesso": "Pessoa A confirma que vai entrar na reunião com posição de fechar."
+      },
+      {
+        "acao": "Preparar redação de resposta ao Sorocaba: o que mudou na metodologia, sem inventar fatos não confirmados.",
+        "com_quem": "",
+        "prazo": "imediato",
+        "sinal_de_sucesso": "Material pronto para apresentar verbalmente ou por escrito na reunião do dia 03/12."
+      },
+      {
+        "acao": "Levar para a reunião proposta alternativa de estrutura financeira que caiba no limite de R$ 1,5 mi em 2027.",
+        "com_quem": "Pessoa B",
+        "prazo": "esta_semana",
+        "sinal_de_sucesso": "Pessoa B aceita discutir a estrutura sem escalar ao conselho imediatamente."
+      },
+      {
+        "acao": "Após a reunião do dia 03/12, contatar Pessoa C para entender se o piloto da Sigma avançou.",
+        "com_quem": "Pessoa C",
+        "prazo": "proximas_semanas",
+        "sinal_de_sucesso": "Pessoa C confirma status da oferta da Sigma e se mantém neutro ou favorável à Nuvia."
+      }
+    ],
+    "lacunas": [
+      "Qual foi a causa real do atraso em Sorocaba e o que mudou na metodologia desde então — sem isso, qualquer resposta a Pessoa B é vaga.",
+      "Se a Nuvia pode ou não oferecer cláusula de penalidade por atraso — esse compromisso foi sugerido como caminho, mas precisa de confirmação interna antes da reunião.",
+      "Se existe estrutura de contrato que concentre pagamento dentro dos R$ 1,5 mi de 2027 sem comprometer a margem do projeto."
+    ]
+  }
+}

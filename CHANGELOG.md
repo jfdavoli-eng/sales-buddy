@@ -12,6 +12,10 @@ Cada entrega da V2 acrescenta uma linha em "Em desenvolvimento" no mesmo commit 
 - Escolha do modelo de IA: mantido o Sonnet 4.6, depois da comparação com Sonnet 5.5, Opus 5.5 e Haiku 5.5 (relatório em `testes/prompts/resultados/2026-11-26_16h33/`).
 
 ### Proteção de dados (LGPD)
+- Novo cadastro de pessoas em duas partes: avatar (cargo, papel na decisão, posição no projeto, prioridades, objeções e notas), que a IA usa, e contato (nome, e-mail, LinkedIn), opcional e fora da IA. O mesmo formulário serve para criar, editar e para o cadastro rápido em Eventos, Mocking e Dry Run (03/12).
+- Criação rápida de avatar: "Sugerir com IA" a partir de uma frase ou de um perfil colado (o texto não é gravado), ou um clique num dos cinco papéis prontos (03/12).
+- "Promotor, neutro e detrator" passaram a aparecer como "Apoia o projeto, Neutro e Resiste ao projeto" (03/12).
+- Caso de teste Metalúrgica Andrade ganhou os campos do avatar; os resultados a partir de 03/12 não são diretamente comparáveis aos anteriores nesse caso (03/12).
 - A IA deixou de receber nome, e-mail e LinkedIn das pessoas do cliente. Cada pessoa tem um rótulo fixo ("Pessoa A"); os nomes escritos nas anotações são trocados pelos rótulos antes do envio, e a tela troca de volta para o vendedor ler os nomes (02/12).
 - Os três prompts deixaram de "ler pessoas": simulam o papel e a posição no projeto e não fazem inferências sobre personalidade, saúde, crenças ou vida pessoal (02/12).
 - Toda análise exibe o aviso "Simulação fictícia para treino" (02/12).

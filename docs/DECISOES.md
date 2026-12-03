@@ -75,3 +75,5 @@ Princípio que guia todas: **"Entrega valor no MVP, sofistica nas próximas vers
 | Nomes e IA (02/12/2026) | Rótulo fixo por pessoa; nomes trocados por rótulos em todo texto enviado à IA e trocados de volta na tela | O vendedor continua lendo os nomes; a IA nunca os recebe. Limite aceito: apelidos e pessoas não cadastradas passam como foram escritos |
 | Contato e avatar na mesma tabela (02/12/2026) | Uma linha por pessoa, com as duas partes | Mantém os vínculos existentes (eventos, documentos, histórico) sem migração de dados |
 | Posição no projeto (02/12/2026) | Promotor, neutro e detrator viram "apoia o projeto", "neutro" e "resiste ao projeto", só na tela e para a IA | Descreve o deal, não a pessoa; o dado gravado continua valendo |
+| Papéis prontos (03/12/2026) | Decisor financeiro, decisor técnico, usuário ou operação, compras e patrocinador executivo, cada um com prioridades típicas do cargo | Criar avatar com um clique, sem depender da IA |
+| Formulário de pessoa (03/12/2026) | Um só formulário para criar, editar e cadastro rápido; nome opcional | Mesma regra em todo lugar e menos código para manter |

@@ -1,0 +1,73 @@
+{
+  "modelo": "claude-sonnet-4-6",
+  "status": "ok",
+  "ms": 50548,
+  "tokens_entrada": 5928,
+  "tokens_saida": 2297,
+  "custo_usd": 0.052239,
+  "resposta": {
+    "resumo": "A proposta chega a uma negociação final com a CFO que já rejeitou as premissas de payback, que levantou o atraso de Sorocaba e que resiste ao projeto. O material não responde nenhuma dessas objeções. O total de R$ 1,8 milhão ultrapassa o orçamento aprovado de R$ 1,5 milhão — isso sozinho pode travar a reunião antes de qualquer negociação de escopo ou prazo.",
+    "ajustes_prioritarios": [
+      "Seção 4: preparar resposta oral para o gap de R$ 300 mil acima do orçamento aprovado antes de entrar na sala.",
+      "Seção 1: substituir '200 indústrias' por ao menos um case metalúrgico nomeado com dado de prazo comprovado.",
+      "Seção 4: trazer memória de cálculo da premissa de 8% de redução de estoque — fonte, período, operação comparável.",
+      "Seção 5: preparar uma estrutura alternativa de entrada em 2027 dentro de R$ 1,5 milhão, caso Pessoa B exija aprovação do conselho como bloqueio."
+    ],
+    "pontos_fracos": [
+      {
+        "ponto": "Total de R$ 1,8 milhão excede o orçamento aprovado de R$ 1,5 milhão (Seção 4).",
+        "por_que": "Pessoa B, que já resiste ao projeto, tem argumento concreto para escalar ao conselho ou congelar a decisão. Com o histórico de ter barrado o projeto de BI por estouro, ela vai usar isso como saída política, não como negociação.",
+        "como_reforcar": "Mapeie antes da reunião se é possível estruturar um primeiro ano dentro de R$ 1,5 milhão — por exemplo, postergando usuários de Sorocaba ou separando implantação de licença no fluxo de caixa. Confirme com sua área comercial se isso é viável antes de propor."
+      },
+      {
+        "ponto": "Premissa de 8% de redução de estoque no payback não tem sustentação (Seção 4 e e-mail de 15/10).",
+        "por_que": "Pessoa B já contestou esse número por escrito. Chegar à negociação final sem revisar a premissa sinaliza que a Nuvia ignorou a objeção — o que piora a posição de quem resiste e dá a Pessoa D munição para pedir desconto como compensação pelo 'risco de premissa errada'.",
+        "como_reforcar": "Traga a memória de cálculo: de onde vem o 8%, em qual tipo de operação metalúrgica foi observado e em quanto tempo. Se não houver caso comparável no seu portfólio, reduza a premissa para um número defensável e recalcule o payback antes da reunião."
+      },
+      {
+        "ponto": "Atraso de 2 meses em Sorocaba em 2023 não é endereçado em lugar nenhum (Seção 1 e reunião de 05/11).",
+        "por_que": "Pessoa B trouxe o atraso explicitamente na última reunião e disse que não aceita risco de implantação. A Seção 1 afirma 'nossa metodologia garante implantações no prazo' — com esse histórico, essa frase vai soar como provocação para a CFO.",
+        "como_reforcar": "Prepare uma abertura proativa: reconheça o atraso de 2023, explique o que mudou na metodologia desde então e ofereça um mecanismo concreto de mitigação — por exemplo, penalidade contratual por marco atrasado ou reunião de governança quinzenal com a diretoria. Não deixe esse ponto ser levantado pela Pessoa B primeiro."
+      },
+      {
+        "ponto": "Piloto gratuito da Sigma ERP não é mencionado nem neutralizado (linha do tempo de 12/11).",
+        "por_que": "Pessoa D, que conduz a negociação formal e já pediu 20% de desconto, tem um argumento de ancoragem real: o concorrente oferece 60 dias sem custo. A proposta não oferece nenhum equivalente de baixo risco para o cliente.",
+        "como_reforcar": "Prepare uma resposta que diferencie piloto de 60 dias de módulo fiscal versus implantação das 3 fábricas com rastreabilidade automotiva. Se sua empresa permitir um acesso técnico demonstrativo — sandbox com dados da Andrade, por exemplo — confirme a viabilidade internamente antes de oferecer na sala."
+      }
+    ],
+    "questionamentos_esperados": [
+      {
+        "pergunta": "Vocês ficaram 2 meses atrasados em Sorocaba em 2023. Por que desta vez seria diferente?",
+        "quem": "Pessoa B",
+        "resposta_sugerida": "É uma pergunta justa e preferimos não esquivar. Em 2023 o escopo de fiscal foi redefinido na fase de execução sem um processo formal de mudança — isso consumiu o buffer. Hoje temos controle de mudança contratual por marco e [confirme internamente se existe algum mecanismo de governança adicional que possa oferecer antes de mencioná-lo aqui]."
+      },
+      {
+        "pergunta": "A Sigma está oferecendo um piloto de 60 dias sem custo. Por que eu pagaria R$ 1,8 milhão sem antes ver o sistema funcionando?",
+        "quem": "Pessoa D",
+        "resposta_sugerida": "O piloto da Sigma é de módulo isolado; o risco real é o go-live nas 3 fábricas com rastreabilidade automotiva. Podemos propor uma etapa de validação técnica paga dentro do contrato, com saída no primeiro marco, se isso reduz a percepção de risco — confirme com sua área se isso é viável antes da reunião."
+      },
+      {
+        "pergunta": "O orçamento aprovado é de R$ 1,5 milhão. Para R$ 1,8 milhão preciso levar ao conselho. Vocês têm alguma estrutura que caiba no que temos aprovado?",
+        "quem": "Pessoa B",
+        "resposta_sugerida": "Precisamos analisar qual configuração de escopo ou fluxo de caixa chegaria a R$ 1,5 milhão no primeiro ano. Posso trazer uma simulação até [data concreta]? Não quero propor um número aqui sem ter a conta fechada."
+      }
+    ],
+    "risco_desconto": {
+      "probabilidade": "alta",
+      "justificativa": "Pessoa D já pediu 20% formalmente e costuma fazer três rodadas. Com o gap de orçamento como pressão adicional da Pessoa B, o desconto vira moeda de aprovação política, não só comercial.",
+      "como_defender": "Ancore em valor, não em preço: o desconto máximo autorizado é 12% — use-o apenas se vier com contrapartida (pagamento antecipado de licença, redução de escopo acordada, ou prazo de assinatura até o fechamento da reunião). Não abra desconto na primeira rodada."
+    },
+    "pontos_fortes": [
+      "Pagamento da implantação atrelado a 6 marcos de entrega reduz o risco financeiro percebido e é argumento direto para Pessoa B.",
+      "Rastreabilidade de lote nativa é exigência dos clientes automotivos da Andrade — diferencial concreto que a Seção 2 menciona e deve ser enfatizado.",
+      "Histórico real de atendimento à fábrica de Sorocaba em 2023 comprova conhecimento do ambiente da Andrade — use isso para mostrar que não há curva de aprendizado do cliente."
+    ],
+    "faltou_informacao": [
+      "Fonte e metodologia da premissa de 8% de redução de estoque: sem isso, não é possível sugerir como defender o payback para Pessoa B.",
+      "O que mudou na metodologia de implantação desde o atraso de 2023: necessário para construir a resposta ao principal bloqueio da Pessoa B.",
+      "Se existe alguma estrutura comercial que caiba em R$ 1,5 milhão no primeiro ano (escopo reduzido, postergação de fábricas, separação de fluxo de caixa): crítico dado o orçamento aprovado.",
+      "Se a empresa autoriza algum acesso técnico demonstrativo (sandbox) para neutralizar o piloto gratuito da Sigma ERP.",
+      "Posição e papel de Pessoa A na reunião de 03/12: consta como participante, mas não há registro de como ele influencia Pessoa B quando ela resiste."
+    ]
+  }
+}

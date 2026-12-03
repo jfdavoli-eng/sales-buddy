@@ -26,7 +26,10 @@
       "email": "ricardo@metalurgica-andrade.example",
       "linkedin_url": "https://www.linkedin.com/in/ficticio-ricardo-andrade",
       "influence_profile": "promotor",
-      "personal_experience": "Sócio da família e patrocinador do projeto. Quer a empresa organizada para uma possível venda em 3 anos. Nos conhecemos numa feira do setor em 2024."
+      "personal_experience": "Sócio da família e patrocinador do projeto. Quer a empresa organizada para uma possível venda em 3 anos. Nos conhecemos numa feira do setor em 2024.",
+      "decision_role": "patrocinador",
+      "role_priorities": "Resultado estratégico; empresa organizada para uma possível venda; prazo para ver valor",
+      "raised_objections": null
     },
     {
       "id": "p-helena",
@@ -35,7 +38,10 @@
       "email": "helena.martins@metalurgica-andrade.example",
       "linkedin_url": null,
       "influence_profile": "detrator",
-      "personal_experience": "Veio de uma multinacional há um ano. Barrou um projeto de BI em 2025 por estouro de orçamento. Pede payback detalhado e questiona premissas."
+      "personal_experience": "Veio de uma multinacional há um ano. Barrou um projeto de BI em 2025 por estouro de orçamento. Pede payback detalhado e questiona premissas.",
+      "decision_role": "decisor_financeiro",
+      "role_priorities": "Payback comprovado; previsibilidade de custo; risco de implantação",
+      "raised_objections": "Atraso de Sorocaba em 2023; premissa de redução de 8% no estoque considerada otimista"
     },
     {
       "id": "p-paulo",
@@ -44,7 +50,10 @@
       "email": "paulo.teixeira@metalurgica-andrade.example",
       "linkedin_url": null,
       "influence_profile": "promotor",
-      "personal_experience": "Defende a nuvem. Tem um time de 4 pessoas, sobrecarregado, e teme a migração dos dados do legado."
+      "personal_experience": "Defende a nuvem. Tem um time de 4 pessoas, sobrecarregado, e teme a migração dos dados do legado.",
+      "decision_role": "decisor_tecnico",
+      "role_priorities": "Migração segura dos dados do legado; esforço da equipe interna",
+      "raised_objections": "Quer prova de que a migração de dados funciona"
     },
     {
       "id": "p-simone",
@@ -53,56 +62,135 @@
       "email": "simone.rocha@metalurgica-andrade.example",
       "linkedin_url": null,
       "influence_profile": "neutro",
-      "personal_experience": "Conduz a negociação formal. Costuma pedir três rodadas de desconto."
+      "personal_experience": "Conduz a negociação formal. Costuma pedir três rodadas de desconto.",
+      "decision_role": "compras",
+      "role_priorities": "Preço e condições comerciais; comparação com a Sigma ERP",
+      "raised_objections": "Pediu 20% de desconto"
     }
   ],
   "eventos": [
     {
-      "id": "e-a1", "type": "reuniao", "title": "Discovery com TI", "occurred_at": "2026-09-10T10:00:00-03:00",
-      "objective": "Mapear as dores do ERP legado", "description": null,
+      "id": "e-a1",
+      "type": "reuniao",
+      "title": "Discovery com TI",
+      "occurred_at": "2026-09-10T10:00:00-03:00",
+      "objective": "Mapear as dores do ERP legado",
+      "description": null,
       "feedback": "Paulo listou 9 customizações críticas e quer uma prova de que a migração de dados funciona.",
-      "event_personas": [{ "persona_id": "p-paulo" }]
+      "event_personas": [
+        {
+          "persona_id": "p-paulo"
+        }
+      ]
     },
     {
-      "id": "e-a2", "type": "reuniao", "title": "Apresentação executiva", "occurred_at": "2026-09-24T14:00:00-03:00",
-      "objective": "Apresentar a visão do projeto à diretoria", "description": null,
+      "id": "e-a2",
+      "type": "reuniao",
+      "title": "Apresentação executiva",
+      "occurred_at": "2026-09-24T14:00:00-03:00",
+      "objective": "Apresentar a visão do projeto à diretoria",
+      "description": null,
       "feedback": "Ricardo saiu entusiasmado. Helena saiu antes do fim e pediu um business case.",
-      "event_personas": [{ "persona_id": "p-ricardo" }, { "persona_id": "p-helena" }, { "persona_id": "p-paulo" }]
+      "event_personas": [
+        {
+          "persona_id": "p-ricardo"
+        },
+        {
+          "persona_id": "p-helena"
+        },
+        {
+          "persona_id": "p-paulo"
+        }
+      ]
     },
     {
-      "id": "e-a3", "type": "email", "title": "Envio do business case", "occurred_at": "2026-10-15T09:00:00-03:00",
+      "id": "e-a3",
+      "type": "email",
+      "title": "Envio do business case",
+      "occurred_at": "2026-10-15T09:00:00-03:00",
       "objective": null,
       "description": "Enviamos business case com payback de 26 meses. Helena respondeu que a premissa de redução de 8% no estoque é otimista.",
-      "feedback": null, "event_personas": [{ "persona_id": "p-helena" }]
+      "feedback": null,
+      "event_personas": [
+        {
+          "persona_id": "p-helena"
+        }
+      ]
     },
     {
-      "id": "e-a4", "type": "reuniao", "title": "Reunião de proposta", "occurred_at": "2026-11-05T15:00:00-03:00",
-      "objective": "Apresentar a proposta comercial", "description": null,
+      "id": "e-a4",
+      "type": "reuniao",
+      "title": "Reunião de proposta",
+      "occurred_at": "2026-11-05T15:00:00-03:00",
+      "objective": "Apresentar a proposta comercial",
+      "description": null,
       "feedback": "Foi mal. Helena trouxe o atraso de Sorocaba em 2023 e disse que não aceita risco de implantação. Simone pediu 20% de desconto. Paulo ficou calado.",
-      "event_personas": [{ "persona_id": "p-helena" }, { "persona_id": "p-paulo" }, { "persona_id": "p-simone" }]
+      "event_personas": [
+        {
+          "persona_id": "p-helena"
+        },
+        {
+          "persona_id": "p-paulo"
+        },
+        {
+          "persona_id": "p-simone"
+        }
+      ]
     },
     {
-      "id": "e-a5", "type": "conversa_mercado", "title": "Sigma ERP ofereceu piloto gratuito", "occurred_at": "2026-11-12T18:00:00-03:00",
+      "id": "e-a5",
+      "type": "conversa_mercado",
+      "title": "Sigma ERP ofereceu piloto gratuito",
+      "occurred_at": "2026-11-12T18:00:00-03:00",
       "objective": null,
       "description": "Paulo contou informalmente que a Sigma ERP ofereceu um piloto de 60 dias sem custo.",
-      "feedback": null, "event_personas": [{ "persona_id": "p-paulo" }]
+      "feedback": null,
+      "event_personas": [
+        {
+          "persona_id": "p-paulo"
+        }
+      ]
     },
     {
-      "id": "e-a6", "type": "reuniao", "title": "Negociação final", "occurred_at": "2026-12-03T10:00:00-03:00",
-      "objective": "Fechar condições comerciais e cronograma", "description": null, "feedback": null,
-      "event_personas": [{ "persona_id": "p-ricardo" }, { "persona_id": "p-helena" }, { "persona_id": "p-simone" }]
+      "id": "e-a6",
+      "type": "reuniao",
+      "title": "Negociação final",
+      "occurred_at": "2026-12-03T10:00:00-03:00",
+      "objective": "Fechar condições comerciais e cronograma",
+      "description": null,
+      "feedback": null,
+      "event_personas": [
+        {
+          "persona_id": "p-ricardo"
+        },
+        {
+          "persona_id": "p-helena"
+        },
+        {
+          "persona_id": "p-simone"
+        }
+      ]
     }
   ],
   "geradores": {
-    "abordagem": { "evento_em_foco": "e-a6" },
+    "abordagem": {
+      "evento_em_foco": "e-a6"
+    },
     "dry_run": {
       "material": "proposta-metalurgica-andrade.pdf",
-      "personaIds": ["p-helena", "p-simone"],
+      "personaIds": [
+        "p-helena",
+        "p-simone"
+      ],
       "objetivo": "Defender a proposta na negociação final sem passar de 12% de desconto"
     },
     "mocking": {
       "material": "proposta-metalurgica-andrade.pdf",
-      "personaIds": ["p-ricardo", "p-helena", "p-simone"],
+      "personaIds": [
+        "p-ricardo",
+        "p-helena",
+        "p-simone"
+      ],
       "objetivo": "Fechar condições comerciais e cronograma",
       "desafio": "Medo de a Helena usar o atraso de Sorocaba para travar o projeto e de a Simone puxar o desconto para 20%."
     }
